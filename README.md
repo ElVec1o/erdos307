@@ -166,8 +166,8 @@ CITATION.cff   citation metadata; its version field is the released version
 LICENSE        licence for the repository
 .gitignore     excludes private/, which never ships
 
-paper/   erdos307-core.pdf       — the paper (33 pp; the results)
-         erdos307-computational.pdf — the computational companion (32 pp; certificate, split sieve, pair sector)
+paper/   erdos307-core.pdf       — the paper (34 pp; the results)
+         erdos307-computational.pdf — the computational companion (33 pp; certificate, split sieve, pair sector)
          erdos307-obstructions.pdf  — the obstructions companion (35 pp; places, potentials, two closures)
          erdos307-analytic.pdf      — the analytic companion (49 pp; density theorem, square sieve)
          erdos307.tex            — the single source both are generated from

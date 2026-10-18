@@ -21,16 +21,16 @@ D = prod(i=1,#S,S[i]); N = sum(i=1,#S, D/S[i]);
 printf("58-prime base, sigma = %.6f < 2  ->  q <= D/(2D-N) = %.3f\n", 1.0*N/D, 1.0*D/(2*D-N));
 print("Sixty.lean proves independently: every element of a 59-element support is <= 795.");
 print("");
-print("=== level 61: the two regimes, concretely ===");
+print("=== level 61 (|S| = 60) and level 62 (|S| = 61): the two regimes, concretely ===");
 S = List(); forprime(p = 2, 283, listput(S, p)); S = Vec(S);
 D = prod(i=1,#S,S[i]); N = sum(i=1,#S, D/S[i]);
-printf("S = first 61 primes: sigma = %.6f >= 2, so case 2\n", 1.0*N/D);
+printf("level 62: S = first 61 primes: sigma = %.6f >= 2, so case 2\n", 1.0*N/D);
 printf("  log10 D = %.2f   q <= %.4f * D  (log10 = %.2f)\n",
   log(D*1.0)/log(10), ((N + sqrt(N^2*1.0-4*D^2+4*D))/2.0)/(D*1.0),
   log(((N + sqrt(N^2*1.0-4*D^2+4*D))/2.0))/log(10));
 S = List(); forprime(p = 2, 281, listput(S, p)); S = Vec(S);
 D = prod(i=1,#S,S[i]); N = sum(i=1,#S, D/S[i]);
-printf("S = first 60 primes: sigma = %.6f >= 2, so case 2\n", 1.0*N/D);
+printf("level 61: S = first 60 primes: sigma = %.6f >= 2, so case 2\n", 1.0*N/D);
 printf("  q <= %.4f * D  (log10 = %.2f)\n", ((N + sqrt(N^2*1.0-4*D^2+4*D))/2.0)/(D*1.0),
   log(((N + sqrt(N^2*1.0-4*D^2+4*D))/2.0))/log(10));
 }

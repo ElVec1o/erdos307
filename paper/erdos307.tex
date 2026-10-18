@@ -677,8 +677,8 @@ and this is why: past level $59$ the mass condition, once met, constrains nothin
 Consistency check: at the base of the first $58$ primes the mass regime gives $q\le793.67\ldots$,
 while \texttt{Erdos307.elt\_le\_795} bounds the elements of a $59$--element support by $795$ through
 an unrelated argument \textup{(\texttt{code/level\_dichotomy.gp}; $400$ bases, $0$ failures)}.
-At level $61$ the second regime applies at the extremal base and gives $q\le1.1020\,D$ with
-$\log_{10}D=117.84$.
+At level $61$ the second regime applies at the extremal base and gives $q\le1.0799\,D$ with
+$\log_{10}D=115.39$ (the extremal base is the first $60$ primes; the first $61$ primes, which is level $62$, give $1.1020\,D$ and $\log_{10}D=117.84$).
 
 
 \emph{The level--by--level programme survives its own barrier.} Together with Proposition~\ref{prop:levelbarrier} this splits the situation cleanly: at every level
@@ -1661,17 +1661,20 @@ it.
 \begin{proposition}[When the sector enumeration is complete]\label{prop:phasecount}
 Let $d$ be squarefree, $d'=\sum_{p\mid d}d/p$, $t=d/d'$, and let $A_1<A_2<\cdots$ be the primes
 dividing neither $d$ nor $d'$, with $S_m=\sum_{i\le m}1/A_i$. Fix a truncation $N$ and a target
-$\omega(e)=k$. If $j$ of the primes of $e$ exceed $A_N$ then
+$\omega(e)=k$, and put $E_k\coloneqq A_1\cdots A_k$ and $t_k\coloneqq t-d^2/(d'E_k)$. If $j$ of the primes
+of $e$ exceed $A_N$ then
 \[ \sigma(e)\;\le\;S_{k-j}+\frac{j}{A_{N+1}}, \]
-so whenever $S_{k-j}+j/A_{N+1}<t$ no admissible $e$ has exactly $j$ primes beyond the truncation.
+so whenever $S_{k-j}+j/A_{N+1}<t_k$ no admissible $e$ has exactly $j$ primes beyond the truncation.
 Writing $J=J(k,N)$ for the least such $j$, every admissible $e$ has at most $J-1$ primes beyond
 $A_N$, and the phases $1,\dots,J-1$ exhaust the possibilities: the enumeration is complete.
 \end{proposition}
 \begin{proof}
 The $k-j$ primes of $e$ not exceeding $A_N$ lie among $A_1,\dots,A_N$, so their reciprocals sum to at
 most that of the $k-j$ smallest, namely $S_{k-j}$; each of the remaining $j$ is at least $A_{N+1}$
-and contributes at most $1/A_{N+1}$. A sector solution requires $\sigma(e)\ge t$, which the displayed
-bound then contradicts. Since the bound is decreasing in $j$ once $S_{k-j}$ falls below $t$, the
+and contributes at most $1/A_{N+1}$. By the sector identity $\sigma(e)=t-d^2/(d'e)$, and $e\ge E_k$ because
+its $k$ distinct primes avoid $dd'$; so a sector solution has $\sigma(e)\ge t_k$ (not merely
+$\sigma(e)$ near $t$: $\sigma(e)<t$ strictly), which the displayed bound then contradicts. Since the
+bound is decreasing in $j$ once $S_{k-j}$ falls below $t_k$, the
 values $j\ge J$ are all excluded together.
 \end{proof}
 
@@ -1691,7 +1694,8 @@ d & \omega(d) & K(d) & k & J & |P\cup Q|\ \text{if excluded}\\[2pt]
 2214502422 & 6 & 70 & 70 & 1 & 79\\
 2214502422 & 6 & 70 & 72 & 3 & 81
 \end{array}\]
-at $N=400$ \textup{(\texttt{code/sector\_phasecount.gp})}. The truncation is worth minimising rather
+at $N=400$ \textup{(\texttt{code/sector\_phasecount.gp})}. Replacing $t$ by $t_k$ changes no
+entry, since $d^2/(d'E_k)<10^{-100}$ in every row. The truncation is worth minimising rather
 than maximising: $J$ is what must stay small, and at $d=2214502422$ with $k=72$ it equals $3$ for every
 $N\ge300$ and $4$ below that, so $N=300$ is the smallest complete choice and the one that leaves the
 fewest subsets to enumerate. The value of $J$ grows quickly with $k$, and
@@ -3714,7 +3718,7 @@ Open problems: (i) close level $61$. Proposition~\ref{prop:level60closed} closes
 finite verification of Proposition~\ref{prop:close59} is Lean--checked (\texttt{erdos307\_sixty}); but $61$ is not one
 more instance of the same computation, since past level $59$ the mass condition constrains only $59$ of the elements
 (Proposition~\ref{prop:massladder}), and the tail bound of Corollary~\ref{cor:maxbound} at level $61$ already reaches
-$q\le1.1020\,D$ with $\log_{10}D=117.84$ at the extremal base: astronomically beyond the $2^{40}$--scale sieves that
+$q\le1.0799\,D$ with $\log_{10}D=115.39$ at the extremal base: astronomically beyond the $2^{40}$--scale sieves that
 closed level $60$. What method decides that regime, if any short of Proposition~\ref{prop:levelfinite}'s tower--type
 bound, is open. The conditional $3/4$
 law is explained; it is the reciprocity switch of Remark~\ref{rem:fiveeighths}, made exact by
