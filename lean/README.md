@@ -23,9 +23,12 @@ lake env lean Check.lean   # prints the axiom dependencies of every theorem
   carry no `ofReduceBool` axiom. The pruned search `dfs_run` in `Sixty.lean`, which closes level 60, is
   also kernel-checked (it was delegated to `native_decide` in v1.4.x and no longer is: the source of
   `Sixty.lean` and `Closed.lean` contains no `native_decide` outside comments), so `erdos307_sixty`
-  is expected on the three standard axioms as well. **Pending**: a fresh `#print axioms` receipt
-  (`lake env lean Check.lean`, which probes the core modules) confirms this; until it is re-run this
-  paragraph is the claim, not the receipt. The separate V2 tier (`Erdos307/Computational/`, `QNative/`)
+  is on the three standard axioms as well. **Receipt (2026-10-29)**: `#print axioms` on the
+  existing built oleans (Lean v4.30.0, mathlib v4.30.0 rev c5ea0035…; `lake env lean`, 46 s, peak
+  footprint 771 MB) reports `[propext, Classical.choice, Quot.sound]` for `card_ge_59`,
+  `erdos307_barrier_closed`, `dfs_run` and `erdos307_sixty`. This reads the axioms recorded in the oleans
+  (built 1 Oct 2026); it does not re-check the proofs. Since the PR-pinned commit 9edae5b the sources
+  of the whole dependency chain are identical except two docstrings (`Sixty.lean`, `Capstone.lean`). The separate V2 tier (`Erdos307/Computational/`, `QNative/`)
   deliberately uses `native_decide` (one axiom per compiled evaluation) and is documented in
   `COVERAGE.md`.
 
