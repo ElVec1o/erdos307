@@ -20,10 +20,14 @@ lake env lean Check.lean   # prints the axiom dependencies of every theorem
   `Classical.choice`, `Quot.sound` — **no `sorryAx`**.
 - The **numeral bridge** (`np0…np59`, that the first 60 primes are `2,3,…,281`) is checked by the
   **kernel** via `decide`, not by `native_decide`, so `card_ge_59` and `erdos307_barrier_closed`
-  carry no `ofReduceBool` axiom. Since v1.4.6 the project has exactly **one** `native_decide` site:
-  `dfs_run` in `Sixty.lean`, the pruned-search execution that closes level 60. It is therefore the
-  only non-logical input anywhere, and `erdos307_sixty` is the only theorem carrying it.
-  `lake env lean Check.lean` probes all 30 modules and prints this.
+  carry no `ofReduceBool` axiom. The pruned search `dfs_run` in `Sixty.lean`, which closes level 60, is
+  also kernel-checked (it was delegated to `native_decide` in v1.4.x and no longer is: the source of
+  `Sixty.lean` and `Closed.lean` contains no `native_decide` outside comments), so `erdos307_sixty`
+  is expected on the three standard axioms as well. **Pending**: a fresh `#print axioms` receipt
+  (`lake env lean Check.lean`, which probes the core modules) confirms this; until it is re-run this
+  paragraph is the claim, not the receipt. The separate V2 tier (`Erdos307/Computational/`, `QNative/`)
+  deliberately uses `native_decide` (one axiom per compiled evaluation) and is documented in
+  `COVERAGE.md`.
 
 ## Contents
 
@@ -40,11 +44,11 @@ For a finite set `S` of distinct primes: `dprod S = ∏_{p∈S} p` and
 | `nth_prime_le_orderEmb` | the `i`-th element of a prime set is `≥` the `i`-th prime | 3 |
 | `prod_first_primes_le`, `recipSum_le_first_primes` | smallest-primes extremality | 3 |
 | `hRatio_of_extremal` | reduces `hRatio` to the smallest-prime ratio fact | 3 |
-| `np0 … np59`, `prod_first59_nat`, `sum_first59/58` | the first 60 primes & their `∏`/`∑ 1/p` | +native |
-| `base_case`, `hmono_all`, `card_ge_59` | base/induction/`\|P∪Q\|≥59` | +native |
-| **`erdos307_barrier_closed`** | **no hypotheses**: prime sets `P,Q`, `Q≠∅`, `(∑1/p)(∑1/q)=1` ⇒ `(∏P)² ≥ 4×10¹¹²` | +native |
+| `np0 … np59`, `prod_first59_nat`, `sum_first59/58` | the first 60 primes & their `∏`/`∑ 1/p` | 3 |
+| `base_case`, `hmono_all`, `card_ge_59` | base/induction/`\|P∪Q\|≥59` | 3 |
+| **`erdos307_barrier_closed`** | **no hypotheses**: prime sets `P,Q`, `Q≠∅`, `(∑1/p)(∑1/q)=1` ⇒ `(∏P)² ≥ 4×10¹¹²` | 3 |
 | `dfs_sound` | completeness of the pruned close59 search (pruning proven sound) | 3 |
-| **`erdos307_sixty`** | **no hypotheses**: any solution has `\|P∪Q\| ≥ 60` — Prop. close59 fully formalised | +native |
+| **`erdos307_sixty`** | **no hypotheses**: any solution has `\|P∪Q\| ≥ 60` — Prop. close59 fully formalised | 3 |
 
 This formally verifies the **barrier** (a lower bound on any solution) and the **closing of the
 59-prime level**; Erdős #307 itself — whether a solution *exists* — remains open. The constant is

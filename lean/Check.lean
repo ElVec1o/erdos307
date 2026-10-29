@@ -88,8 +88,8 @@ Regenerated mechanically from `Erdos307/*.lean`, so it cannot drift behind the s
 
     lake env lean Check.lean
 
-Expected: everything on `{propext, Classical.choice, Quot.sound}` or fewer, with exactly one
-exception, `dfs_run` and the `erdos307_sixty` that consumes it.
+Expected: everything on `{propext, Classical.choice, Quot.sound}` or fewer. (Earlier versions listed `dfs_run` and
+`erdos307_sixty` as the one `native_decide` exception; the search is now kernel-checked. Re-run this file to confirm.)
 
 `#print axioms` reports nothing about whether a theorem's hypotheses are satisfiable. A vacuous
 theorem passes this file cleanly; one did. `Vacuity.lean` is the companion check.
