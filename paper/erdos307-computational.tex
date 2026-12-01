@@ -30,7 +30,7 @@
 \title{The level--$60$ computation for Erd\H{o}s Problem~\#307:\\ a certificate, a split sieve, and the pair sector}
 \author{Vico Bonfioli\thanks{\texttt{vicobonfioli@gmail.com}.
   See the acknowledgments for a candid note on the use of AI assistance in this work.}}
-\date{Version 1.76.4\quad 1 December 2026}
+\date{Version 1.77.0\quad 1 December 2026}
 
 \externaldocument[K-]{erdos307-core}
 \externaldocument[B-]{erdos307-obstructions}
@@ -55,10 +55,23 @@ base surviving the certificate was first decided over all $T$ with $|T|\le6$: ab
 splits, no factorisation, and no two--cycle. The closure of level $60$ covers every $|T|$ by other
 means: a mass bound on the free tail in the pair sector, and in the single--tail sector a split
 enumeration and a tail sieve, one for each of two ranges of the tail. It is computer--assisted and
-only partly formalised: the split enumeration is not in Lean. A heuristic model and a breeder form for
+only partly formalised: the split enumeration is not in Lean. A part of level~$61$ is excluded as well: no
+solution of that size has its \emph{core} (the primes on the side of its largest prime, that prime
+excepted, multiplied together) in either of two explicit families; this too is computer--assisted, is not formalised, and does not close level~$61$. A heuristic model and a breeder form for
 certificate search are included.
 \end{abstract}
 \section{The certificate programme and its anatomy}\label{sec:certificate}
+\paragraph{Problem and notation.} Erd\H{o}s Problem~\#307 asks for finite sets $P,Q$ of primes with
+$\bigl(\sum_{p\in P}1/p\bigr)\bigl(\sum_{q\in Q}1/q\bigr)=1$. Put $a=\prod P$ and $b=\prod Q$, and for a
+squarefree $n$ write $n'=\sum_{p\mid n}n/p$ (its arithmetic derivative) and $\sigma(n)=n'/n$. A
+\emph{solution} is such a pair; equivalently $a'=b$ and $b'=a$. By the rigidity lemma of the core note,
+$\gcd(a,b)=1$, so $P$ and $Q$ are disjoint, and $\sigma(a)\sigma(b)=1$ forces
+$\sigma(a)+\sigma(b)>2$. We write $U=P\cup Q$, call $|U|$ the \emph{level}, and call a finite set of
+primes an \emph{admissible support} if its reciprocal sum exceeds $2$. $T_n$ is the sum of the
+reciprocals of the first $n$ primes and $\Pi_n$ their product; for a finite set $S$ of primes,
+$D_S=\prod S$, $N_S=D_S'$, and $A_S=N_S+2D_S$, $B_S=N_S-2D_S$. At level $60$ the \emph{bases} are the
+$49{,}961$ admissible supports of $59$ primes, each to be completed by one further prime.
+
 
 The barrier of Section~\ref{K-sec:barrier} of the core note bounds a solution; it does not exclude one. This section
 records the programme that attempted the exclusion level by level, its completeness, and the point
@@ -1326,6 +1339,165 @@ would leave \#307 exactly where it stands. Of the four atoms this is the easiest
 only one whose resolution would not advance the problem.
 \end{remark}
 
+\subsection{Part of level $61$ by forced completion}\label{sec:level61cores}
+
+\emph{The idea.} Fix all primes of a solution except two: the largest prime $q$ of $ab$, and the largest
+prime $r$ on the other side. The two cycle equations are linear in $q$ and $r$, so both are
+\emph{forced}: they are explicit quotients in the remaining primes, and one never has to search for them.
+Concretely, one first chooses the other primes of $q$'s side (their product is called the \emph{core}
+$d$). One then lists the other primes of $r$'s side (their product is $R$); their reciprocal sum must
+fall in a short interval fixed by the mass condition $\sigma(a)\sigma(b)=1$. For each such $R$ one
+computes the forced $r$ and keeps $R$ only if $r$ is an integer.
+
+\emph{Credit.} This reduction is due in its main lines to I.~O.~Bado, in private communication: to fix
+the core; to push the primes up to $73$, forced by mass as noted earlier in this paper, onto the other
+side and so constrain $d'$; to bound by one the number of large primes there, which he checked for two
+cores; and to recover $r$ and $q$ from the remaining primes by the formulas of
+Lemma~\ref{lem:coreforcedr}. The enumeration over families of cores is the author's.
+
+\emph{Setting.} Let $(a,b)$ be a solution with $|P\cup Q|=61$, named so that the largest prime $q$ of
+$ab$ divides $a$. Write $a=qd$, so that $q\nmid d$ and $b=e$; call $d$ the \emph{core}, and assume $d>1$ (the case $d=1$ is impossible: then $b=1$ and $b'=0$). In this subsection
+$q$ is the prime just named and is unrelated to the set $Q$. Put $d'=\sum_{p\mid d}d/p$, $t=d/d'$, $k=60-\omega(d)$, let $A_1<A_2<\cdots$ be the primes
+dividing neither $d$ nor $d'$, and set $S_m=\sum_{i\le m}1/A_i$, $E_m=A_1\cdots A_m$. Here
+$\sigma(n)=\sum_{p\mid n}1/p$.
+
+\begin{proposition}[Two families of cores]\label{prop:level61cores}
+Let $\mathcal F_1$ be the set of squarefree $d>1$ with all prime factors at most $61$ and
+$\omega(d)\le10$, and $\mathcal F_2$ the set of squarefree $d$ with $1<d<2^{58}$ and all prime factors
+at most $47$. No solution with $|P\cup Q|=61$ has its core in $\mathcal F_1\cup\mathcal F_2$.
+The proof is computer--assisted and is not formalised. The statement says nothing about any other
+core, about $d=1$, or about level $61$ as a whole.
+\end{proposition}
+
+\emph{Outline of the proof.} (1)~The equations give an identity for $\sigma(e)$ and force the small
+primes into $e$ (Lemmas~\ref{lem:coreid} and~\ref{lem:coreforced}). (2)~Mass then discards most cores
+and shows that at most one prime of $e$ is large (Lemmas~\ref{lem:coremass} and~\ref{lem:corelarge}).
+(3)~Writing $e=Rr$ with $r$ the largest prime, $r$ is forced by $R$ (Lemma~\ref{lem:coreforcedr}),
+so there are finitely many $R$ to test. (4)~A computer lists every such $R$ and checks that $r$ is
+never an integer.
+
+\begin{lemma}\label{lem:coreid}
+$e=d+qd'$, every prime of $e$ divides neither $d$ nor $d'$, $\omega(e)=k$, and
+$\sigma(e)=t-d^{2}/(d'e)$. In particular $\sigma(e)<t$.
+\end{lemma}
+\begin{proof}
+From $a'=b$ and $a=qd$ we get $e=d+qd'$. From $b'=a$ we get $e'=qd$, so
+$\sigma(e)=e'/e=qd/e=d(e-d)/(d'e)$, which is the identity. As $d$ is squarefree, $\gcd(d,d')=1$.
+By rigidity $\gcd(a,b)=1$, so $\gcd(e,d)=1$, and then $\gcd(e,d')=\gcd(d,d')=1$ since $e=d+qd'$.
+Finally $\omega(e)=61-\omega(d)-1$.
+\end{proof}
+
+\begin{lemma}\label{lem:coreforced}
+Every prime $\ell\le73$ not dividing $d$ divides $e$. Consequently no such $\ell$ divides $d'$.
+\end{lemma}
+\begin{proof}
+A solution has $\sigma(a)+\sigma(b)>2$. The sum of the reciprocals of the first $62$ primes minus
+$1/73$ equals $1.99915\ldots<2$, so a set of $61$ primes omitting some prime $\ell\le73$ has
+reciprocal sum below $2$. Hence $\ell\mid ab$. The prime $q$ is at least the $61$st prime, $283$, so
+$\ell\ne q$ and $\ell\mid e$. Apply Lemma~\ref{lem:coreid}.
+\end{proof}
+
+\begin{lemma}\label{lem:coremass}
+Put $t_k=t-d^{2}/(d'E_k)$. Then $S_k\ge t_k$.
+\end{lemma}
+\begin{proof}
+The $k$ primes of $e$ are distinct and divide neither $d$ nor $d'$, so $\sigma(e)\le S_k$ and
+$e\ge E_k$. Hence $S_k\ge\sigma(e)=t-d^{2}/(d'e)\ge t_k$.
+\end{proof}
+
+\begin{lemma}\label{lem:corelarge}
+Suppose $S_{k-2}<t_k$, and let $C\ge A_{k-2}$ satisfy $S_{k-2}+2/C<t_k$. Then at most one prime of $e$
+is at least $C$.
+\end{lemma}
+\begin{proof}
+If $j\ge2$ primes of $e$ are at least $C$, then $\sigma(e)\le S_{k-j}+j/C$. The terms $1/A_i$ with
+$k-j<i\le k-2$ are each at least $1/A_{k-2}\ge1/C$, so $S_{k-j}+j/C\le S_{k-2}+2/C<t_k\le\sigma(e)$,
+a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:coreforcedr}
+Let $r$ be the largest prime of $e$, $R=e/r$, and $\Delta=dR-d'R'$. Then
+$r\Delta=d'R+d^{2}$ and $q\Delta=R^{2}+dR'$. Moreover $t-\sigma(R)=(1+d^{2}/(d'R))/r$; hence
+$\sigma(R)<t$. If moreover $d^{2}/(d'R)<1/m$, where $m$ is the largest prime of $R$, then
+$t-\sigma(R)<1/m$.
+\end{lemma}
+\begin{proof}
+$e'=R'r+R$, so the cycle equations read $qd=R'r+R$ and $Rr=d+qd'$. Eliminating $q$ gives the first
+identity, and substituting back gives the second. Since $\Delta=Rd'(t-\sigma(R))$, the first identity
+divided by $rRd'$ is the third. For the last claim, $r$ and $m$ are distinct primes with $r>m$, so
+$r\ge m+1$.
+\end{proof}
+
+\emph{The computation} \textup{(\texttt{code/level61/level61\_family.rs})}. For each core $d$ of a
+family the program applies three tests in turn. A core is discarded if a prime $\ell\le73$ not
+dividing $d$ divides $d'$ (Lemma~\ref{lem:coreforced}), or if $S_k<t_k$ (Lemma~\ref{lem:coremass}).
+Otherwise it requires $S_{k-2}<t_k$, chooses $C$ just above $2/(t-S_{k-2})$, and verifies
+$A_{k-2}\le C$; a core failing this would be reported as undecided, and none is. By
+Lemma~\ref{lem:corelarge}, $R=e/r$ then consists of $k-1$ primes below $C$: the primes at most $73$
+not dividing $d$, which are forced, and the others chosen from the primes in $(73,C)$ dividing neither
+$d$ nor $d'$. By Lemma~\ref{lem:coreforcedr} it suffices to examine the $R$ with
+$t-1/m<\sigma(R)<t$. These are listed by depth--first search over the chosen primes in increasing order, in integer
+arithmetic with unit $u=2^{-100}$. Let $\tau$ be $t$ and let $\iota(p)$ be $1/p$, each rounded down to
+a multiple of $u$, and let $s$ be the sum of the $\iota(p)$ over the primes taken so far, forced ones
+included; so $s$ is below the true sum by less than $100u$. Put $L=1000u$. While primes remain to be
+taken and $p$ is the smallest still available, a branch is abandoned if $s$ plus the largest possible
+further sum is at most $\tau-\iota(p)-L$ (valid because the final $m$ is at least $p$), or if $s$ plus
+the smallest possible further sum is at least $\tau+L$. A completed $R$, with largest prime $m$, is
+listed if $s<\tau+L$ and $s+\iota(m)+L>\tau$. These two tests are weaker than $t-1/m<\sigma(R)<t$ by
+about $L$, more than the rounding error, so no $R$ in the window is lost. A listed $R$ with
+$s\ge\tau-2L$ is flagged as lying at the boundary. In both mass tests and in the choice of $C$ the program uses $t-10^{-25}$ in place of $t_k$ (a core is
+discarded only if $S_k<t-10^{-25}$, and $C$ is taken from the gap $t-10^{-25}-S_{k-2}$), and it checks $d^{2}/(d'E_k)<10^{-25}$ for each core; over all enumerated cores this quantity
+is at most $10^{-87.3}$ in $\mathcal F_1$ and $10^{-81.7}$ in $\mathcal F_2$, and $d^{2}/(d'R)$ is at
+most $10^{-84.8}$ and $10^{-79.3}$ \textup{(\texttt{worst\_constants.gp})}.
+
+\emph{The test.} For a listed $R$ not at the boundary let $X=\tau-s$, a positive multiple of $u$, and
+let $x=1/X$. The integer part of $x$ and the remainder are computed by exact integer
+division of $2^{100}$ by $X/u$; only the ratio of the remainder to the divisor is then converted to
+floating point, so the fractional part of $x$ is obtained to within about $10^{-15}$ even when $x$ is
+large. For a solution, Lemma~\ref{lem:coreforcedr} gives $1/(t-\sigma(R))=r/(1+\delta)$ with
+$\delta=d^{2}/(d'R)$, so $r$ differs from $1/(t-\sigma(R))$ by $r\delta/(1+\delta)$. If $x\le10^{9}$,
+replacing $t-\sigma(R)$ by $X$, whose error is less than $100u$, changes the value by less than
+$x^{2}\cdot100u<10^{-10}$, and $r\delta<10^{-69}$; so $x$ lies within $10^{-9}$ of the integer $r$. The
+program flags every $R$ at the boundary, every $R$ with $x>10^{9}$, and every $R$ whose computed
+fractional part is within $10^{-6}$ of $0$ or $1$. Hence an unflagged $R$ cannot come from a solution.
+Here $\delta<1/m$, as Lemma~\ref{lem:coreforcedr} requires for the window. At most $5000$ flagged sets are stored for one core; no core had more than $56$. Each flagged $R$ is then checked in exact integer arithmetic for whether
+$r=(d'R+d^{2})/\Delta$ is an integer \textup{(\texttt{check\_candidates.sh}, PARI/GP)}.
+
+\emph{Results.} In $\mathcal F_1$, of $199{,}139$ cores, $132{,}730$ are discarded by
+Lemma~\ref{lem:coreforced} and $56{,}520$ by Lemma~\ref{lem:coremass}; the remaining $9{,}889$ are
+enumerated to completion. This gives $41{,}150{,}588{,}575$ sets $R$ (at most $1.83\times10^{7}$ for
+one core), of which $82{,}877$ are flagged. In $\mathcal F_2$, of $32{,}765$ cores, $20{,}372$ and
+$10{,}607$ are discarded and $1{,}786$ enumerated, giving $7{,}821{,}295{,}377$ sets and $15{,}810$
+flagged. (The two families overlap, and the counts are not to be added.) No flagged set gives an
+integer $r$. This proves Proposition~\ref{prop:level61cores}. \qed
+
+\emph{A worked case.} For $d=858=2\cdot3\cdot11\cdot13$ one has $d'=859$, $k=56$, and $\ell=5,7,17,
+\ldots,73$ are forced. The search lists $18{,}187{,}771$ sets $R$ of $55$ primes; $45$ are flagged at
+the $10^{-6}$ threshold, and in each case $(d'R+d^{2})/\Delta$ is not an integer.
+
+\emph{Checks, and their limits.} For $d=858$, $1722$ and $770$ the number of sets with largest prime
+at most $311$ was recounted by a direct enumeration in PARI/GP and agrees exactly, prime by prime, with the counts of an instrumented copy of the search
+\textup{(\texttt{recount.gp})}. There is no test on a known solution, because none is known. The exact
+check covers the flagged sets; for the others the argument is the error bound above. A core is treated only if it lies in $\mathcal F_1\cup\mathcal F_2$; in particular cores with a prime
+above $61$, cores with more than ten primes and a prime above $47$, and the two products of more than ten
+primes at most $47$ that are at least $2^{58}$ are not treated. Their number
+grows quickly with both bounds, and the method as it stands does not close level $61$.
+
+\begin{remark}[Independent work, as of 1 December 2026]\label{rem:independent2026}
+Several repositories made public around this date bear on these bounds; none had been refereed.
+Qiao \cite{Qiao2026} gives a Lean~4 development of $|P\cup Q|\ge61$; its author states that the main theorems use only
+the three standard axioms. We saw no use of \texttt{native\_decide} in its sources. It reuses part of the library of this paper, credits
+the computer--assisted proof of the bound given here, and disposes of the level--$60$ single--tail
+families by a different argument, which, on our reading, needs no statement like \texttt{StageAList}. We have
+read its statement and searched its sources, but have not compiled it. Royce \cite{Royce2026} and
+Phillips \cite{Phillips2026} state that an all--odd solution needs at least $1414$ primes, improving
+the $1412$ of Theorem~\ref{K-thm:parity}; we recomputed the linear system over $\mathbb F_2$ on which
+this rests and obtain the same contradiction at $1412$. Royce \cite{Royce2026} also states that at
+level $61$ every prime up to $139$ lies in $P\cup Q$, extending the bound $73$ of
+Lemma~\ref{lem:coreforced}. We have reproduced this, by computer, for the primes up to $109$ only.
+Proposition~\ref{prop:level61cores} uses none of these statements.
+\end{remark}
+
 \section{Local anatomy and a heuristic model}\label{sec:anatomy}
 
 \begin{lemma}[Local anatomy]\label{lem:anatomy}
@@ -1754,11 +1926,11 @@ number}, J.\ Integer Seq.\ \textbf{6} (2003), Article 03.3.4.
 Seq.\ \textbf{15} (2012), Article 12.3.8.
 \bibitem{MO320838} MathOverflow, \emph{Can the product of two sums of prime reciprocals be $1$?},
 question 320838 (comments by R.~Israel and J.~Rosen, answer by ``Woett''), 2019.
-\url{https://mathoverflow.net/questions/320838}.
+\texttt{https://mathoverflow.net/questions/320838}.
 \bibitem{ErdosProblems307} T.~F.~Bloom, \emph{Erd\H{o}s problem \#307},
-\url{https://www.erdosproblems.com/307}.
+\texttt{https://www.erdosproblems.com/307}.
 \bibitem{OEIS_A003415} OEIS Foundation, \emph{Sequence A003415 (arithmetic derivative)},
-\url{https://oeis.org/A003415}.
+\texttt{https://oeis.org/A003415}.
 \bibitem{Pollack2018} P.~Pollack, \emph{On amicable tuples}, Illinois J. Math. \textbf{62} (2018),
   no.~1--4, 225--240; arXiv:1711.06847. (Explicit bounds for relatively prime amicable pairs,
   refining the finiteness of Artjuhov and Borho.)
@@ -1779,7 +1951,7 @@ polynomials}, Acta Arith.\ \textbf{151} (2012), 241--261.
 Oxford (2) \textbf{32} (1981), 349--370; R.~C.~Mason, \emph{Diophantine Equations over Function
 Fields}, Cambridge Univ.\ Press, 1984.
 \bibitem{Seva323194} Seva (\texttt{mathoverflow.net} user), \emph{A recursion with a number--theoretic
-function}, MathOverflow question 323194 (2019). \url{https://mathoverflow.net/questions/323194}.
+function}, MathOverflow question 323194 (2019). \texttt{https://mathoverflow.net/questions/323194}.
 \bibitem{FewPrimes2025} \emph{Egyptian fractions for few primes}, arXiv:2507.03727 (July 2025).
 \bibitem{Steinerberger2025} S.~Steinerberger, \emph{On an iterated arithmetic function problem of
 Erd\H{o}s and Graham}, arXiv:2504.08023 (April 2025).
@@ -1794,7 +1966,7 @@ $\sum_{p\mid N}1/p+1/N=1$, pseudoperfect numbers, and perfectly weighted graphs}
 \textbf{69} (2000), 407--420.
 \bibitem{Bado2026} I.~O.~Bado, \emph{Structural constraints for an Erd\H{o}s unit--fraction problem
 over primes}, preprint, Aix--Marseille University (May 2026).
-\url{https://doi.org/10.13140/RG.2.2.32245.54245}.
+\texttt{https://doi.org/10.13140/RG.2.2.32245.54245}.
 \bibitem{Giuga1950} G.~Giuga, \emph{Su una presumibile propriet\`a caratteristica dei numeri primi},
 Ist.\ Lombardo Sci.\ Lett.\ Rend.\ Cl.\ Sci.\ Mat.\ Nat.\ (3) \textbf{14} (1950), 511--528.
 \bibitem{BBBG1996} D.~Borwein, J.~M.~Borwein, P.~B.~Borwein, and R.~Girgensohn, \emph{Giuga's conjecture
@@ -1814,11 +1986,11 @@ no.~3, 232--240; arXiv:1812.06566.
 \bibitem{Cox} D.~A.~Cox, \emph{Primes of the Form $x^2+ny^2$: Fermat, Class Field Theory, and Complex
 Multiplication}, 2nd ed., Wiley, 2013.
 \bibitem{OEIS_A054377} OEIS Foundation, \emph{Sequence A054377 (primary pseudoperfect numbers)},
-\url{https://oeis.org/A054377}.
+\texttt{https://oeis.org/A054377}.
 \bibitem{OEIS_A007850} OEIS Foundation, \emph{Sequence A007850 (Giuga numbers)},
-\url{https://oeis.org/A007850}.
+\texttt{https://oeis.org/A007850}.
 \bibitem{OEIS_A396915} OEIS Foundation, \emph{Sequence A396915 (composite squarefree $k$ with
-$k'+2k$ a perfect square)}, \url{https://oeis.org/A396915}.
+$k'+2k$ a perfect square)}, \texttt{https://oeis.org/A396915}.
 \bibitem{Evertse1984} J.-H.~Evertse, \emph{On sums of $S$-units and linear recurrences}, Compositio
 Math.\ \textbf{53} (1984), 225--244.
 \bibitem{FI1998} J.~Friedlander and H.~Iwaniec, \emph{The polynomial $X^2+Y^4$ captures its
@@ -1840,5 +2012,12 @@ variables which lie in a multiplicative group}, Ann.\ of Math.\ (2) \textbf{155}
 \bibitem{BHV2001} Y.~Bilu, G.~Hanrot, and P.~M.~Voutier, \emph{Existence of primitive divisors of
 Lucas and Lehmer numbers} (with an appendix by M.~Mignotte), J.\ Reine Angew.\ Math.\ \textbf{539}
 (2001), 75--122.
+\bibitem{Qiao2026} Y.~Qiao, \emph{A Lean proof of the 61--prime lower bound for Erd\H{o}s problem 307},
+repository, accessed 1 December 2026, \texttt{https://github.com/YichengQiao/erdos307-lean} (commit
+\texttt{1e73466}).
+\bibitem{Royce2026} J.~A.~Royce, \emph{Erd\H{o}s problem 307}, repository, accessed 1 December 2026,
+\texttt{https://github.com/JA-Royce/erdos-problem-307} (commit \texttt{2542728}).
+\bibitem{Phillips2026} D.~Phillips, \emph{Erd\H{o}s 307}, repository, accessed 1 December 2026,
+\texttt{https://github.com/duggiephresh/erdos-307} (commit \texttt{77421b7}).
 \end{thebibliography}
 \end{document}

@@ -5,7 +5,7 @@ standalone. All *verdicts* use exact integer/rational arithmetic; floating point
 pre-screening, and where a float appears in a printed constant the exact form is given beside it.
 Runtimes are approximate (a laptop).
 
-This table documents the scripts the paper cites by name. `code/` (including the `hunt/` subdirectory, moved there from the repository root so that the layout matches the canonical one) holds 282 tracked files in total;
+This table documents the scripts the paper cites by name. `code/` (including the `hunt/` subdirectory, moved there from the repository root so that the layout matches the canonical one) holds 287 tracked files in total;
 the remainder are supporting Rust and GP sources reachable from those, or superseded working
 scripts, and are not individually documented here.
 
@@ -115,3 +115,8 @@ danger-window maxima `0.548`, `0.484` of the near-miss and Lyapunov sections.
 | `close59_minus.rs` | Independent confirmation of `prop:close59` via the minus square `(a−b)² = N′−2N`, split-free by CRT; the paper's own verification uses the plus square. | `49,961` supports, `0` perfect squares, 1.8 s. | ~2 s |
 | `install_hooks.sh` | Installs the tracked git hooks into `.git/hooks`. | `installed .git/hooks/pre-commit`. | instant |
 | `hooks/pre-commit` | Refuses any commit that leaves the repo inconsistent (Rule 11). Exists because a shell chain runs `git commit` regardless of the gate's exit status, and did: `v1.46.0` was pushed with a stale PDF. Bypass with `--no-verify`. | refuses a deliberately broken README. | ~2 min per commit |
+| `level61/level61_family.rs` | `prop:level61cores`: level-61 sectors by forced completion over a family of cores. | `RUN`/`CAND` lines; filter totals; 0 undecided. | ~52 min (`61 10`), ~3.5 min (`47 15`) |
+| `level61/check_candidates.sh` | Exact PARI/GP check of every flagged set of such a log. | `exactly integral r: 0` per chunk. | seconds |
+| `level61/worst_constants.gp` | Worst-case constants over the enumerated cores. | worst `delta`, `eps`, least cutoff slack. | under 1 min |
+| `level61/recount.gp` | Direct recount, independent of the Rust search, for `d = 858, 1722, 770`. | counts by largest prime. | seconds |
+| `level61/README.md` | How to reproduce `prop:level61cores`. | — | — |

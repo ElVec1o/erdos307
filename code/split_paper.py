@@ -90,7 +90,9 @@ base surviving the certificate was first decided over all $T$ with $|T|\le6$: ab
 splits, no factorisation, and no two--cycle. The closure of level $60$ covers every $|T|$ by other
 means: a mass bound on the free tail in the pair sector, and in the single--tail sector a split
 enumeration and a tail sieve, one for each of two ranges of the tail. It is computer--assisted and
-only partly formalised: the split enumeration is not in Lean. A heuristic model and a breeder form for
+only partly formalised: the split enumeration is not in Lean. A part of level~$61$ is excluded as well: no
+solution of that size has its \emph{core} (the primes on the side of its largest prime, that prime
+excepted, multiplied together) in either of two explicit families; this too is computer--assisted, is not formalised, and does not close level~$61$. A heuristic model and a breeder form for
 certificate search are included.
 \end{abstract}"""
 

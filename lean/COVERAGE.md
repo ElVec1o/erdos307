@@ -1,6 +1,6 @@
 # Formal coverage of `paper/erdos307.tex`
 
-**99 of 158** labelled results are named by a Lean file in `Erdos307/` (*named*, not necessarily fully proved: an anchor can cover the whole statement, one component, or a statement conditional on explicit hypotheses; see `private/anchor_audit_2026-10.md`) (83 files, **0 `sorry`**).
+**99 of 164** labelled results are named by a Lean file in `Erdos307/` (*named*, not necessarily fully proved: an anchor can cover the whole statement, one component, or a statement conditional on explicit hypotheses; see `private/anchor_audit_2026-10.md`) (83 files, **0 `sorry`**).
 
 `lake env lean Check.lean` probes **478 declarations across all 83 modules**. Everything is on the
 three standard axioms or fewer, with no exceptions. `dfs_run`, the pruned-search execution that
@@ -358,3 +358,8 @@ the survivor count is 3,698, not 3,478.
 on the same side, `M^2 (u+v) = M N - M' N' = Delta > 0` and `u v = N'/M`. The proofs of `cor:level61height` and `cor:splitbalance`
 treated only the opposite-side (Frame Rule) case; both statements stand, the proofs now cover the same-side case. Found by a
 read-only review (2026-10-18); the released v1.76.0 text lacks it.
+
+## Not formalised: part of level 61 (added in v1.77.0)
+
+`prop:level61cores` and its lemmas `lem:coreid`, `lem:coreforced`, `lem:coremass`, `lem:corelarge`, `lem:coreforcedr` have no
+Lean file. The proposition is computer-assisted (`code/level61/`).
