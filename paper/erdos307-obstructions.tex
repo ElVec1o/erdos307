@@ -30,7 +30,7 @@
 \title{Obstructions for Erd\H{o}s Problem~\#307:\\ places, potentials, and two closures on the existence route}
 \author{Vico Bonfioli\thanks{\texttt{vicobonfioli@gmail.com}.
   See the acknowledgments for a candid note on the use of AI assistance in this work.}}
-\date{Version 1.76.3\quad 1 December 2026}
+\date{Version 1.76.4\quad 1 December 2026}
 
 \externaldocument[K-]{erdos307-core}
 \externaldocument[A-]{erdos307-computational}
@@ -1034,8 +1034,8 @@ The consequence is for the organisation of a level search, and it is independent
 Proposition~\ref{K-prop:levelbarrier}. That proposition says level $60$ has infinitely many admissible
 supports; this one says that even the part reachable with bounded primes is not exhausted by the
 base--plus--tail organisation, because the admissible supports do not form a tree under adjunction.
-Closing every one--new--prime family at level $60$, which is question~(i) of
-Section~\ref{K-sec:status} of the core note, would therefore still not close level $60$. The searches of
+Closing every one--new--prime family at level~$60$ would therefore not by itself have
+closed level~$60$; Proposition~\ref{A-prop:level60closed} also treats the pair sector. The searches of
 Propositions~\ref{A-prop:tailkill} and~\ref{K-prop:close59} are stated over one--new--prime families
 throughout and are unaffected; what changes is the reading of what completing them would buy.
 
@@ -1472,10 +1472,9 @@ class rather than the Schinzel class, hence open for every non-degenerate sequen
 Proposition~\ref{K-prop:tailbound} a prime tail satisfies $q\le4N$, so the exponential orbit supplies
 no candidate past a bounded initial segment and the question is neither Lehmer nor Schinzel. It is a
 finite search over the divisors $m\mid4D$ with $AB+Dm^2$ a square, which
-Remark~\ref{A-rem:notlehmer} makes heuristically empty on all $34$ immune families. The residue is
-thus smaller and better located than it was, and still undecided: the bound is proved, the
-emptiness is not, and no base outside the immune list has been examined at all. That is why nothing
-in this paper decides the problem.
+Remark~\ref{A-rem:notlehmer} makes heuristically empty on all $34$ immune families. At this stage of the analysis the residue was smaller and better located than before, but the
+bound was proved and the emptiness was not; at level~$60$ it is now settled (Proposition~\ref{A-prop:level60closed}).
+Nothing in this paper decides the problem.
 \end{remark}
 
 The measurement does expose a sharp structural fact, which turns out to be exactly the barrier seen
@@ -1801,8 +1800,7 @@ mass estimate, that a set of primes of reciprocal sum at least $2$ has at least 
 \texttt{Erdos307.card\_union\_ge\_59\_of\_masses} applies it to two disjoint sets each of mass
 exceeding $1$; both carry $0$ \texttt{sorry}
 \textup{(\texttt{lean/Erdos307/RhoBarrier.lean})}. Their axiom lists are those of
-Theorem~\ref{K-thm:barrier} itself, the three standard axioms together with the
-\texttt{native\_decide} evaluation of the first $58$ primes. The same core proves
+Theorem~\ref{K-thm:barrier} itself, the three standard axioms. The same core proves
 \texttt{card\_ge\_59} of the barrier, which assumes $\sigma(P)\sigma(Q)=1$ instead; the two
 hypotheses differ and the shared step has been extracted rather than duplicated.
 

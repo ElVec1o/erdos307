@@ -31,7 +31,7 @@
        on products of prime--reciprocal sums}
 \author{Vico Bonfioli\thanks{\texttt{vicobonfioli@gmail.com}.
   See the acknowledgments for a candid note on the use of AI assistance in this work.}}
-\date{Version 1.76.3\quad 1 December 2026}
+\date{Version 1.76.4\quad 1 December 2026}
 
 \externaldocument[A-]{erdos307-computational}
 \externaldocument[B-]{erdos307-obstructions}
@@ -505,8 +505,8 @@ above $59$, each containing a prime beyond any prescribed bound.
 
 \begin{remark}[What the level barrier costs, and what it does not]\label{rem:levelbarrier}
 Proposition~\ref{prop:close59} closes level $59$ by enumerating its $49{,}961$ admissible supports,
-and Proposition~\ref{A-prop:tailkill} together with the search of Remark~\ref{A-rem:notlehmer} closes
-level $60$ by adjoining one prime to each. The obvious continuation is to enumerate the admissible
+and Proposition~\ref{A-prop:tailkill} together with the search of Remark~\ref{A-rem:notlehmer} treats the one--new--prime part of level~$60$ by adjoining one prime to
+each, and Proposition~\ref{A-prop:level60closed} closes level~$60$. The obvious continuation is to enumerate the admissible
 $60$--element supports and repeat. Proposition~\ref{prop:levelbarrier} says there is no such
 enumeration \emph{of supports}.
 
@@ -1077,9 +1077,9 @@ $\sum1/p$ among $k$--element prime sets, is isolated as an explicit hypothesis o
 \texttt{hRatio\_of\_extremal}), which is why Theorem~\ref{thm:barrier} appears above in the
 hypothesis-free form \texttt{erdos307\_barrier\_closed}.
 
-On the trust boundary: there is none beyond the logic. Every declaration in the development,
-without exception, depends only on \texttt{propext}, \texttt{Classical.choice} and
-\texttt{Quot.sound}; there is no \texttt{native\_decide} site and no \texttt{ofReduceBool}.
+On the trust boundary of the main library: there is none beyond the logic. Every declaration in it, without exception, depends only on \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}; there is no \texttt{native\_decide} site and no \texttt{ofReduceBool} there. The separate
+level--$60$ tier does use \texttt{native\_decide} (Proposition~\ref{A-prop:level60closed}).
 
 The one that resisted was the pruned search behind Proposition~\ref{prop:close59}. \texttt{dfs}
 compares rationals, and the Lean kernel cannot reduce a \texttt{Rat} comparison at all, since

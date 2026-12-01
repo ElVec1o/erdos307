@@ -35,9 +35,10 @@ whose Conjecture~4 states \#307 in these terms; the identification of the two pr
 in neither literature.
 
 We prove a rigidity lemma, that each prime--reciprocal sum is already in lowest terms and hence
-$P\cap Q=\varnothing$, and a barrier: any solution has $|P\cup Q|\ge60$ and
-$\min(\prod P,\prod Q)>3.50\times10^{57}$, for both members and without hypotheses. This is the
-first valid unconditional bound of its kind; the only prior candidate rests on an invalid step, for
+$P\cap Q=\varnothing$, and a barrier: any solution has $|P\cup Q|\ge61$ and
+$\min(\prod P,\prod Q)>5.89\times10^{58}$, for both members and without hypotheses. The last step,
+that no solution has $|P\cup Q|=60$, is a computer--assisted proof given in the computational
+companion. This is the first valid unconditional bound of its kind; the only prior candidate rests on an invalid step, for
 which we give an explicit model. The barrier is uniform in the period, so it bounds the whole
 Ufnarovski--\AA hlander cycle conjecture and not only its period--two case, and a parity dichotomy
 shows that an all--odd cycle would need at least $1412$ primes.
@@ -52,8 +53,10 @@ For the coprime relaxation recorded with the problem we show that the solutions 
 element $1$ are exactly the primary pseudoperfect numbers, so that case is equivalent to Erd\H{o}s
 Problem~\#313; the $1$--free case needs $1414$ members and carries an obstruction \#313 does not.
 
-The results are formalised in Lean~4, with every declaration depending only on the standard axioms
-and no appeal to kernel--external evaluation. A companion note records the exploratory and negative
+Much of this is formalised in Lean~4. The main library, which contains the barrier as far as
+$|P\cup Q|\ge60$, uses only the three standard axioms and no evaluation outside the kernel. The step
+to $61$ is checked in part, in a separate tier that uses \texttt{native\_decide}, under one named
+hypothesis that is not in Lean. A companion note records the exploratory and negative
 material, and one positive result: both Pythagorean layers have density zero on the squarefree
 stratum, with a rate. The problem remains open.
 \end{abstract}"""
@@ -71,8 +74,9 @@ COMP_B_SECS = ["sec:ff", "sec:exclosure"]                          # why methods
 COMP_C_SECS = ["sec:ladderplus", "sec:sqsieve", "app:sieve"]       # the analytic route
 
 COMP_A_ABSTRACT = r"""\begin{abstract}
-A solution of Erd\H{o}s Problem~\#307 is a two--cycle of the arithmetic derivative, and any solution
-has $|P\cup Q|\ge60$. This note records the computation that decides the level--$60$ families.
+A solution of Erd\H{o}s Problem~\#307 is a two--cycle of the arithmetic derivative. This note records
+the computations at level $60$. They end in the statement that no solution has $|P\cup Q|=60$
+(Proposition~\ref{prop:level60closed}), so that every solution has $|P\cup Q|\ge61$.
 The certificate of Proposition~\ref{prop:tailkill} empties $31{,}219$ of the $49{,}961$ admissible
 bases by a Jacobi symbol, and trial division to $10^{6}$ leaves $7{,}713$. For the rest we give the
 split sieve: writing a cycle on a family $S\cup M$ as $a=\prod(T\cup M)$, $b=\prod(S\setminus T)$,
@@ -82,9 +86,12 @@ rather than a hypothesis, and by the anatomy lemma it is a congruence at each pr
 a factor $1/r$ each; $\prod_{p\in S}(1+1/p)$ subsets survive out of $2^{|S|}$. Neither statement
 mentions the cofactor $A_S$, so the criterion reaches the families whose $A_S$ is composite and, the
 tail being arbitrary, the pair sector, both of which the arity--one method cannot. Every level--$60$
-base surviving the certificate is decided over all $T$ with $|T|\le6$: about $9\times10^{11}$ splits,
-no factorisation, and no two--cycle. The heuristic model and a breeder form for certificate search
-are included. The range $|T|\ge7$ is not decided and its price is stated.
+base surviving the certificate was first decided over all $T$ with $|T|\le6$: about $9\times10^{11}$
+splits, no factorisation, and no two--cycle. The closure of level $60$ covers every $|T|$ by other
+means: a mass bound on the free tail in the pair sector, and in the single--tail sector a split
+enumeration and a tail sieve, one for each of two ranges of the tail. It is computer--assisted and
+only partly formalised: the split enumeration is not in Lean. A heuristic model and a breeder form for
+certificate search are included.
 \end{abstract}"""
 
 COMP_B_ABSTRACT = r"""\begin{abstract}

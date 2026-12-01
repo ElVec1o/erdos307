@@ -1,6 +1,6 @@
 # On the equation n″ = n and Erdős Problem #307
 
-**Version 1.76.3 · 1 December 2026** · Erdős #307 is **open**; this repository holds the paper, its Lean formalization, and every program behind its numbers.
+**Version 1.76.4 · 1 December 2026** · Erdős #307 is **open**; this repository holds the paper, its Lean formalization, and every program behind its numbers.
 
 **Author:** Vico Bonfioli — <vicobonfioli@gmail.com>
 
@@ -194,8 +194,8 @@ data/certs/   independently checkable ECPP primality certificates: the immune fa
   compares the label sets to enforce that.
 - **Lean:** `cd lean && lake exe cache get && lake build` (Lean / mathlib `v4.30.0`). Then
   `lake env lean Check.lean` prints the axiom dependencies of 478 declarations across all 83 modules
-  — everything depends only on `propext, Classical.choice, Quot.sound` (no `sorryAx`), with exactly
-  no exceptions: there is no `native_decide` anywhere in the development.
+  — everything there depends only on `propext, Classical.choice, Quot.sound` (no `sorryAx`), with no
+  exceptions: there is no `native_decide` in the main library (the separate second tier uses it).
 - **Code:** Rust (`rustc -O -o NAME NAME.rs`) for the heavy computations, PARI/GP (`gp -q -f NAME.gp`)
   for primality and class-group work, and a few legacy Python 3 scripts (`sympy`, `numpy`).
 ### Repository provenance

@@ -29,7 +29,7 @@
        on products of prime--reciprocal sums}
 \author{Vico Bonfioli\thanks{\texttt{vicobonfioli@gmail.com}.
   See the acknowledgments for a candid note on the use of AI assistance in this work.}}
-\date{Version 1.76.3\quad 1 December 2026}
+\date{Version 1.76.4\quad 1 December 2026}
 
 \begin{document}
 \maketitle
@@ -530,8 +530,8 @@ above $59$, each containing a prime beyond any prescribed bound.
 
 \begin{remark}[What the level barrier costs, and what it does not]\label{rem:levelbarrier}
 Proposition~\ref{prop:close59} closes level $59$ by enumerating its $49{,}961$ admissible supports,
-and Proposition~\ref{prop:tailkill} together with the search of Remark~\ref{rem:notlehmer} closes
-level $60$ by adjoining one prime to each. The obvious continuation is to enumerate the admissible
+and Proposition~\ref{prop:tailkill} together with the search of Remark~\ref{rem:notlehmer} treats the one--new--prime part of level~$60$ by adjoining one prime to
+each, and Proposition~\ref{prop:level60closed} closes level~$60$. The obvious continuation is to enumerate the admissible
 $60$--element supports and repeat. Proposition~\ref{prop:levelbarrier} says there is no such
 enumeration \emph{of supports}.
 
@@ -851,15 +851,15 @@ $r+s\ge110$ where the true bound is $M(2,5)=40{,}259$, larger by factors of $24.
 
 The barrier of Section~\ref{sec:barrier} bounds a solution; it does not exclude one. This section
 records the programme that attempted the exclusion level by level, its completeness, and the point
-at which it provably stops. Nothing here is used by the results of the core note.
+at which the certificate method provably stops (level~$60$ is closed by other means). Nothing here is used by the results of the core note.
 
-\begin{remark}[Verification tier, and why the ladder stops here]\label{rem:tier60}
+\begin{remark}[Verification tier at level $59$, and why that search does not extend]\label{rem:tier60}
 Theorem~\ref{thm:barrier} is machine--checked in Lean~4, and so is
 Proposition~\ref{prop:close59}: the theorem \texttt{erdos307\_sixty} formalises the entire
 argument; the forced--primes and element bounds, the Pythagorean plus--square, and a pruned
 depth--first search over the pool whose \emph{completeness is proved, not assumed}
 (\texttt{dfs\_sound}), the search itself running under the kernel; on top of the
-two independent unverified programs. The level cannot be climbed further by finite means: already at $|U|=60$ the family
+two independent unverified programs. That search does not extend to level~$60$: already at $|U|=60$ the family
 $U=\{p_1,\dots,p_{59}\}\cup\{q\}$ qualifies for \emph{every} prime $q>277$, and on it the two square
 conditions read $x^2=Aq+\Pi_{59}$, $y^2=Bq+\Pi_{59}$ with $A,B=N_{59}\pm2\Pi_{59}$, i.e.\ the
 Pell--type system $Bx^2-Ay^2=-4\Pi_{59}^2$ with $113$--digit coefficients. We verified that no
@@ -878,9 +878,9 @@ together with the divisibility $m\mid D(b)$ (then $q=D(b)/m$, required prime); v
 exhaustively on a $12$--prime toy universe. Equivalently, the deficit $1-\sigma(m)\sigma(b)$ must
 equal $m^2/\Pi_{59}$ \emph{exactly}: the circularity $\Delta_0=M_0N(1-s_{M_0}s_N)$ of
 Section~\ref{sec:frame} in its purest form, with the deviation forced to be the perfect square
-$m^2$. Closing even this one family is thus a $2^{58}$--fold exact--coincidence search of the same
-type as \#307 itself (expected count ${\sim}2^{58}/\Pi_{59}\approx10^{-95}$): each rung of the
-ladder past $60$ contains the whole problem. The one case with \emph{no} free large prime (a
+$m^2$. Deciding this family by that equation alone would be a $2^{58}$--fold exact--coincidence search of the same
+type as \#307 itself (expected count ${\sim}2^{58}/\Pi_{59}\approx10^{-95}$);
+Proposition~\ref{prop:tailkill} avoids it. The one case with \emph{no} free large prime (a
 $60$--set drawn entirely from small primes) is instead a finite search, and empty in the
 minimal range: a direct both--squares enumeration of all $60$--prime sets with $T>2$ supported in
 the first $70$ primes ($4{,}011{,}289$ sets; \texttt{code/hunt/close60.rs}) finds none passing even the
@@ -888,8 +888,7 @@ plus--square, so no level--$60$ solution has all its primes $\le349$. (The first
 $1{,}258{,}448$ sets, also empty, and reproduce independently.) By
 Corollary~\ref{cor:kdetermined} this verdict is decisive rather than provisional: at these masses a
 support passing the plus-- and minus--squares, with the parity of Proposition~\ref{prop:ladder}(2),
-\emph{is} a two--cycle, so a survivor would have been a solution and not a candidate. The
-enumeration extends with compute.
+\emph{is} a two--cycle, so a survivor would have been a solution and not a candidate. These are partial checks; Proposition~\ref{prop:level60closed} has since closed level~$60$ as a whole.
 \end{remark}
 
 \begin{proposition}[The canonical tail family is empty: a reciprocity kill]\label{prop:tailkill}
@@ -921,9 +920,9 @@ core, \texttt{code/hunt/survivor\_kill.rs}; the found factors are kept as a pair
 a kill certificate (an odd--multiplicity basis piece $P$ with $(D_S\mid P)=-1$) needs no
 primality testing at all), pushed to $\rho$--budget $10^6$ with a Pollard $p-1$ stage, closes a
 further $15{,}264$: in total $46{,}483$ of the $49{,}961$ one--new--prime families at level $60$
-are proven empty ($93.0\%$). The $3{,}478$ still open ($3{,}444$ of them once
-Proposition~\ref{prop:immunedecide} has emptied the $34$ immune ones) resist all of this for a
-structural reason,
+are proven empty ($93.0\%$). The $3{,}478$ left open by this attack ($3{,}444$ of them once
+Proposition~\ref{prop:immunedecide} has emptied the $34$ immune ones; all are closed by Proposition~\ref{prop:level60closed})
+resisted it for a structural reason,
 not a want of effort: each is Baillie--PSW \emph{composite} yet has no prime factor below ${\sim}
 10^{12}$, so its $A_S$ (or $B_S$) is a \emph{balanced} semiprime of two ${\sim}57$--digit primes,
 splitting one is factoring at cryptographic scale. Two cheap tests confirm no shortcut survives:
@@ -964,10 +963,11 @@ $J(a\mid\cdot)$. The primality itself is not formalised and cannot presently be:
 route to a large prime is \texttt{lucas\_primality}, which needs a complete factorisation of
 $n-1$, and that is precisely what the $0$ of $34$ above rules out. Note the two counts answer different questions and both are correct: $81$ is the
 number of prime pairs, $34$ the number of \emph{immune} families among them. A complete kill/immune split of the residual is in any case beyond feasible
-computation, and the honest state of the single--tail sector is \emph{$46{,}483$ empty
+computation, and the state of the single--tail sector after this campaign was \emph{$46{,}483$ empty
 \textup{[P]} and $3{,}478$ open}, the latter including the $34$ immune ones, whose primality the
 \textup{APRCL} run above makes unconditional \textup{[P]}; Proposition~\ref{prop:immunedecide} then
-empties those $34$, leaving $3{,}444$.
+empties those $34$, leaving $3{,}444$, all since closed
+by Proposition~\ref{prop:level60closed}.
 \end{proof}
 
 \begin{proposition}[Sector decomposition of level $60$]\label{prop:sectors}
@@ -994,9 +994,10 @@ Dirichlet, admissible $q$ survive any finite set of such conditions. Hence a tai
 congruence kill iff $(D_S\mid\ell)=-1$ for some $\ell\mid A_SB_S$, which the Jacobi symbol
 detects for $31{,}219$ bases, and partial factorisation (\texttt{code/hunt/survivor\_kill.rs}) for a
 further $15{,}264$: in total $46{,}483$ of the $49{,}961$ single--tail families at level $60$ are
-proven empty ($93.0\%$) and $3{,}478$ remaining open. Of the latter, $34$ have $A_S$ and $B_S$ both
+proven empty ($93.0\%$) and $3{,}478$ left open by this method. Of the latter, $34$ have $A_S$ and $B_S$ both
 prime and are emptied by Proposition~\ref{prop:immunedecide}; the other $3{,}444$ carry a balanced
-${\sim}57$--digit semiprime and are factoring--hard.
+${\sim}57$--digit semiprime, factoring--hard for this method;
+Proposition~\ref{prop:level60closed} closes them without factoring.
 The $34$ immune families are not a bottleneck; they are the tractable ones, and they are empty.
 Immunity means $A_S$ is prime, and that is exactly what makes the family decidable directly.
 
@@ -1140,22 +1141,20 @@ propagate to $A_S=N_S+2D_S$: at the wall the residual behaves as a set of pairwi
 semiprimes, and no amount of shared structure among the bases is going to split them.
 \textup{(\texttt{code/batchgcd.gp})}
 
-Level $60$ is therefore not an exponential obstruction but a factoring
-project: the $34$ with $A_S$ prime are already done, and $3{,}444$ integers of $114$ digits remain.
+By this route alone, level~$60$ would be not an exponential obstruction but a factoring project: the $34$ with $A_S$ prime are already done, and $3{,}444$ integers of $114$ digits remain.
 A $114$--digit general number field sieve is routine, costing core--days apiece rather than the
 $3.2\times10^7$ core--years the divisor search of Proposition~\ref{prop:tailbound} would demand, a
-reduction by six orders of magnitude. It should be said plainly that this does not by itself deliver
-$|P\cup Q|\ge61$. The single--tail sector is only one of the two cases of
+reduction by six orders of magnitude. It should be said plainly that this would not by itself deliver $|P\cup Q|\ge61$. The single--tail sector is only one of the two cases of
 Proposition~\ref{prop:sectors}; the other, the pair sector, is empty by Proposition~\ref{prop:pairclosed}, without
-factoring. What has changed is the character of the obstruction: level $60$ is no
-longer exponential in $|S|$, but linear in the number of families, each at the cost of one
-factorisation.
+factoring. What this changes is the character of the obstruction: on this route level~$60$ would be
+linear in the number of families, each at the cost of one factorisation, and not exponential in $|S|$.
+Proposition~\ref{prop:level60closed} closes level~$60$ without any of these factorisations.
 
-Those $3{,}478$ are expected to be empty, and by a wide margin: evaluating the expected count of
+Those $3{,}478$ were expected to be empty (they are now proved so), and by a wide margin: evaluating the expected count of
 Remark~\ref{rem:killcount} over them, with $\kappa_S\le1$ and the tail sum bounded by
 $\log\log(tD_S)$, gives at most $5.5\times10^{-108}$, the bases having $D_S$ of $113$ digits. The
 divergence of the global count comes from large $a$ and not from this level, and the first solution
-the heuristic locates sits at $10^{116.7}$ or beyond. So the factoring wall guards the verification of
+the heuristic locates sits at $10^{116.7}$ or beyond. So the factoring wall guarded the verification of
 something the heuristic already asserts, rather than a plausible solution. The weapon is intrinsically \emph{arity--one}, and provably fails on the pair sector. With
 $s=p+q$, $t=pq$, a pair--sector member requires the two simultaneous squares $x^2=A_Wt+D_Ws$ and
 $y^2=B_Wt+D_Ws$ (the would--be third condition $s^2-4t=\square$ is automatic, being $(p-q)^2$),
@@ -1331,8 +1330,8 @@ the range of $m$ in exact integer arithmetic, with $0$ ambiguous cases, recovers
 $18{,}234{,}653$, and agrees with an independent implementation on every count. The algebraic core is formalised
 (\texttt{Erdos307.pair\_squares}, \texttt{pair\_tail\_bound}, \texttt{pair\_char\_square}, \texttt{pair\_legendre};
 \texttt{lean/Erdos307/PairClosed.lean}). The finite check itself is also formalised, at a tier that adds one compiled evaluation (\texttt{native\_decide}): \texttt{Erdos307.pair\_sector\_empty} in \texttt{lean/Erdos307/Computational/}, which is not imported by the main library. Proposition~\ref{prop:pairlocal} is not contradicted: it concerns the family
-with both new primes free, and here the sector's own mass condition bounds the one tail that remains. Level $60$ is
-thereby reduced to the $3{,}444$ open single--tail families.
+with both new primes free, and here the sector's own mass condition bounds the one tail that remains. This reduces level~$60$ to the $3{,}444$ single--tail families the campaign left open, which
+Proposition~\ref{prop:level60closed} closes.
 
 \begin{remark}[Anatomy of the certificate; the empirical $5/8$ law]\label{rem:fiveeighths}
 Writing $D=2D_1$, the reciprocity signs in the certificate cancel
@@ -1396,7 +1395,7 @@ one--sided argument can give.
 Every kill is a proof that no solution hides in that family, but if \#307 has a solution, the
 solution's own family is unkillable, so no accumulation of kills can overshoot the truth: the
 program's asymptote \emph{is} the existence question. Together with the self--similarity of
-Remark~\ref{rem:tier60} (each rung past $60$ contains the whole problem), this locates the
+Remark~\ref{rem:tier60} , this locates the
 campaign precisely: it corners where a solution could live, one certified region at a time, and
 can terminate only if \#307 has answer \textsc{no}, which the heuristics disfavour.
 \end{remark}
@@ -1491,9 +1490,10 @@ with $\omega(a)=k$ and $0<|\sigma(a)-1|$ doubly exponentially small in $k$, from
 $1-\sigma=7.8\times10^{-592}$ at $k=12$, and from above $\sigma-1=4.6\times10^{-591}$ at the same
 $k$ \textup{(\texttt{code/sigma\_gap.gp})}. So $|\sigma(a)-1|\ge f(\omega(a))$ is false for every
 positive $f$, and the unconditional $1/a$ is of the right shape. Nothing in the cycle
-equations forbids $a'-a=1$. A barrier past $60$ must therefore come from a mechanism that bounds
+equations forbids $a'-a=1$. A further mass argument must therefore come from a mechanism that bounds
 $\sigma(a)$ away from $1$ without appealing to the size of $U$, which is what
-Theorem~\ref{thm:barrier} does in the opposite direction, and we know of none.
+Theorem~\ref{thm:barrier} does in the opposite direction, and we know of none; level~$60$ was closed by
+computation instead (Proposition~\ref{prop:level60closed}).
 
 The same reduction locates the extreme case. Writing $c=b-a$, the identity
 $\sigma(U)-2=(t-1)^2/t=c^2/D$ is the minus layer $D'-2D=c^2$, and $\gcd(c,D)=\gcd(b-a,ab)=1$ because
@@ -1506,8 +1506,8 @@ $66{,}198$, and none extends: for the first three $a+1$ is prime, so $(a+1)'=1$,
 $a+1$ is not squarefree. The branch is not excluded, only unsearched, since the barrier puts it above
 $10^{56}$. The level--$59$
 computation that gives $|U|\ge60$ is, in these terms, an exhaustive verification that
-$\sigma(a)>t_{59}$, and Proposition~\ref{prop:levelbarrier} says the same verification is unavailable
-one level up.
+$\sigma(a)>t_{59}$, and Proposition~\ref{prop:levelbarrier} says the same enumeration of supports is unavailable
+one level up (Proposition~\ref{prop:level60closed} proceeds otherwise).
 
 \begin{remark}[The tail is not a Lehmer question]\label{rem:notlehmer}
 Remark~\ref{rem:whatisleft} names the exponential Pell orbit of Remark~\ref{rem:lehmer} as the only live branch, and it is natural to read the surviving question as the primality of a term $q_n$ along it. That reading does not hold. The orbit is genuinely infinite and both square conditions do hold along all of it; what fails is that no term past $N$ can be prime, by Proposition~\ref{prop:tailbound}. The single identity responsible is $A-B=4D$, used elsewhere only to form the Pell
@@ -1749,10 +1749,10 @@ exact to. So
 \[ |P\cup Q|=60\ \text{is impossible in every such sector,} \]
 and any support of size $60$ must have $\omega(d)\ge13$ or a sector prime exceeding $71$. This does
 not move Theorem~\ref{thm:barrier}, whose $60$ is proved by a different route and over all supports;
-what it does is remove the entire low--$\omega$, small--prime part of the sector decomposition from
-the level--$60$ frontier.
+what it does is remove the entire low--$\omega$, small--prime part of the sector decomposition from the level--$60$ analysis (level~$60$ is closed as a whole by
+Proposition~\ref{prop:level60closed}).
 
-The sectors that could reach $60$ form a \emph{finite} set, which is worth recording because the sector decomposition appears to range over unboundedly many $d$. At level $60$ the
+The sectors a priori able to reach $60$ (none does, Proposition~\ref{prop:level60closed}) form a \emph{finite} set, which is worth recording because the sector decomposition appears to range over unboundedly many $d$. At level $60$ the
 support is a $59$--prime base together with one tail prime, and a base element $x$ satisfies
 $T_{58}+1/x\ge2$, so $x\le1/(2-T_{58})=793.6\ldots$; every prime up to $167$ lies in the base, and
 $d$ is a subset of the $138$ primes at most $787$. So the question ``which sectors admit
@@ -1863,15 +1863,14 @@ $\omega(m)\le7$ pass, $4.7081\times10^{10}$ candidates and $771$ survivors, agre
 The same search has been run over \emph{every} admissible base, which matters because
 Proposition~\ref{prop:tailbound} requires no primality of $A_S$ or $B_S$, only the algebra. The $34$
 immune families are the ones left after the Jacobi kill and the factoring attack, and their immunity
-is conditional on a Baillie--PSW verdict; the other $3{,}444$ of the $3{,}478$ open families are open
-precisely because $A_S$ or $B_S$ is a balanced semiprime nobody can split. The tail search does not
+is conditional on a Baillie--PSW verdict; the other $3{,}444$ of the $3{,}478$ families left open by the campaign were left so because $A_S$ or $B_S$ is a balanced semiprime nobody can split. The tail search does not
 care. Over all $49{,}961$ admissible bases at $\omega(m)\le4$, which is $99.2\%$ of the expected count
 per base, the run is $9.1296\times10^{10}$ candidates, $1{,}469$ survive the modular cascade, and
 exact \texttt{issquare} kills all $1{,}469$. Every survivor was additionally checked to satisfy
 $m\mid 4D$, the hypothesis the proposition needs. So
 \[ \textup{no admissible base admits a Pythagorean tail prime with }\omega(m)\le4, \]
 unconditionally and with no primality input. Where Proposition~\ref{prop:tailkill} leaves $3{,}478$
-of the one--new--prime families at level $60$ open, of which $34$ only conditionally immune, this
+of the one--new--prime families at level $60$ undecided, of which $34$ only conditionally immune, this
 leaves none open on the stated slice. It is a slice result and not a proof: the untested remainder is
 $0.8\%$ of the expected count per base, and $\omega(m)\ge5$ is untested.
 The run is \texttt{code/tailsearch.rs} (a cascade of quadratic--residue filters modulo primes coprime
@@ -3230,9 +3229,9 @@ $\sum1/p$ among $k$--element prime sets, is isolated as an explicit hypothesis o
 \texttt{hRatio\_of\_extremal}), which is why Theorem~\ref{thm:barrier} appears above in the
 hypothesis-free form \texttt{erdos307\_barrier\_closed}.
 
-On the trust boundary: there is none beyond the logic. Every declaration in the development,
-without exception, depends only on \texttt{propext}, \texttt{Classical.choice} and
-\texttt{Quot.sound}; there is no \texttt{native\_decide} site and no \texttt{ofReduceBool}.
+On the trust boundary of the main library: there is none beyond the logic. Every declaration in it, without exception, depends only on \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}; there is no \texttt{native\_decide} site and no \texttt{ofReduceBool} there. The separate
+level--$60$ tier does use \texttt{native\_decide} (Proposition~\ref{prop:level60closed}).
 
 The one that resisted was the pruned search behind Proposition~\ref{prop:close59}. \texttt{dfs}
 compares rationals, and the Lean kernel cannot reduce a \texttt{Rat} comparison at all, since
@@ -5377,8 +5376,8 @@ The consequence is for the organisation of a level search, and it is independent
 Proposition~\ref{prop:levelbarrier}. That proposition says level $60$ has infinitely many admissible
 supports; this one says that even the part reachable with bounded primes is not exhausted by the
 base--plus--tail organisation, because the admissible supports do not form a tree under adjunction.
-Closing every one--new--prime family at level $60$, which is question~(i) of
-Section~\ref{sec:status}, would therefore still not close level $60$. The searches of
+Closing every one--new--prime family at level~$60$ would therefore not by itself have
+closed level~$60$; Proposition~\ref{prop:level60closed} also treats the pair sector. The searches of
 Propositions~\ref{prop:tailkill} and~\ref{prop:close59} are stated over one--new--prime families
 throughout and are unaffected; what changes is the reading of what completing them would buy.
 
@@ -5815,10 +5814,9 @@ class rather than the Schinzel class, hence open for every non-degenerate sequen
 Proposition~\ref{prop:tailbound} a prime tail satisfies $q\le4N$, so the exponential orbit supplies
 no candidate past a bounded initial segment and the question is neither Lehmer nor Schinzel. It is a
 finite search over the divisors $m\mid4D$ with $AB+Dm^2$ a square, which
-Remark~\ref{rem:notlehmer} makes heuristically empty on all $34$ immune families. The residue is
-thus smaller and better located than it was, and still undecided: the bound is proved, the
-emptiness is not, and no base outside the immune list has been examined at all. That is why nothing
-in this paper decides the problem.
+Remark~\ref{rem:notlehmer} makes heuristically empty on all $34$ immune families. At this stage of the analysis the residue was smaller and better located than before, but the
+bound was proved and the emptiness was not; at level~$60$ it is now settled (Proposition~\ref{prop:level60closed}).
+Nothing in this paper decides the problem.
 \end{remark}
 
 The measurement does expose a sharp structural fact, which turns out to be exactly the barrier seen
@@ -6144,8 +6142,7 @@ mass estimate, that a set of primes of reciprocal sum at least $2$ has at least 
 \texttt{Erdos307.card\_union\_ge\_59\_of\_masses} applies it to two disjoint sets each of mass
 exceeding $1$; both carry $0$ \texttt{sorry}
 \textup{(\texttt{lean/Erdos307/RhoBarrier.lean})}. Their axiom lists are those of
-Theorem~\ref{thm:barrier} itself, the three standard axioms together with the
-\texttt{native\_decide} evaluation of the first $58$ primes. The same core proves
+Theorem~\ref{thm:barrier} itself, the three standard axioms. The same core proves
 \texttt{card\_ge\_59} of the barrier, which assumes $\sigma(P)\sigma(Q)=1$ instead; the two
 hypotheses differ and the shared step has been extracted rather than duplicated.
 
