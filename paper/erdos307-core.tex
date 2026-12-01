@@ -31,7 +31,7 @@
        on products of prime--reciprocal sums}
 \author{Vico Bonfioli\thanks{\texttt{vicobonfioli@gmail.com}.
   See the acknowledgments for a candid note on the use of AI assistance in this work.}}
-\date{Version 1.77.0\quad 1 December 2026}
+\date{Version 1.77.1\quad 2 December 2026}
 
 \externaldocument[A-]{erdos307-computational}
 \externaldocument[B-]{erdos307-obstructions}
@@ -1684,8 +1684,9 @@ $\ell\nmid AB$, the frequency of $\ell\mid A\pm B$ equals that of random norms o
 $\ell=3,5,7,17,23,31$; every raw bias is explained by which primes the support contains
 \textup{(\texttt{code/sqrt2\_auxmod.gp})}.
 \end{enumerate}
-The only arithmetic a proof can use is therefore the prime content of the support, and its first moment
-is exhausted at $|U|\ge60$.
+The only arithmetic a proof can use is therefore the prime content of the support. Its first moment,
+the mass, gives the bound $|U|\ge59$ of Theorem~\ref{thm:barrier} and no further level; the later steps,
+to $60$ and to $61$, use further arithmetic.
 \end{remark}
 
 \section{Prior and concurrent work}\label{sec:prior}

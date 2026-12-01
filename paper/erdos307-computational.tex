@@ -30,7 +30,7 @@
 \title{The level--$60$ computation for Erd\H{o}s Problem~\#307:\\ a certificate, a split sieve, and the pair sector}
 \author{Vico Bonfioli\thanks{\texttt{vicobonfioli@gmail.com}.
   See the acknowledgments for a candid note on the use of AI assistance in this work.}}
-\date{Version 1.77.0\quad 1 December 2026}
+\date{Version 1.77.1\quad 2 December 2026}
 
 \externaldocument[K-]{erdos307-core}
 \externaldocument[B-]{erdos307-obstructions}
@@ -152,18 +152,17 @@ not a want of effort: each is Baillie--PSW \emph{composite} yet has no prime fac
 splitting one is factoring at cryptographic scale. Two cheap tests confirm no shortcut survives:
 a product--tree batch--GCD over all $37{,}484$ values $A_S,B_S$ finds only shared primes below
 $10^9$ (already found by $\rho$, so \emph{no} free kills), and Baillie--PSW leaves exactly
-$34$ families in which $A_S$ and $B_S$ are both \emph{probable} primes; these are immune
+$34$ families in which $A_S$ and $B_S$ are both \emph{probable} primes; at that stage these were immune
 \emph{conditionally on that primality} (a prime $A_S$ with $(D_S\mid A_S)=+1$ has no inert factor,
-hence no congruence obstruction for any $q$). The conditionality is not pedantry and not
-removable by more of the same computation: Baillie--PSW is rigorous only in its \emph{composite}
-verdicts, so the $46{,}483$ kills are unconditional while the $34$ immunities are not. Upgrading them
-would require primality \emph{certificates} for thirty-four $114$--digit integers (ECPP or a
-Pocklington factorisation of $A_S-1$). The elementary route does not reach: immunity needs
+hence no congruence obstruction for any $q$). That conditionality was not pedantry and was not removable by more of the same computation: Baillie--PSW is rigorous only in its \emph{composite}
+verdicts, so the $46{,}483$ kills were unconditional while the $34$ immunities were not. Upgrading them
+required primality \emph{certificates} for thirty-four $114$--digit integers (ECPP or a
+Pocklington factorisation of $A_S-1$). The elementary route did not reach: immunity needs
 \emph{both} $A_S$ and $B_S$ prime, and partial factorisation of $n-1$ (trial division to
 $3\times10^6$ together with the fully split part) leaves $\log F/\log n$ below $1/3$ on at least one
 side of every one of the $34$, so neither Pocklington ($F>\sqrt n$) nor
-Brillhart--Lehmer--Selfridge ($F>n^{1/3}$) applies to any family: $0$ of $34$ are certifiable this
-way (\texttt{code/immune\_certify.py}). This is now settled. Running the Adleman--Pomerance--Rumely
+Brillhart--Lehmer--Selfridge ($F>n^{1/3}$) applied to any family: $0$ of $34$ were certifiable this
+way (\texttt{code/immune\_certify.py}). The question is now settled. Running the Adleman--Pomerance--Rumely
 --Cohen--Lenstra test on all $68$ integers proves every one of them prime in $8$ seconds of
 wall clock, so the $34$ immunities upgrade from \textup{[C]} to \textup{[P]} and are
 \emph{unconditional} (\texttt{code/immune\_prove.gp}, PARI/GP $2.17.4$, whose \texttt{isprime} is a
@@ -641,7 +640,7 @@ Proposition~\ref{prop:lvl60factor} identifies it exactly with the roots of $D_S$
 there are only two once $A_S$ is prime. The immune part of the divergence was therefore never genuine,
 only an artifact of summing a local density over an unbounded range that
 Proposition~\ref{K-prop:tailbound} had already closed; the kills remove ${\sim}93\%$ of the count's mass,
-and Proposition~\ref{prop:immunedecide} removes the rest of the $34$ conditionally immune families'
+and Proposition~\ref{prop:immunedecide} removes the rest of the $34$ immune families'
 contribution unconditionally, both candidate values of $q$ failing outright, and the pair sector is empty by
 Proposition~\ref{prop:pairclosed}. The level--$60$ part of the count's ``weakly favours \textsc{yes}'' signal is therefore
 zero; the count itself, which ignores the $N(r)\le1$ rigidity, is unaffected.
@@ -1086,15 +1085,15 @@ $\omega(m)\le7$ pass, $4.7081\times10^{10}$ candidates and $771$ survivors, agre
 
 The same search has been run over \emph{every} admissible base, which matters because
 Proposition~\ref{K-prop:tailbound} requires no primality of $A_S$ or $B_S$, only the algebra. The $34$
-immune families are the ones left after the Jacobi kill and the factoring attack, and their immunity
-is conditional on a Baillie--PSW verdict; the other $3{,}444$ of the $3{,}478$ families left open by the campaign were left so because $A_S$ or $B_S$ is a balanced semiprime nobody can split. The tail search does not
+immune families are the ones left after the Jacobi kill and the factoring attack, and their immunity, first established only up to a Baillie--PSW verdict, rests on primality
+since proved (Proposition~\ref{prop:immunedecide}); the other $3{,}444$ of the $3{,}478$ families left open by the campaign were left so because $A_S$ or $B_S$ is a balanced semiprime nobody can split. The tail search does not
 care. Over all $49{,}961$ admissible bases at $\omega(m)\le4$, which is $99.2\%$ of the expected count
 per base, the run is $9.1296\times10^{10}$ candidates, $1{,}469$ survive the modular cascade, and
 exact \texttt{issquare} kills all $1{,}469$. Every survivor was additionally checked to satisfy
 $m\mid 4D$, the hypothesis the proposition needs. So
 \[ \textup{no admissible base admits a Pythagorean tail prime with }\omega(m)\le4, \]
 unconditionally and with no primality input. Where Proposition~\ref{prop:tailkill} leaves $3{,}478$
-of the one--new--prime families at level $60$ undecided, of which $34$ only conditionally immune, this
+of the one--new--prime families at level $60$ undecided, of which $34$ are immune, this
 leaves none open on the stated slice. It is a slice result and not a proof: the untested remainder is
 $0.8\%$ of the expected count per base, and $\omega(m)\ge5$ is untested.
 The run is \texttt{code/tailsearch.rs} (a cascade of quadratic--residue filters modulo primes coprime
