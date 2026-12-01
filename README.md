@@ -17,8 +17,11 @@ barrier results, and the computational scripts and enumerators behind every nume
 > **A candid note on AI assistance.** This work was carried out by the author with substantial
 > assistance from Anthropic's Claude, which contributed to the derivations, the exact and heuristic
 > computations, the Lean 4 formalization, and the drafting — and was also used to stress-test and
-> attempt to refute each claim. Every statement, proof, attribution, and line of the final text was
-> reviewed by the author, who is responsible for the contents.
+> attempt to refute each claim. The research directions and the prompts that produced the results came
+> from the author, who is responsible for the contents.
+>
+> **Thanks.** I. O. Bado pointed out two errors in version 1.76.2 (the comparison in `prop:phasecount`,
+> and the base used for the level-61 tail bound). Both are corrected in version 1.76.3.
 
 ## The problem
 

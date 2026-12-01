@@ -659,7 +659,7 @@ Consistency check: at the base of the first $58$ primes the mass regime gives $q
 while \texttt{Erdos307.elt\_le\_795} bounds the elements of a $59$--element support by $795$ through
 an unrelated argument \textup{(\texttt{code/level\_dichotomy.gp}; $400$ bases, $0$ failures)}.
 At level $61$ the second regime applies at the extremal base and gives $q\le1.0799\,D$ with
-$\log_{10}D=115.39$ (the extremal base is the first $60$ primes; the first $61$ primes, which is level $62$, give $1.1020\,D$ and $\log_{10}D=117.84$).
+$\log_{10}D=115.39$ (the extremal base is the first $60$ primes; the first $61$ primes, which is level $62$, give $1.1020\,D$ and $\log_{10}D=117.84$; I.~O.~Bado pointed out the correct base).
 
 
 \emph{The level--by--level programme survives its own barrier.} Together with Proposition~\ref{prop:levelbarrier} this splits the situation cleanly: at every level
@@ -1632,8 +1632,11 @@ actual contents.
 This work was carried out by the author with substantial assistance from Anthropic's Claude. The
 AI assistant contributed to the derivations, the exact and heuristic computations, the Lean~4
 formalisation, and the drafting of this note; it was also used to stress-test and attempt to
-refute each claim. All statements, proofs, attributions, and the final text were reviewed and are
-the responsibility of the author. The author thanks the contributors to the MathOverflow thread
+refute each claim. The research directions and the prompts that produced the results came from the author, who is
+responsible for the contents. I.~O.~Bado pointed out, in a private communication of October 2026, two
+errors in version~1.76.2: the proof of Proposition~\ref{A-prop:phasecount} took $\sigma(e)\ge t$,
+whereas $\sigma(e)<t$, and the base quoted for the tail bound at level~$61$ was that of level~$62$. Both
+are corrected here, and the author thanks him. The author also thanks the contributors to the MathOverflow thread
 \cite{MO320838}; in particular R.~Israel and J.~Rosen, whose observations are credited above.
 
 \emph{Where a proof of \textsc{no} would have to come from.} Four results of this note combine into a single statement about the shape any negative proof must
