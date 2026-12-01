@@ -26,15 +26,15 @@ abstract: >-
   the solution set, and the problem reduces to the halting of one explicit search. The largest
   element of a support is bounded by an explicit function of the others, and the 59 smallest are
   bounded at every level, which gives the first open level a stated size. The core formalisation carries
-  no non-standard axioms: all 477 probed declarations depend only on propext, Classical.choice and Quot.sound. A separate
+  no non-standard axioms: all 478 probed declarations depend only on propext, Classical.choice and Quot.sound. A separate
   tier (lean/Erdos307/Computational, lean/QNative) adds one native_decide axiom per compiled evaluation, 39 in all, for the
   level-60 closure. The problem itself remains open.
 authors:
   - family-names: Bonfioli
     given-names: Vico
     email: vicobonfioli@gmail.com
-version: 1.76.2
-date-released: '2026-10-18'
+version: 1.76.3
+date-released: '2026-12-01'
 type: software
 license: MIT
 repository-code: "https://github.com/ElVec1o/erdos307"

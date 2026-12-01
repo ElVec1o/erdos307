@@ -1,6 +1,6 @@
 # On the equation n″ = n and Erdős Problem #307
 
-**Version 1.76.2 · 18 October 2026** · Erdős #307 is **open**; this repository holds the paper, its Lean formalization, and every program behind its numbers.
+**Version 1.76.3 · 1 December 2026** · Erdős #307 is **open**; this repository holds the paper, its Lean formalization, and every program behind its numbers.
 
 **Author:** Vico Bonfioli — <vicobonfioli@gmail.com>
 
@@ -54,7 +54,10 @@ the Ufnarovski–Åhlander / Kovič `n″ = n` literature in both directions.
 
 - **Rigidity.** `Σ 1/p` is automatically in lowest terms, forcing `N_P = D_Q`, `N_Q = D_P`,
   `P ∩ Q = ∅` (Lean-formalized).
-- **Barrier.** Any solution has `|P ∪ Q| ≥ 59` and `min(∏P, ∏Q) ≥ 2.09 × 10⁵⁶`, for **both**
+- **Barrier.** Any solution has `|P ∪ Q| ≥ 61` and `min(∏P, ∏Q) > 5.89 × 10⁵⁸`. The last step
+  (level 60 is empty) is computer-assisted and only partly formalised: a separate `native_decide` tier
+  proves the bound 61 under one named hypothesis, `StageAList`, which is not in Lean. The bound is
+  reached in steps. First, any solution has `|P ∪ Q| ≥ 59` and `min(∏P, ∏Q) ≥ 2.09 × 10⁵⁶`, for **both**
   members, unconditionally — improving the strongest valid unconditional `n″ = n` bound in the
   literature (Kovič 2012's computer search, `x > 10⁴`) by ~52 orders of magnitude, and the
   conditional Kovič Prop. 17 (`3.23 × 10⁹`, when the smaller member is odd) by ~47. So all direct
@@ -66,15 +69,15 @@ the Ufnarovski–Åhlander / Kovič `n″ = n` literature in both directions.
   ([erdosproblems.com/307](https://www.erdosproblems.com/307)), which asserts it from "P, Q disjoint
   and ∑1/p ≥ 2". That implication does not hold as displayed, since the first 59 prime reciprocals
   already sum to 2.00235, so those hypotheses give Rosen's `≥ 59`; reaching 60 needs the 49,961
-  supports excluded one at a time. We claim the proof, not the statement. Any solution also has
-  `min(∏P, ∏Q) > 3.50 × 10⁵⁷`
-  — verified by two independent exact-integer programs (`code/close59.py`, `code/hunt/close59.rs`) **and
+  supports excluded one at a time. We claim the proof, not the statement. At this step
+  `min(∏P, ∏Q) > 3.50 × 10⁵⁷`. The bound `|P ∪ Q| ≥ 60`
+  is verified by two independent exact-integer programs (`code/close59.py`, `code/hunt/close59.rs`) **and
   machine-checked in Lean 4** (`erdos307_sixty`: the search's completeness is proved, not assumed;
   the enumeration's `dfs_run` step runs under the kernel's own `decide`, with no `native_decide`).
   The product
   bounds `Π₆₀ > 2.46 × 10¹¹⁵` and `min(∏P,∏Q) > 3.5053 × 10⁵⁷` are proved in the paper, not in Lean:
   `erdos307_sixty` proves `|P ∪ Q| ≥ 60` only. The coprime variant with `1 ∉ P∪Q` inherits the
-  full `≥ 60` bound (Cor. coprime60).
+  `≥ 60` bound (Cor. coprime60).
 - **The wall, named.** The obstruction is the *orderability of ℚ* (Artin–Schreier formal reality):
   twisted derivative 2-cycles **do** exist over `ℤ[i], ℤ[√−2], ℤ[ω], ℤ[√2]` (all verified exactly).
   An earlier claim that ℚ is the only number field where the barrier operates is **false** and has
@@ -149,8 +152,8 @@ where `erdos_307.barrier` is tagged `@[category research solved]` and carries
 cardinality bound upstream.
 
 That upstream copy is a snapshot of an earlier state of this work: it states `59 ≤ #(P ∪ Q)` and
-`4·10¹¹² ≤ (∏P)²`, i.e. `∏P ≥ 2.09×10⁵⁶`. The results here are now stronger — `|P ∪ Q| ≥ 60`
-(`prop:close59`, `erdos307_sixty`) and `min(∏P, ∏Q) > 3.50×10⁵⁷` — so the pinned statement should be
+`4·10¹¹² ≤ (∏P)²`, i.e. `∏P ≥ 2.09×10⁵⁶`. The results here are now stronger — `|P ∪ Q| ≥ 61`
+and `min(∏P, ∏Q) > 5.89×10⁵⁸` (`prop:level60closed`, `cor:level61bound`; computer-assisted, partly formalised) — so the pinned statement should be
 read as the version that was current when it was merged, not as the present state.
 
 The problem page ([erdosproblems.com/307](https://www.erdosproblems.com/307)) still asserts

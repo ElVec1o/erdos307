@@ -30,7 +30,7 @@
 \title{The level--$60$ computation for Erd\H{o}s Problem~\#307:\\ a certificate, a split sieve, and the pair sector}
 \author{Vico Bonfioli\thanks{\texttt{vicobonfioli@gmail.com}.
   See the acknowledgments for a candid note on the use of AI assistance in this work.}}
-\date{Version 1.76.2\quad 18 October 2026}
+\date{Version 1.76.3\quad 1 December 2026}
 
 \externaldocument[K-]{erdos307-core}
 \externaldocument[B-]{erdos307-obstructions}
@@ -39,8 +39,9 @@
 \maketitle
 
 \begin{abstract}
-A solution of Erd\H{o}s Problem~\#307 is a two--cycle of the arithmetic derivative, and any solution
-has $|P\cup Q|\ge60$. This note records the computation that decides the level--$60$ families.
+A solution of Erd\H{o}s Problem~\#307 is a two--cycle of the arithmetic derivative. This note records
+the computations at level $60$. They end in the statement that no solution has $|P\cup Q|=60$
+(Proposition~\ref{prop:level60closed}), so that every solution has $|P\cup Q|\ge61$.
 The certificate of Proposition~\ref{prop:tailkill} empties $31{,}219$ of the $49{,}961$ admissible
 bases by a Jacobi symbol, and trial division to $10^{6}$ leaves $7{,}713$. For the rest we give the
 split sieve: writing a cycle on a family $S\cup M$ as $a=\prod(T\cup M)$, $b=\prod(S\setminus T)$,
@@ -50,9 +51,12 @@ rather than a hypothesis, and by the anatomy lemma it is a congruence at each pr
 a factor $1/r$ each; $\prod_{p\in S}(1+1/p)$ subsets survive out of $2^{|S|}$. Neither statement
 mentions the cofactor $A_S$, so the criterion reaches the families whose $A_S$ is composite and, the
 tail being arbitrary, the pair sector, both of which the arity--one method cannot. Every level--$60$
-base surviving the certificate is decided over all $T$ with $|T|\le6$: about $9\times10^{11}$ splits,
-no factorisation, and no two--cycle. The heuristic model and a breeder form for certificate search
-are included. The range $|T|\ge7$ is not decided and its price is stated.
+base surviving the certificate was first decided over all $T$ with $|T|\le6$: about $9\times10^{11}$
+splits, no factorisation, and no two--cycle. The closure of level $60$ covers every $|T|$ by other
+means: a mass bound on the free tail in the pair sector, and in the single--tail sector a split
+enumeration and a tail sieve, one for each of two ranges of the tail. It is computer--assisted and
+only partly formalised: the split enumeration is not in Lean. A heuristic model and a breeder form for
+certificate search are included.
 \end{abstract}
 \section{The certificate programme and its anatomy}\label{sec:certificate}
 
@@ -302,7 +306,8 @@ observed survivor count is $5.20$ per base against the $5.26$ of the model $m_j$
 survive trial division to $10^{6}$, the pass was extended to $|T|\le8$: $2.0\times10^{13}$ splits,
 with $37$ survivors at $|T|=7$ against $39.1$ predicted, none at $|T|=8$ against $0.51$, and again no two--cycle. The range
 $9\le|T|\le34$, where the model expects $0.57$ survivors over all $7{,}713$ bases, is not decided by enumeration, since
-$\alpha^{2}<D$ bounds $|T|$ by $34$, so the sieve reduces the level--$60$ single--tail question without closing it.
+$\alpha^{2}<D$ bounds $|T|$ by $34$, so the sieve reduces the level--$60$ single--tail question without closing it
+(Proposition~\ref{prop:level60closed} closes it by other means).
 
 
 \begin{proposition}[Single--tail families are decided by factoring]\label{prop:lvl60factor}

@@ -29,7 +29,7 @@
        on products of prime--reciprocal sums}
 \author{Vico Bonfioli\thanks{\texttt{vicobonfioli@gmail.com}.
   See the acknowledgments for a candid note on the use of AI assistance in this work.}}
-\date{Version 1.76.2\quad 18 October 2026}
+\date{Version 1.76.3\quad 1 December 2026}
 
 \begin{document}
 \maketitle
@@ -48,20 +48,23 @@ records, which ties the problem to the Ufnarovski--\AA hlander dynamics: their c
 every $n''=n$--cycle has period one would force \#307 to have answer \textsc{no}, while a
 \textsc{yes} would refute it. Exploiting the equivalence we prove a \emph{rigidity lemma} (each prime--reciprocal
 sum is automatically in lowest terms, so $N_P=D_Q$, $N_Q=D_P$, and $P\cap Q=\varnothing$) and a
-quantitative \emph{barrier}: building on Rosen's bound $|P\cup Q|\ge 59$, any solution has
-$\min(\prod P,\prod Q)\ge 2.09\times10^{56}$, for \emph{both} members. This is the first valid
-unconditional bound of its kind. The prior claims are Kovi\v{c}'s: his Proposition~17 is sound but
+quantitative \emph{barrier}: any solution has $|P\cup Q|\ge 61$ and
+$\min(\prod P,\prod Q)>5.89\times10^{58}$, for \emph{both} members. It is reached in steps from Rosen's
+bound $|P\cup Q|\ge 59$. The first, $\min(\prod P,\prod Q)\ge 2.09\times10^{56}$, is already the first
+valid unconditional bound of its kind. The prior claims are Kovi\v{c}'s: his Proposition~17 is sound but
 conditional on the smaller member being odd, while Proposition~18 (the only unconditional
 cardinality and size bound in the literature, giving $r+s\ge34$ and
 $\max\{m,n\}\ge\prod_{i\le17}p_i$) rests on an invalid step, deriving $p_1q_s<rs$ by multiplying
 an upper bound against a lower one, where the available products give only $p_1q_1<rs<p_rq_s$ and no
 cardinality bound at all; we give an explicit model and machine--check both points. Against the
-strongest surviving unconditional bound, that paper's computer search $x>10^4$, the gain is $52$
-orders of magnitude. A finite verification over the complete list of
-$49{,}961$ admissible $59$--prime supports then closes the $59$--prime level: any solution in fact
-has $|P\cup Q|\ge 61$ and $\min(\prod P,\prod Q)>5.89\times10^{58}$: level $60$ is empty, closing both its
-sectors, the pair sector by a mass bound on the free tail with no factorisation, and the single--tail sector by an
-exact identity decided over $7{,}713$ admissible bases with no factorisation either. We add a parity dichotomy (a hypothetical all--odd
+strongest surviving unconditional bound, that paper's computer search $x>10^4$, this first step gains
+$52$ orders of magnitude. The second, a finite verification over the complete list of $49{,}961$
+admissible $59$--prime supports, closes the $59$--prime level. The third shows level $60$ empty by
+finite computation, with no integer factorisation beyond trial division to $10^{6}$: the pair sector by a mass bound on the free tail, and the
+single--tail sector over $7{,}713$ admissible bases by two exhaustive searches, a split enumeration
+when $\alpha^2\,2^{40}\le\prod S$ and a tail sieve otherwise (notation of
+Proposition~\ref{prop:level60closed}). 
+We add a parity dichotomy (a hypothetical all--odd
 cycle would need $\ge 1412$ primes and have $\min(\prod P,\prod Q)>10^{2519}$), a proof that longer
 cycles are strictly harder ($k=3$ already forces $361{,}139$ primes), and a function--field theorem:
 over $\mathbb{F}_q[t]$ the derivative has \emph{no} cycles, so the obstruction over $\mathbb{Z}$ is
@@ -86,9 +89,12 @@ sharp exponent $N^{1/2}$ is not reached either, and we record three distinct rea
 bilinear decomposition is unavailable for a signed non-multiplicative summand, and the natural
 large-sieve reformulation is circular at its principal term. The $34$ reciprocity-immune families at
 level $60$ are upgraded from probable to proved by Atkin--Morain certificates, archived for
-independent verification. The rigidity result, the barrier, and the arithmetic core of the counting
-argument are formalised in Lean~4 (mathlib), extremality proved rather than assumed; the only
-non--logical input is a verified evaluation of the first $59$ primes. The problem remains open. The heuristic case for existence is weaker than it appears: the constant in
+independent verification. The rigidity result, the arithmetic core of the counting argument, and the barrier as far as
+$|P\cup Q|\ge60$ are formalised in Lean~4 (mathlib) on its three standard axioms, extremality proved
+rather than assumed. The step to $61$ is only partly formalised: the pair sector, a first stage that
+discards bases and the tail sieve are checked in a separate tier that uses \texttt{native\_decide}, and
+$|P\cup Q|\ge61$ is there a theorem under one named hypothesis, the split enumeration, which an
+independent program re-ran but which is not in Lean. The problem remains open. The heuristic case for existence is weaker than it appears: the constant in
 the expected-count heuristic cannot be measured even in principle, since the barrier places the
 entire relevant region above $10^{112.9}$ while the largest value of $\sigma(a)\sigma(a')$ observed
 below $10^{7}$ is $0.5535$.
@@ -1089,7 +1095,8 @@ observed survivor count is $5.20$ per base against the $5.26$ of the model $m_j$
 survive trial division to $10^{6}$, the pass was extended to $|T|\le8$: $2.0\times10^{13}$ splits,
 with $37$ survivors at $|T|=7$ against $39.1$ predicted, none at $|T|=8$ against $0.51$, and again no two--cycle. The range
 $9\le|T|\le34$, where the model expects $0.57$ survivors over all $7{,}713$ bases, is not decided by enumeration, since
-$\alpha^{2}<D$ bounds $|T|$ by $34$, so the sieve reduces the level--$60$ single--tail question without closing it.
+$\alpha^{2}<D$ bounds $|T|$ by $34$, so the sieve reduces the level--$60$ single--tail question without closing it
+(Proposition~\ref{prop:level60closed} closes it by other means).
 
 
 \begin{proposition}[Single--tail families are decided by factoring]\label{prop:lvl60factor}
@@ -2769,9 +2776,9 @@ $\Delta p-N^2=MN'$ and $\Delta q-M^2=M'N$.) Two consequences. A prime dividing b
 divides $M$ and $N$, so $\gcd(p,q)=1$; and $\gcd(p,N)\mid M$, $\gcd(q,M)\mid N$, so
 $\gcd(p,N)=\gcd(q,M)=1$ without further hypothesis. Of the clause ``each coprime to $MN$'' in
 Theorem~\ref{thm:frame}, only $p\nmid M$ and $q\nmid N$ are therefore independent conditions. In a
-census of all coprime squarefree $M,N\le 400$ (GP, observed) the value $\Delta=1$ occurs only for
-$M=N=1$, the smallest other value is $\Delta=5$ (at $\{2\},\{3\}$), and each of the ten integral
-frames found has $\min(p,q)=1$. This is a finite census and settles nothing for larger bases.
+census of all coprime squarefree $M,N\le 400$ (GP, observed) among the pairs with $\Delta>0$, the value
+$\Delta=1$ occurs only for $M=N=1$; when $M,N>1$ the smallest value is $\Delta=5$ (at $\{2\},\{3\}$); and
+each of the ten integral frames found other than $M=N=1$ has $\min(p,q)=1$. This is a finite census and settles nothing for larger bases.
 \end{remark}
 
 A two--primes--per--side variant (``Rule~2'') is obtained identically: with $a=Mp_1p_2$, $b=Nq_1q_2$
@@ -3664,8 +3671,9 @@ Erd\H{o}s~\#307 remains \textbf{open}. It is Conjecture~4 of Ufnarovski--\AA hla
 the arithmetic derivative and has been open in that literature since $2003$ under another name. We
 establish rigidity and a barrier, $|P\cup Q|\ge60$ with $\min(\prod P,\prod Q)>3.50\times10^{57}$,
 which voids all direct search; it appears to be the first valid unconditional bound of its kind,
-the only prior candidate resting on an invalid step (Section~\ref{sec:prior}). The rigidity result
-and the barrier are Lean--verified, extremality proved rather than assumed. Level $60$ is then shown empty
+the only prior candidate resting on an invalid step (Section~\ref{sec:prior}). The rigidity result,
+the bound $|P\cup Q|\ge60$ and the product barrier of Theorem~\ref{thm:barrier} are Lean--verified,
+extremality proved rather than assumed; the figure $3.50\times10^{57}$ is proved on paper. Level $60$ is then shown empty
 (Proposition~\ref{prop:level60closed}), both its sectors closing without factorisation, which sharpens the barrier to
 $|P\cup Q|\ge61$ and $\min(\prod P,\prod Q)>5.89\times10^{58}$ (Corollary~\ref{cor:level61bound}).
 
@@ -3714,7 +3722,7 @@ function--field theorem localising the obstruction to the archimedean place. The
 (Proposition~\ref{prop:anticorr}); we claim no proof in either direction.
 
 Open problems: (i) close level $61$. Proposition~\ref{prop:level60closed} closes level $60$ by no factorisation
-(the pair sector by a mass bound, the single--tail sector by an exact identity over every admissible base), and the
+(the pair sector by a mass bound, the single--tail sector by the two searches of Proposition~\ref{prop:level60closed}), and the
 finite verification of Proposition~\ref{prop:close59} is Lean--checked (\texttt{erdos307\_sixty}); but $61$ is not one
 more instance of the same computation, since past level $59$ the mass condition constrains only $59$ of the elements
 (Proposition~\ref{prop:massladder}), and the tail bound of Corollary~\ref{cor:maxbound} at level $61$ already reaches

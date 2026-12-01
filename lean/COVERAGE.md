@@ -19,7 +19,7 @@ external audit rather than by this file, which is the honest record.
 ## Trust boundary: none beyond the logic
 
 Every declaration in the development depends only on `propext`, `Classical.choice` and
-`Quot.sound`. There is no `native_decide` site and no `ofReduceBool` anywhere.
+`Quot.sound`. There is no `native_decide` site and no `ofReduceBool` anywhere in the main library (the separate second tier, described below, uses `native_decide`).
 
 The last one was `dfs_run`, the pruned search of `prop:close59`. `dfs` compares rationals and the
 kernel cannot reduce a `Rat` comparison at all -- `Nat.gcd` is well-founded recursion, not a GMP

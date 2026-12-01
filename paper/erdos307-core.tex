@@ -31,7 +31,7 @@
        on products of prime--reciprocal sums}
 \author{Vico Bonfioli\thanks{\texttt{vicobonfioli@gmail.com}.
   See the acknowledgments for a candid note on the use of AI assistance in this work.}}
-\date{Version 1.76.2\quad 18 October 2026}
+\date{Version 1.76.3\quad 1 December 2026}
 
 \externaldocument[A-]{erdos307-computational}
 \externaldocument[B-]{erdos307-obstructions}
@@ -48,9 +48,10 @@ whose Conjecture~4 states \#307 in these terms; the identification of the two pr
 in neither literature.
 
 We prove a rigidity lemma, that each prime--reciprocal sum is already in lowest terms and hence
-$P\cap Q=\varnothing$, and a barrier: any solution has $|P\cup Q|\ge60$ and
-$\min(\prod P,\prod Q)>3.50\times10^{57}$, for both members and without hypotheses. This is the
-first valid unconditional bound of its kind; the only prior candidate rests on an invalid step, for
+$P\cap Q=\varnothing$, and a barrier: any solution has $|P\cup Q|\ge61$ and
+$\min(\prod P,\prod Q)>5.89\times10^{58}$, for both members and without hypotheses. The last step,
+that no solution has $|P\cup Q|=60$, is a computer--assisted proof given in the computational
+companion. This is the first valid unconditional bound of its kind; the only prior candidate rests on an invalid step, for
 which we give an explicit model. The barrier is uniform in the period, so it bounds the whole
 Ufnarovski--\AA hlander cycle conjecture and not only its period--two case, and a parity dichotomy
 shows that an all--odd cycle would need at least $1412$ primes.
@@ -65,8 +66,10 @@ For the coprime relaxation recorded with the problem we show that the solutions 
 element $1$ are exactly the primary pseudoperfect numbers, so that case is equivalent to Erd\H{o}s
 Problem~\#313; the $1$--free case needs $1414$ members and carries an obstruction \#313 does not.
 
-The results are formalised in Lean~4, with every declaration depending only on the standard axioms
-and no appeal to kernel--external evaluation. A companion note records the exploratory and negative
+Much of this is formalised in Lean~4. The main library, which contains the barrier as far as
+$|P\cup Q|\ge60$, uses only the three standard axioms and no evaluation outside the kernel. The step
+to $61$ is checked in part, in a separate tier that uses \texttt{native\_decide}, under one named
+hypothesis that is not in Lean. A companion note records the exploratory and negative
 material, and one positive result: both Pythagorean layers have density zero on the squarefree
 stratum, with a rate. The problem remains open.
 \end{abstract}
@@ -864,9 +867,9 @@ $\Delta p-N^2=MN'$ and $\Delta q-M^2=M'N$.) Two consequences. A prime dividing b
 divides $M$ and $N$, so $\gcd(p,q)=1$; and $\gcd(p,N)\mid M$, $\gcd(q,M)\mid N$, so
 $\gcd(p,N)=\gcd(q,M)=1$ without further hypothesis. Of the clause ``each coprime to $MN$'' in
 Theorem~\ref{thm:frame}, only $p\nmid M$ and $q\nmid N$ are therefore independent conditions. In a
-census of all coprime squarefree $M,N\le 400$ (GP, observed) the value $\Delta=1$ occurs only for
-$M=N=1$, the smallest other value is $\Delta=5$ (at $\{2\},\{3\}$), and each of the ten integral
-frames found has $\min(p,q)=1$. This is a finite census and settles nothing for larger bases.
+census of all coprime squarefree $M,N\le 400$ (GP, observed) among the pairs with $\Delta>0$, the value
+$\Delta=1$ occurs only for $M=N=1$; when $M,N>1$ the smallest value is $\Delta=5$ (at $\{2\},\{3\}$); and
+each of the ten integral frames found other than $M=N=1$ has $\min(p,q)=1$. This is a finite census and settles nothing for larger bases.
 \end{remark}
 
 A two--primes--per--side variant (``Rule~2'') is obtained identically: with $a=Mp_1p_2$, $b=Nq_1q_2$
@@ -1517,8 +1520,9 @@ Erd\H{o}s~\#307 remains \textbf{open}. It is Conjecture~4 of Ufnarovski--\AA hla
 the arithmetic derivative and has been open in that literature since $2003$ under another name. We
 establish rigidity and a barrier, $|P\cup Q|\ge60$ with $\min(\prod P,\prod Q)>3.50\times10^{57}$,
 which voids all direct search; it appears to be the first valid unconditional bound of its kind,
-the only prior candidate resting on an invalid step (Section~\ref{sec:prior}). The rigidity result
-and the barrier are Lean--verified, extremality proved rather than assumed. Level $60$ is then shown empty
+the only prior candidate resting on an invalid step (Section~\ref{sec:prior}). The rigidity result,
+the bound $|P\cup Q|\ge60$ and the product barrier of Theorem~\ref{thm:barrier} are Lean--verified,
+extremality proved rather than assumed; the figure $3.50\times10^{57}$ is proved on paper. Level $60$ is then shown empty
 (Proposition~\ref{A-prop:level60closed}), both its sectors closing without factorisation, which sharpens the barrier to
 $|P\cup Q|\ge61$ and $\min(\prod P,\prod Q)>5.89\times10^{58}$ (Corollary~\ref{A-cor:level61bound}).
 
@@ -1567,7 +1571,7 @@ function--field theorem localising the obstruction to the archimedean place. The
 (Proposition~\ref{B-prop:anticorr}); we claim no proof in either direction.
 
 Open problems: (i) close level $61$. Proposition~\ref{A-prop:level60closed} closes level $60$ by no factorisation
-(the pair sector by a mass bound, the single--tail sector by an exact identity over every admissible base), and the
+(the pair sector by a mass bound, the single--tail sector by the two searches of Proposition~\ref{A-prop:level60closed}), and the
 finite verification of Proposition~\ref{prop:close59} is Lean--checked (\texttt{erdos307\_sixty}); but $61$ is not one
 more instance of the same computation, since past level $59$ the mass condition constrains only $59$ of the elements
 (Proposition~\ref{prop:massladder}), and the tail bound of Corollary~\ref{cor:maxbound} at level $61$ already reaches
