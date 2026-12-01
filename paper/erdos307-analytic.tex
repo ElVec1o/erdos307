@@ -30,7 +30,7 @@
 \title{The Pythagorean layers of Erd\H{o}s Problem~\#307:\\ a density theorem and the square sieve at the mass--two wall}
 \author{Vico Bonfioli\thanks{\texttt{vicobonfioli@gmail.com}.
   See the acknowledgments for a candid note on the use of AI assistance in this work.}}
-\date{Version 1.77.1\quad 2 December 2026}
+\date{Version 1.77.2\quad 2 December 2026}
 
 \externaldocument[K-]{erdos307-core}
 \externaldocument[A-]{erdos307-computational}
@@ -42,9 +42,9 @@
 This note records the analytic route to Erd\H{o}s Problem~\#307 and how far it reaches. The
 deviation ladder gives a second derivation of the barrier from the frontier side rather than from
 the cycle. The main positive result is that both Pythagorean layers have density zero on the
-squarefree stratum, with a rate. The square sieve at the mass--two wall is developed and does not
-attain that rate: the loss is located in the character expansion, where the required uniformity in
-the modulus is shown to be unavailable, and not in the arithmetic. Statements whose proofs rest on
+squarefree stratum, with a rate. The square sieve at the mass--two wall is also developed. In its character--expansion form it does
+not supply the uniformity in the modulus that the rate needs; estimating the pretentious distance
+without that expansion does. Statements whose proofs rest on
 inputs absent from the formalisation, Siegel--Walfisz and Hal\'asz among them, are labelled as such
 and carry no machine check.
 \end{abstract}
@@ -1006,8 +1006,7 @@ $N(\log\log N)^{1/2+\delta}(\log N)^{-1/4}$ \textup{(}Theorem~\ref{cor:a9rate}\t
 $N(\log N)^{-1/2}$ is \emph{smaller}, an error term below the claimed rate cannot obstruct it.
 And Theorem~\ref{cor:a9rate} does not travel this route at all: re--derived as in
 Proposition~\ref{prop:condrate} it needs no kernel reversal, and Proposition~\ref{prop:circular}
-shows the reversal is no reduction in any case. The operative blocker is recorded at the corollary
-itself.
+shows the reversal is no reduction in any case. 
 \end{lemma}
 \begin{proof}
 If $\gcd(a_m,r)=1$ then $(a_m/r)=(\pm1/r)(k_m/r)(s_m/r)^2=(\pm1/r)(k_m/r)$. The two sides can differ
@@ -1044,7 +1043,7 @@ Accordingly, the large sieve does apply and Lemma~\ref{lem:reversal} is correct,
 statement is a \emph{reformulation}: $\mathrm{CRUX}\text{-}\mathrm{A}9$ is equivalent to a kernel-collision
 bound, with the equivalence carried by the $k=1$ term. The new attack surface is genuine, since the
 reformulated statement is unsigned and about products, but it is not a reduction and is not counted
-as progress on the crux. The unconditional record is Proposition~\ref{prop:condrate}.
+as progress on the crux. The unconditional rate is Theorem~\ref{cor:a9rate}.
 
 
 \emph{The hypothesis measures, and its constant identifies itself.} $P(D,r)$ against $D^2/r+D$ has ratio $0.3688$, $0.3688$, $0.3689$ at $r=1009$;
@@ -1091,6 +1090,9 @@ give disjoint strata since $p$ is a function of $m$.
 \end{proof}
 
 \begin{theorem}[The residual difficulty sits entirely at the mass-two wall]\label{thm:masstwo}
+\textup{(Label: the first inequality is \textsc{conjecture}, pending a form of
+Proposition~\ref{prop:lines} for rational slopes, as explained in the proof; the Chernoff bound is
+\textsc{proved}.)}
 For every $\varepsilon>0$ and every $c$,
 \[ \#\bigl(D(c)\cap[1,Z]\bigr)\;\le\;\bigl(\delta(2-\varepsilon)+o_\varepsilon(1)\bigr)\,Z+O(|c|), \]
 where $\delta(x)$ is the density of $\{m:\sigma(m)\ge x\}$. Moreover
@@ -1117,9 +1119,8 @@ The product converges because $(e^{t/p}-1)/p\sim t/p^2$.
 
 \begin{remark}[What this settles and what it does not]\label{rem:masstwo}
 Theorem~\ref{thm:masstwo} replaces the constant $\delta=0.0420$ of
-Proposition~\ref{prop:divset}\,(ii) by one below $10^{-105}$, an unconditional gain of more than a
-hundred orders of magnitude, and it does so by \emph{using} the divisibility rather than merely the
-mass condition it forces. It also localises the residue exactly: away from the mass-two wall the set
+Proposition~\ref{prop:divset}\,(ii) by one below $10^{-105}$, a gain, conditional on a rational--slope form of Proposition~\ref{prop:lines}, of more than a hundred orders of magnitude, and it does so by \emph{using} the divisibility rather than merely the
+mass condition it forces. It also localises the residue, under the same condition: away from the mass-two wall the set
 is a bounded union of thin lines, and \emph{all} the remaining difficulty lies in
 $\{\sigma(m)\ge2-\varepsilon\}$. It does not prove $\mathrm{A}9$. The set $\{\sigma\ge2\}$ has
 \emph{positive} density, at least $1/\Pi_{59}=10^{-112.9}$ since every multiple of $\Pi_{59}$ lies
@@ -1164,7 +1165,9 @@ counts at $e=2$ ($28$ over the whole range $|c|\le400$, against $Z^{1/2}=4472$) 
 
 
 \begin{remark}[The two open routes are one question, asked in opposite directions]\label{rem:onequestion}
-The existence route of Remark~\ref{A-rem:lehmer} and the counting route of
+\emph{This remark states the existence side in its earlier form; by
+Proposition~\ref{K-prop:tailbound} a prime tail satisfies $q\le4N$, so only a bounded initial segment
+of the orbit matters.} The existence route of Remark~\ref{A-rem:lehmer} and the counting route of
 Remark~\ref{rem:minusslot} look unrelated (one is a search for a single solution, the other a
 density estimate) but they are the same question about the same kind of object. In each case an
 index determines a single integer, and everything turns on whether that integer is prime: in
@@ -1738,7 +1741,7 @@ statement, which speaks only to the typical integer, not to existence.
 
 \appendix
 
-\section{The minus--layer density theorem, and the square sieve that does not reach its rate}\label{app:sieve}
+\section{The minus--layer density theorem, and the square sieve}\label{app:sieve}
 
 Relegated from \S\ref{ssec:sieve}. This appendix is the historical route to
 Theorem~\ref{thm:a9}: a square sieve at $P\asymp(\log N)^{1/4}$ whose analytic input was never
@@ -1898,8 +1901,7 @@ proves Theorem~\ref{thm:a9} with a rate. One caveat on how much this explains: a
 moduli of Theorem~\ref{cor:a9rate} the $L$--function bound does also fail, but it is not what
 binds there. Even an $O(1)$ per--character bound would leave the requirement
 $\sqrt{\varphi(r)}=o(\log\log N)$, from the \emph{coefficient mass} rather than from any
-$L$--function, a limitation of the character expansion, not of the arithmetic; see the blocker
-recorded at that corollary and the question posed in Remark~\ref{rem:a9ceiling}. What this forecloses is uniformity at the far larger $r$ that Theorem~\ref{cor:a9rate} needs, where $\log r$ is comparable
+$L$--function, a limitation of the character expansion, not of the arithmetic; see Remark~\ref{rem:a9ceiling}. What this forecloses is uniformity at the far larger $r$ that Theorem~\ref{cor:a9rate} needs, where $\log r$ is comparable
 to the main term, and that foreclosure binds only the route that expands in characters. The rate is proved in Theorem~\ref{cor:a9rate} by a route that does not expand \textup{(}Lemma~\ref{lem:swdirect}\textup{)}.
 \end{remark}
 
@@ -2332,14 +2334,8 @@ The proof of Theorem~\ref{thm:a9} sends $P\to\infty$ only after $N$, which costs
 information. Keeping $P$ a function of $N$ would turn it into an explicit rate, and what that
 requires is uniformity in $r$ as $P\to\infty$.
 
-\emph{That uniformity is exactly what is not available}. Lemma~\ref{lem:charcancel} gives
-$M\ge\bigl(1-\sqrt r/\varphi(r)\bigr)\log\log N-O_r(\log\log\log N)$, with the error depending on
-$r$ through the non--principal $L$--functions, and its statement and the remark following it both say so. The constant is $\sqrt r/\varphi(r)$, not the $3/\sqrt r$ printed here previously; the two
-are not interchangeable, since $\varphi(r)\ge r/3$ fails for odd squarefree $r$, first at
-$r=3\cdot5\cdots23=111{,}546{,}435$ with $\varphi(r)/r=0.3272$. The statement below was therefore
-stated as a \textsc{conjecture} when this remark was written, and its argument here is a sketch
-rather than a proof. The uniform input it wanted is Lemma~\ref{lem:swdirect}, and the rate itself is
-Theorem~\ref{cor:a9rate}, proved by a different route.
+Lemma~\ref{lem:charcancel} does not give that uniformity: its error depends on $r$. The uniform
+input is Lemma~\ref{lem:swdirect}, and the rate is Theorem~\ref{cor:a9rate}.
 
 \begin{remark}[The ceiling of the method, and the one input that would break it]\label{rem:a9ceiling}
 Two things are worth recording about how far Proposition~\ref{prop:condrate} can be pushed, since
@@ -2428,27 +2424,15 @@ statement is a deliberate weakening, so that no reader has to track which consta
 The plus case is identical with $c=-2$.
 \end{proof}
 
-\emph{Why the exponent is $-1/2$ and not $-1/4$.} A rate of $\ll N\log\log N(\log N)^{-1/4}$, balancing at $P\asymp(\log N)^{1/4}$. Carrying the balance properly against the Hal\'asz floor gives
+\emph{Why the power of $\log\log N$ is $\tfrac12$ and not $1$.} A first balance, at
+$P\asymp(\log N)^{1/4}$, gave $\ll N\log\log N\,(\log N)^{-1/4}$. Carrying the balance properly against the Hal\'asz floor gives
 $P\asymp(\log N)^{1/4}(\log\log N)^{1/2}$ and a bound better by $(\log\log N)^{1/2}$. Compared with
 Proposition~\ref{prop:condrate}, which remains the statement proved without
 Lemma~\ref{lem:swdirect}, the gain is a full quarter--power of $\log N$: that proposition's ceiling
 is $N(\log\log\log N)^{2+o(1)}/\log\log N$, and no choice of $P$ improves it while the distance is
 estimated through the character expansion.
 
-\begin{proof}[Sketch, conditional on a uniform-in-$r$ form of Lemma~\ref{lem:charcancel}]
-Take $\mathcal{P}$ to be the primes in $(P,2P]$ with $P=P(N)$ to be chosen, so
-$\Pi\sim P/\log P$. The three terms of Theorem~\ref{thm:a9} are then
-\[ \frac{N}{\Pi}\ \ll\ \frac{N\log P}{P},\qquad
-   \frac1{\Pi^2}\sum_{p\neq q}|T_{pq}(N)|\ \le\ \max_{p\neq q}|T_{pq}(N)|,\qquad
-   \sum_{p\in\mathcal{P}}O\!\left(\frac{N}{p^2}\right)\ \ll\ \frac{N}{P\log P}. \]
-Granting a uniform-in-$r$ distance bound, which Lemma~\ref{lem:charcancel} does \emph{not}
-supply, Hal\'asz would give
-$T_r(N)\ll\sqrt r\,N(\log N)^{-1/2}$, and $r=pq\le4P^2$ gives $\sqrt r\le2P$, so the middle term is
-$\ll PN(\log N)^{-1/2}$. Balancing it against the first,
-$N\log P/P=PN(\log N)^{-1/2}$, gives $P\asymp(\log N)^{1/4}$, at which both equal
-$N\log\log N(\log N)^{-1/4}$ up to constants; the third term is then $O\bigl(N(\log N)^{-1/4}/\log\log N\bigr)$
-and is absorbed.
-\end{proof}
+
 
 \begin{remark}[Where the exponent comes from]\label{rem:rateexponent}
 The exponent $\tfrac14$ is not intrinsic to the arithmetic. It is what remains after balancing

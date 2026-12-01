@@ -30,13 +30,13 @@ replace `Nat.sqrt` on a 130-digit number by an eleven-modulus residue certificat
 (`NonSquare.lean`); and carry the product and cofactor sum down the recursion instead of rebuilding
 them at each of the 49,961 leaves. The kernel runs the search in about a minute.
 
-## Formalisation debt (Rule 5): three analytic atoms
+## Formalisation debt (Rule 5): five analytic atoms
 
 Rule 5 requires every atom sitting at PROVED to carry either an active formalisation or a recorded
 blocker, and forbids "not yet attempted". **The four algebraic atoms are all discharged**, and three
 of the four fell because the blocker had been mis-stated rather than because the mathematics was
-hard. **Three analytic atoms are blocked**, and are recorded in the table below: the minus--layer
-density theorem and the two uniform estimates it rests on. They are the first atoms here whose
+hard. **Five analytic atoms are blocked**, and are recorded in the table below: the minus--layer
+density statements, their rate, and the estimates they rest on. They are the first atoms here whose
 blocker is a genuine absence in Mathlib rather than a mis-stated one. **A7 is discharged**: its regime (2)
 cited Hasse-Weil for a point count, but the statement needs only *existence* of one point, and
 counting the pairs directly gives a double character sum whose inner sums are the two complete
@@ -94,7 +94,7 @@ it" is not the same as "it is hard" -- was tested here and, this once, does not 
 Siegel are not elementary in disguise.
 
 A6 moved furthest this release: its divisor sums, their logarithmic form, and the range count are
-all formal, leaving the CRT root bound as the single remaining lemma. A7 moved in the previous
+all formal; the CRT root bound, then the single remaining lemma, has since been discharged (above). A7 moved in the previous
 release, to Weil alone -- and then past it. Six atoms are starred (see the table above); five are analytic, not algebraic, and stand or fall together; the sixth is a finite enumeration too large to certify. Every one of the six now carries a machine-checked non-analytic core, so the star measures exactly the missing analysis and nothing else.
 
 ## Standing debt, and what has been carved off it

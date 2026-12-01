@@ -1,6 +1,6 @@
 # On the equation n″ = n and Erdős Problem #307
 
-**Version 1.77.1 · 2 December 2026** · Erdős #307 is **open**; this repository holds the paper, its Lean formalization, and every program behind its numbers.
+**Version 1.77.2 · 2 December 2026** · Erdős #307 is **open**; this repository holds the paper, its Lean formalization, and every program behind its numbers.
 
 **Author:** Vico Bonfioli — <vicobonfioli@gmail.com>
 
@@ -86,8 +86,8 @@ the Ufnarovski–Åhlander / Kovič `n″ = n` literature in both directions.
   them, nor `d < 2⁵⁸` with all primes ≤ 47. All other cores are open, so level 61 is **not** closed. The reduction is due in its
   main lines to I. O. Bado (fix `d`; constrain `d'` by the forced primes; at most one large prime, checked by him
   for two cores; recover the two largest primes from the rest). The enumeration over families is the author's. Code: `code/level61/`.
-- **The wall, named.** The obstruction is the *orderability of ℚ* (Artin–Schreier formal reality):
-  twisted derivative 2-cycles **do** exist over `ℤ[i], ℤ[√−2], ℤ[ω], ℤ[√2]` (all verified exactly).
+- **What the sign argument uses.** The sign argument uses the formal reality of ℚ (Artin–Schreier) and its finite
+  unit group: twisted derivative 2-cycles **do** exist over `ℤ[i], ℤ[√−2], ℤ[ω], ℤ[√2]` (all verified exactly).
   An earlier claim that ℚ is the only number field where the barrier operates is **false** and has
   been withdrawn: in `ℚ(√17, √33)` the prime 2 splits completely, giving four ideals of norm 2, mass
   exactly 2 and product 16 against ℚ's `10^112.9` (see `prop:fieldoptimal`). Over `𝔽_q[t]`
@@ -138,10 +138,9 @@ the Ufnarovski–Åhlander / Kovič `n″ = n` literature in both directions.
   `data/certs/immune_ecpp.txt` archives **independently checkable ECPP certificates** for every one
   (68 verified, 0 invalid). The structural half is formal: `Erdos307.jacobiSym_A_eq_B` proves
   `(D_S|A_S) = (D_S|B_S)` in Lean 4 on the three standard axioms, with no `native_decide`.
-- **Four independent blocks on the existence route**, no two the same obstruction: the construction
+- **Three independent blocks on the existence route**, no two the same obstruction: the construction
   has zero free slots (`∏Q = a′` exactly); no purely algebraic argument can work (it would refute
-  `thm:ff`); the immune families cannot be tested (225-digit class group, or a 10⁻¹¹² hit rate); and
-  a large family of sequences does not help, since the union stays logarithmically thin.
+  `thm:ff`); and a large family of sequences does not help, since the union stays logarithmically thin.
 
 **On the heuristics.** The usual statement that heuristics weakly favour existence is weaker than it
 looks. The expected count is `f(1)·log X` with `f` the density of `σ(a)σ(a′)` at 1, and that constant
@@ -180,7 +179,7 @@ LICENSE        licence for the repository
 paper/   erdos307-core.pdf       — the paper (34 pp; the results)
          erdos307-computational.pdf — the computational companion (36 pp; certificate, split sieve, pair sector)
          erdos307-obstructions.pdf  — the obstructions companion (35 pp; places, potentials, two closures)
-         erdos307-analytic.pdf      — the analytic companion (49 pp; density theorem, square sieve)
+         erdos307-analytic.pdf      — the analytic companion (48 pp; density theorem, square sieve)
          erdos307.tex            — the single source both are generated from
 lean/    Lean 4 (mathlib v4.30.0) formalization of the rigidity and barrier results (core: `lean/Erdos307`; tier V2: `lean/Erdos307/Computational`, `lean/QNative`)
 code/    Rust and PARI/GP programs behind every numerical claim (a few legacy Python) — see code/README.md

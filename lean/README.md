@@ -20,7 +20,7 @@ lake env lean Check.lean   # prints the axiom dependencies of every theorem
   `Classical.choice`, `Quot.sound` — **no `sorryAx`**.
 - The **numeral bridge** (`np0…np59`, that the first 60 primes are `2,3,…,281`) is checked by the
   **kernel** via `decide`, not by `native_decide`, so `card_ge_59` and `erdos307_barrier_closed`
-  carry no `ofReduceBool` axiom. The pruned search `dfs_run` in `Sixty.lean`, which closes level 60, is
+  carry no `ofReduceBool` axiom. The pruned search `dfs_run` in `Sixty.lean`, which closes level 59, is
   also kernel-checked (it was delegated to `native_decide` in v1.4.x and no longer is: the source of
   `Sixty.lean` and `Closed.lean` contains no `native_decide` outside comments), so `erdos307_sixty`
   is on the three standard axioms as well. **Receipt (2026-10-29)**: `#print axioms` on the

@@ -104,19 +104,20 @@ archimedean absolute value is expanding on the relevant range, and each $p$--adi
 lowered at the primes of $n$, is raised elsewhere. By Ostrowski these are all the places, so the
 function--field mechanism is unavailable as a classification statement and not as a failure of
 ingenuity. Twisted two--cycles do exist over $\mathbb{Z}[i]$, $\mathbb{Z}[\sqrt{-2}]$,
-$\mathbb{Z}[\omega]$ and $\mathbb{Z}[\sqrt2]$, so the obstruction is the orderability of
-$\mathbb{Q}$. Two closures on the existence route are proved: no certificate distinguishes the two
-branches, and no potential of the form $\log n+G(\sigma(n))$ can decrease around a cycle, for any
-$G$, since the $G$--terms telescope and only the mass identity survives.
+$\mathbb{Z}[\omega]$ and $\mathbb{Z}[\sqrt2]$, so the sign argument over $\mathbb{Z}$ uses both the
+ordering and the finiteness of the unit group. Two closures on the existence route are proved: there
+is no free slot, and no purely algebraic argument can work. Separately, no potential of the form
+$\log n+G(\sigma(n))$ can decrease around a cycle, for any $G$, since the $G$--terms telescope and
+only the mass identity survives.
 \end{abstract}"""
 
 COMP_C_ABSTRACT = r"""\begin{abstract}
 This note records the analytic route to Erd\H{o}s Problem~\#307 and how far it reaches. The
 deviation ladder gives a second derivation of the barrier from the frontier side rather than from
 the cycle. The main positive result is that both Pythagorean layers have density zero on the
-squarefree stratum, with a rate. The square sieve at the mass--two wall is developed and does not
-attain that rate: the loss is located in the character expansion, where the required uniformity in
-the modulus is shown to be unavailable, and not in the arithmetic. Statements whose proofs rest on
+squarefree stratum, with a rate. The square sieve at the mass--two wall is also developed. In its character--expansion form it does
+not supply the uniformity in the modulus that the rate needs; estimating the pretentious distance
+without that expansion does. Statements whose proofs rest on
 inputs absent from the formalisation, Siegel--Walfisz and Hal\'asz among them, are labelled as such
 and carry no machine check.
 \end{abstract}"""

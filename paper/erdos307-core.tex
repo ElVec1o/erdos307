@@ -31,7 +31,7 @@
        on products of prime--reciprocal sums}
 \author{Vico Bonfioli\thanks{\texttt{vicobonfioli@gmail.com}.
   See the acknowledgments for a candid note on the use of AI assistance in this work.}}
-\date{Version 1.77.1\quad 2 December 2026}
+\date{Version 1.77.2\quad 2 December 2026}
 
 \externaldocument[A-]{erdos307-computational}
 \externaldocument[B-]{erdos307-obstructions}
@@ -679,10 +679,10 @@ element within the proven bound \textup{(\texttt{code/level\_finite\_check.gp})}
 
 Two consequences, and the second is the one that matters. The searches of
 Remark~\ref{A-rem:notlehmer}, however far they are pushed in $\omega(m)$, bear on level $60$ alone;
-widening them is not a route upward. And any further progress on \#307 must be
-\emph{non--enumerative}: exhausting supports one level at a time is not merely expensive beyond
-level $60$, it is impossible, so the method behind every unconditional exclusion in this note is now
-spent. That is a no--go, not a resource limit.
+widening them is not a route upward. And listing supports one level at a time is impossible beyond level $59$, since the admissible
+supports are then infinitely many: further exclusions need arguments that cover infinitely many
+supports at once, as at level $60$ (Proposition~\ref{A-prop:level60closed}) and in part at level $61$
+(Proposition~\ref{A-prop:level61cores}).
 
 Formalised in \texttt{lean/Erdos307/LevelBarrier.lean} (\texttt{admissible\_extends},
 \texttt{admissible\_of\_card\_add}, \texttt{level\_enumeration\_terminates}) on the three standard
@@ -1559,7 +1559,7 @@ possible is Lemma~\ref{C-lem:swdirect}: the pretentious distance can be estimate
 Siegel--Walfisz to the residue classes directly, never expanding in multiplicative characters, and
 the $\sqrt{\varphi(r)}$ coefficient mass that capped everything at polyloglog moduli is a cost of the
 expansion rather than of the arithmetic. Two further blockers recorded for the rate in earlier
-revisions are retracted after Lemma~\ref{C-lem:reversal} and at the theorem itself. Nothing else in this paper
+revisions are retracted after Lemma~\ref{C-lem:reversal}. Nothing else in this paper
 depends on any of it, and the barrier is untouched.
 
 On the constructive side we give a Th\=abit/Euler--type calculus and a bilinear breeder whose
@@ -1580,8 +1580,7 @@ more instance of the same computation, since past level $59$ the mass condition 
 $q\le1.0799\,D$ with $\log_{10}D=115.39$ at the extremal base: astronomically beyond the $2^{40}$--scale sieves that
 closed level $60$. What method decides that regime, if any short of Proposition~\ref{prop:levelfinite}'s tower--type
 bound, is open. The conditional $3/4$
-law is explained; it is the reciprocity switch of Remark~\ref{A-rem:fiveeighths}, made exact by
-the class--vector functional there); (ii) decide
+law is explained; it is the reciprocity switch of Remark~\ref{A-rem:fiveeighths}, made exact by the class--vector functional there; (ii) decide
 the parity dichotomy's all--odd case (we expect it empty); (iii) sharpen the certified enclosure
 $0.04202\le\delta\le0.04223$ of Proposition~\ref{A-prop:density}, whose width is carried almost
 entirely by the tail window $a$; three digits are certified, and a longer envelope convolution
@@ -1644,9 +1643,9 @@ are corrected here, and the author thanks him. The author also thanks the contri
 \emph{Where a proof of \textsc{no} would have to come from.} Four results of this note combine into a single statement about the shape any negative proof must
 take, and it is worth assembling because each of the four is easy to read as an isolated obstruction.
 
-Proposition~\ref{A-prop:localcomplete} shows the cycle system is soluble modulo every $m$, so it has
-solutions in $\widehat{\mathbb{Z}}$ and there is no congruence obstruction to find, at any modulus or
-any finite combination of moduli. Theorem~\ref{B-thm:ff} shows the analogue over $\mathbb{F}_q[t]$ is
+The cycle system, in the reduced form $N_P\equiv D_Q$, $N_Q\equiv D_P$, is soluble modulo every
+$m$ (Proposition~\ref{A-prop:nolocal}), so no congruence condition on that system, at any modulus,
+rules out a solution. Theorem~\ref{B-thm:ff} shows the analogue over $\mathbb{F}_q[t]$ is
 false, having no cycles at all, so no argument that survives the passage to function fields can
 decide \#307 negatively: whatever a proof uses, $\mathbb{F}_q[t]$ must lack it.
 Proposition~\ref{C-prop:noplace} shows no place carries a descent. Together these localise the

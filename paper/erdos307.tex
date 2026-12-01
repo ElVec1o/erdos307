@@ -29,7 +29,7 @@
        on products of prime--reciprocal sums}
 \author{Vico Bonfioli\thanks{\texttt{vicobonfioli@gmail.com}.
   See the acknowledgments for a candid note on the use of AI assistance in this work.}}
-\date{Version 1.77.1\quad 2 December 2026}
+\date{Version 1.77.2\quad 2 December 2026}
 
 \begin{document}
 \maketitle
@@ -706,10 +706,10 @@ element within the proven bound \textup{(\texttt{code/level\_finite\_check.gp})}
 
 Two consequences, and the second is the one that matters. The searches of
 Remark~\ref{rem:notlehmer}, however far they are pushed in $\omega(m)$, bear on level $60$ alone;
-widening them is not a route upward. And any further progress on \#307 must be
-\emph{non--enumerative}: exhausting supports one level at a time is not merely expensive beyond
-level $60$, it is impossible, so the method behind every unconditional exclusion in this note is now
-spent. That is a no--go, not a resource limit.
+widening them is not a route upward. And listing supports one level at a time is impossible beyond level $59$, since the admissible
+supports are then infinitely many: further exclusions need arguments that cover infinitely many
+supports at once, as at level $60$ (Proposition~\ref{prop:level60closed}) and in part at level $61$
+(Proposition~\ref{prop:level61cores}).
 
 Formalised in \texttt{lean/Erdos307/LevelBarrier.lean} (\texttt{admissible\_extends},
 \texttt{admissible\_of\_card\_add}, \texttt{level\_enumeration\_terminates}) on the three standard
@@ -1964,8 +1964,7 @@ parameter by a fundamental unit and turns the orbit exponential.
 
 \emph{Where the reading broke.} That exponential growth was taken to place the question in the
 Lehmer class, on two grounds: no algebraic factorisation is available, $D_S$ being squarefree so
-that $x^2-D_S$ is irreducible, and no covering congruence can kill the family, by
-Proposition~\ref{prop:localcomplete}. Both observations are correct, and neither is the relevant
+that $x^2-D_S$ is irreducible, and no single odd prime excludes every tail residue through the reciprocity conditions in an unkilled family, by Proposition~\ref{prop:localcomplete}. Both observations are correct, and neither is the relevant
 one. The factorisation that does exist is not of $x^2-D_S$ but of $x^2-y^2=4D_Sq$, available because
 $A_S-B_S=4D_S$ \emph{exactly}: the identity was used here only to build the Pell system, never
 multiplicatively. Proposition~\ref{prop:tailbound} draws it, and the ternary recurrence above then
@@ -1981,6 +1980,10 @@ $R=\sqrt\Delta\,L(1,\chi)/(2h)\approx10^{112}$; barring an anomalously large cla
 used in Remark~\ref{rem:notlehmer} as independent corroboration that the second gate is empty. A
 direct sweep to $q\le10^{12}$ was structurally incapable of reaching even the first gate.
 \end{remark}
+
+\emph{The next remarks, on primality along the orbit of Remark~\ref{rem:lehmer}, are kept as a
+record. By Proposition~\ref{prop:tailbound} that is not the residual question, since a prime tail
+satisfies $q\le4N$.}
 
 \begin{remark}[The affine sieve does not reach a rank--one orbit]\label{rem:affinesieve}
 The modern instrument for primes in orbits is the affine sieve of Bourgain, Gamburd and Sarnak
@@ -2312,13 +2315,15 @@ for each $q\mid b$ one needs $\sum_{p\mid a}p^{-1}\equiv0\pmod q$, and symmetric
 conditions, however, are individually \emph{empty of obstruction}:
 
 \begin{proposition}[No single--modulus congruence obstruction]\label{prop:nolocal}
-For every modulus $m$ with $2\le m\le210$, the reduced cross--match system $N_P\equiv D_Q$,
-$N_Q\equiv D_P\pmod m$ is realisable by disjoint squarefree prime sets $P,Q$, in both structural
-branches: $\gcd(m,D_PD_Q)=1$, and the branch in which a prime divisor of $m$ lies in $P\cup Q$. Hence
-no individual modulus in this range can rule out a solution of \#307.
+For every modulus $m\ge2$, the reduced cross--match system $N_P\equiv D_Q$, $N_Q\equiv
+D_P\pmod m$ is realisable by disjoint nonempty finite sets of primes $P,Q$; for $2\le m\le210$ it is
+realisable in both structural branches: $\gcd(m,D_PD_Q)=1$, and the branch in which a prime divisor
+of $m$ lies in $P\cup Q$. Hence no individual modulus can rule out a solution of \#307 through the reduced system.
 \end{proposition}
 \begin{proof}[Construction]
-Write $\Sigma_S\equiv\sum_{p\in S}p^{-1}\pmod m$, so $N_S\equiv D_S\Sigma_S$. The reduced system is
+For the first assertion take $P={r_1}$ and $Q={r_2}$ with distinct primes
+$r_1\equiv r_2\equiv1\pmod m$ (Dirichlet): then $N_P=1\equiv r_2=D_Q$ and $N_Q=1\equiv r_1=D_P$.
+For the two branches, write $\Sigma_S\equiv\sum_{p\in S}p^{-1}\pmod m$, so $N_S\equiv D_S\Sigma_S$. The reduced system is
 $\Sigma_P\equiv D_Q D_P^{-1}$, $\Sigma_Q\equiv D_P D_Q^{-1}\pmod m$; its only coupling is
 $\Sigma_P\Sigma_Q\equiv1$, automatic, with $D_P,D_Q$ otherwise free. By Dirichlet each unit class mod
 $m$ contains primes, fixing $D_P,D_Q$; appending a prime $r\equiv1\pmod m$ leaves $D_S$ fixed while
@@ -2331,7 +2336,7 @@ inside branch requires the directed construction above; seeding a prime divisor 
 a blind search missing these as a search--power artefact, not an arithmetic obstruction).
 \end{proof}
 \begin{remark}[Precise scope]
-This excludes only a \emph{single fixed--modulus} congruence disproof. The witnesses are
+This excludes only a \emph{single fixed--modulus} congruence disproof on the reduced system. The witnesses are
 $m$--dependent (the modulus--$6$ witness already fails modulo $210$), and a single $(P,Q)$ solving the
 system for \emph{all} $m$ simultaneously is, for bounded integers, equivalent to the integer identities
 $N_P=D_Q$, $N_Q=D_P$ (that is, to \#307 itself) so per--modulus solvability is \emph{no} evidence
@@ -2622,7 +2627,7 @@ visible exactly (Kolmogorov--Smirnov distance $0.0041$ from uniform over the $8{
 $2\times10^5$, well inside the $95\%$ band $0.0144$).
 \end{remark}
 
-\begin{remark}[The wall is the orderability of $\mathbb{Q}$]\label{rem:orderable}
+\begin{remark}[What the sign argument uses]\label{rem:orderable}
 The cycles over $\mathbb{Z}[i]$ permit a dissection of the barrier that no amount of theory over
 $\mathbb{Z}$ could provide. The entire structural chain of this note (rigidity, cross--matching, the
 Pythagorean identity, the split discriminant) transfers verbatim to twisted derivatives over
@@ -2631,18 +2636,15 @@ with $D(N)-2N=(a-b)^2$ and $2N-D(N)=\bigl(i(a-b)\bigr)^2$ (all verified exactly 
 The last equation exposes the wall: over $\mathbb{Z}[i]$, where $-1=i^2$ is a square, \emph{both}
 discriminant factors are squares automatically, and the plus/minus distinction of
 Proposition~\ref{prop:splitdisc} (which over $\mathbb{Z}$ carries the entire obstruction, via
-$(a-b)^2\ge0\Rightarrow\sigma(N)\ge2$) has no content. The unique non--transferring link is the
-sign--definiteness of squares: the barrier is, in the end, the \emph{formal reality} of $\mathbb{Q}$ in
-the sense of Artin--Schreier. (The two Artin--Schreier theorems thus bracket the problem: their
+$(a-b)^2\ge0\Rightarrow\sigma(N)\ge2$) has no content. The unique non--transferring link is the sign--definiteness of squares: the sign argument over $\mathbb{Z}$ uses the \emph{formal reality} of $\mathbb{Q}$ in the sense of Artin--Schreier. (The two Artin--Schreier theorems thus bracket the problem: their
 characteristic--$2$ map builds the tower of Proposition~\ref{prop:ff-pyth}, their theory of orderable
-fields names the wall.) This classifies where the mechanism can operate at all: it needs an ordering
-making squares nonnegative (formal reality, hence a real embedding) \emph{and} bounded twisting phases
-(finite unit group); by Dirichlet's unit theorem, unit rank $r_1+r_2-1=0$ with $r_1\ge1$ forces degree
-one. \emph{$\mathbb{Q}$ is the only number field over which the mass barrier can operate}: over
-imaginary quadratic fields squares lose sign--definiteness (over $\mathbb{Z}[i]$ even $-1$ is a square),
-and over every other field the unit rank is positive and twisted masses are unbounded. This is a
-classification of the wall's habitat, not an existence claim elsewhere, but over $\mathbb{Z}[i]$
-existence is no longer a claim: it is a list of sixteen. The ladder of imaginary quadratic rings
+fields names this property.) The sign argument as used here needs an ordering making squares nonnegative (hence a real
+embedding) \emph{and} bounded twisting phases (a finite unit group). Among number fields only
+$\mathbb{Q}$ has both, since by Dirichlet's unit theorem unit rank $r_1+r_2-1=0$ with $r_1\ge1$
+forces degree one. This concerns the sign and twist mechanism only. It does not say that other
+fields lack a lower bound from norm masses: for the fixed field $\mathbb{Q}(i)$ that bound is larger
+than over $\mathbb{Q}$ (Proposition~\ref{prop:fieldoptimal}). Over $\mathbb{Z}[i]$ twisted cycles are
+not hypothetical: sixteen are listed. The ladder of imaginary quadratic rings
 confirms the mechanism quantitatively. Over $\mathbb{Z}[\sqrt{-2}]$, whose only units are $\pm1$,
 precisely the twisting freedom that provably gains nothing over $\mathbb{Z}$; sign--twisted cycles
 nevertheless exist from norm $11{,}462$ on ($a=-90-41\sqrt{-2}$, $b=75-45\sqrt{-2}$, seven prime
@@ -2678,12 +2680,10 @@ infinite unit group $\pm(1+\sqrt2)^{\mathbb{Z}}$) twisted cycles appear already 
 unit twists of height $\le2$, $a=21\sqrt2$ (classes $\sqrt2$, $-1+2\sqrt2$, $1+2\sqrt2$, $3$) cycles
 exactly with $b=51+13\sqrt2$, of norm $2263$ and only \emph{two} prime classes (against the
 fifty--nine that $\mathbb{Z}$ demands) and the composite $369-15\sqrt2$ has derivative exactly
-$\varepsilon^6=99+70\sqrt2$, a unit. Both pillars of the classification are thus load--bearing, and each
-is now confirmed by explicit counterexample on the soil where it alone fails: drop formal reality and
+$\varepsilon^6=99+70\sqrt2$, a unit. Both properties are thus needed by the sign argument, and for each there is an explicit counterexample where it alone fails: drop formal reality and
 cycles appear (imaginary quadratic rings, norms $10^3$--$10^4$); keep formal reality but drop unit
 finiteness and cycles appear (real quadratic, norm $882$, the smallest in any ring); over $\mathbb{Q}$,
-where both hold, the barrier stands at $10^{112}$ by theorem. The bracketing of $\mathbb{Q}$ is complete
-from both axes. The census sharpens it: at norm $\le2\times10^7$ the real--quadratic ring carries
+where both hold, the barrier stands at $10^{112}$ by theorem.  The census sharpens it: at norm $\le2\times10^7$ the real--quadratic ring carries
 $30{,}204$ twisted--cycle instances against $14$, $56$, $278$ for the imaginary rings with $2,4,6$ units
 infinite unit rank dominates by two orders of magnitude, and contains both the \emph{minimal}
 architecture, $a=\sqrt2\,(5-\sqrt2)$ cycling with $b=7$ at norms $(46,49)$, two prime classes per member
@@ -2777,7 +2777,7 @@ there, not on a fixed fibre, so the fixed--fibre conic sieve is a closed dead en
 reachable object is the full threefold at the Heath--Brown $x^3+2y^3$ frontier, compounded by a \emph{coupled} second
 primality ($N(\pi_2)$ and $N(\pi_3)$ simultaneously prime); the two--sparse--conditions/parity barrier where the
 circle method loses minor--arc cancellation. This is strictly below the exponential/Lehmer tier of the immune
-families (Remark~\ref{rem:lehmer}, where no sieve reaches at all), but a generation beyond present technology; it is
+families (Remark~\ref{rem:lehmer}; the $34$ families themselves have since been decided empty, Proposition~\ref{prop:immunedecide}), but a generation beyond present technology; it is
 where genuinely new analytic input for the twist would first have to bite.
 \end{remark}
 
@@ -3882,7 +3882,7 @@ possible is Lemma~\ref{lem:swdirect}: the pretentious distance can be estimated 
 Siegel--Walfisz to the residue classes directly, never expanding in multiplicative characters, and
 the $\sqrt{\varphi(r)}$ coefficient mass that capped everything at polyloglog moduli is a cost of the
 expansion rather than of the arithmetic. Two further blockers recorded for the rate in earlier
-revisions are retracted after Lemma~\ref{lem:reversal} and at the theorem itself. Nothing else in this paper
+revisions are retracted after Lemma~\ref{lem:reversal}. Nothing else in this paper
 depends on any of it, and the barrier is untouched.
 
 On the constructive side we give a Th\=abit/Euler--type calculus and a bilinear breeder whose
@@ -3903,8 +3903,7 @@ more instance of the same computation, since past level $59$ the mass condition 
 $q\le1.0799\,D$ with $\log_{10}D=115.39$ at the extremal base: astronomically beyond the $2^{40}$--scale sieves that
 closed level $60$. What method decides that regime, if any short of Proposition~\ref{prop:levelfinite}'s tower--type
 bound, is open. The conditional $3/4$
-law is explained; it is the reciprocity switch of Remark~\ref{rem:fiveeighths}, made exact by
-the class--vector functional there); (ii) decide
+law is explained; it is the reciprocity switch of Remark~\ref{rem:fiveeighths}, made exact by the class--vector functional there; (ii) decide
 the parity dichotomy's all--odd case (we expect it empty); (iii) sharpen the certified enclosure
 $0.04202\le\delta\le0.04223$ of Proposition~\ref{prop:density}, whose width is carried almost
 entirely by the tail window $a$; three digits are certified, and a longer envelope convolution
@@ -3967,9 +3966,9 @@ are corrected here, and the author thanks him. The author also thanks the contri
 \emph{Where a proof of \textsc{no} would have to come from.} Four results of this note combine into a single statement about the shape any negative proof must
 take, and it is worth assembling because each of the four is easy to read as an isolated obstruction.
 
-Proposition~\ref{prop:localcomplete} shows the cycle system is soluble modulo every $m$, so it has
-solutions in $\widehat{\mathbb{Z}}$ and there is no congruence obstruction to find, at any modulus or
-any finite combination of moduli. Theorem~\ref{thm:ff} shows the analogue over $\mathbb{F}_q[t]$ is
+The cycle system, in the reduced form $N_P\equiv D_Q$, $N_Q\equiv D_P$, is soluble modulo every
+$m$ (Proposition~\ref{prop:nolocal}), so no congruence condition on that system, at any modulus,
+rules out a solution. Theorem~\ref{thm:ff} shows the analogue over $\mathbb{F}_q[t]$ is
 false, having no cycles at all, so no argument that survives the passage to function fields can
 decide \#307 negatively: whatever a proof uses, $\mathbb{F}_q[t]$ must lack it.
 Proposition~\ref{prop:noplace} shows no place carries a descent. Together these localise the
@@ -5022,8 +5021,9 @@ $m'-em$ rather than primes in determined classes.
 
 \section{Two closures on the existence route}\label{sec:exclosure}
 
-Atom $\mathrm{A}10$ asks for a prime term of the ternary recurrence of
-Remark~\textup{\ref{rem:lehmer}}. Before attacking it, two families of approach can be removed:
+Atom $\mathrm{A}10$ was first formulated as the search for a prime term of the ternary recurrence of
+Remark~\textup{\ref{rem:lehmer}}; Proposition~\textup{\ref{prop:tailbound}} later confines that search
+to a bounded initial segment. Before attacking it, two families of approach can be removed:
 the relaxations that would give the construction more freedom, and the algebraic methods that
 would avoid the archimedean place. Both are closed outright.
 
@@ -5086,10 +5086,8 @@ that Theorem~\ref{thm:ff} refutes; hence no such argument exists. Together with
 Proposition~\ref{prop:nopoly} (no polynomial parametrisation) and Proposition~\ref{prop:noplace}
 (no place of $\mathbb{Q}$ carries the descent) this closes the algebraic and geometric toolkit on
 \emph{both} routes: the negative route has no place to descend at, and the positive route has no
-place to construct at. What remains for $\mathrm{A}10$ is archimedean and analytic, which is
-precisely the regime in which lower bounds for primes in sparse sequences are unavailable. That is
-a sharper statement of the obstruction than Remark~\ref{rem:lehmer} gives, and it is the reason the
-present work does not resolve the existence direction.
+place to construct at. What remains for $\mathrm{A}10$ is not algebraic, and the present work does not resolve the
+existence direction.
 
 
 A third closure was claimed here in place of what follows, and it was wrong. The $34$ immune
@@ -5149,7 +5147,7 @@ all $2^{139}=10^{41.8}$ subsets of the primes below $800$, falls short by $10^{2
 \textup{(\texttt{code/a10\_multiplicity.gp})}.
 \end{proof}
 
-Each of the four blocks was then attacked on its own terms. None fell; each is now located more
+Each of the blocks then claimed, four of them with one since withdrawn, was attacked on its own terms. None fell; each is now located more
 precisely, and two further routes are closed.
 
 \begin{proposition}[The number--field barrier transfer is \textsc{false}]\label{prop:fieldoptimal}
@@ -5234,8 +5232,9 @@ problem instance is general, and here it was not.
 without density is Heath-Brown's: Artin's conjecture holds for all but at most two primes, with no
 means of saying which. It does not transfer. That argument needs each failure to impose a
 \emph{detectable} structure, which several failures then cannot share. Here a failing family would
-be one all of whose $q_n$ are composite, and the only known mechanism for that is a covering system,
-which Proposition~\ref{prop:localcomplete} proves does not exist. A failure would therefore be
+be one all of whose $q_n$ are composite, and the usual mechanism for that is a covering system. None is known here, and
+Proposition~\ref{prop:localcomplete} excludes the simplest kind, a single odd prime ruling out every
+tail residue through the reciprocity conditions. A failure would therefore be
 structureless, and structureless failures cannot be played against one another.
 
 
@@ -5933,10 +5932,10 @@ model of Proposition~\ref{prop:anticorr} is granted.
 \begin{remark}[What is left, on both sides]\label{rem:whatisleft}
 The two directions can now be specified rather than merely called open.
 
-\emph{Negative.} Theorem~\ref{thm:noinvariant} closes the certificate route on both branches, so a
-proof must count rather than certify; and by Remark~\ref{rem:whatcounting} the count it must defeat
-diverges. A proof of the negative direction would therefore have to contradict a divergent expected
-count, which is to say that the direction is not merely unproved but probably false.
+\emph{Negative.} Theorem~\ref{thm:noinvariant} gives no certificate route: its sign branch is at least as strong as
+the problem and its finite--group branch is not established. A counting proof of the negative
+direction would meet the count of Remark~\ref{rem:whatcounting}, which diverges heuristically; it
+would have to contradict a divergent expected count, which is to say that the direction is not merely unproved but probably false.
 
 \emph{Positive.} Three routes are available in principle, and two are closed quantitatively.
 \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
@@ -5947,27 +5946,26 @@ main term $f(1)\delta\log X$ lies $10^{200.6}$ below the trivial count $X$, and 
 would need in order to keep the main term above its own error grows like $X$ itself. Sieve and
 circle-method errors save a power of $X$ or a power of $\log X$. So an analytic proof here would
 have to be \emph{exact}, with error identically zero, rather than sharp.
-\item \emph{Construct exactly.} This is the only branch alive, and it exists: the Pell orbit of
-Remark~\ref{rem:lehmer}. It is alive but narrower than it was, and the narrowing should not be
-mistaken for proximity. Two cautions, both quantitative. The searches of
+\item \emph{Construct exactly.} This is the only branch not excluded. Its earlier form, a prime term far along the Pell orbit of
+Remark~\ref{rem:lehmer}, is limited by Proposition~\ref{prop:tailbound}, as recorded below; nothing
+here is a sign of proximity to a solution. Two cautions, both quantitative. The searches of
 Remark~\ref{rem:notlehmer} came back empty over $3.99\times10^{11}$ candidates, but empty was the
 \emph{predicted} outcome: the expected count was $2.4\times10^{-56}$, so the computation confirms the
 heuristic model rather than deciding anything, and a confirmed model is not a decided problem. And by
 Proposition~\ref{prop:levelbarrier} those searches cannot be continued upward at all, since the
-admissible supports are infinite at every level past $59$. The unconditional exclusions of this note
-stop where enumeration stops, which is now.
+admissible supports are infinite at every level past $59$. Further exclusions need arguments that cover infinitely many supports at once, as at level $60$ and
+in part at level $61$.
 Proposition~\ref{prop:tailbound} bounds the tail prime by $4N$, so the orbit contributes nothing past
 a bounded initial segment and the construction is a finite search over the divisors of $4D$ rather
-than a Lehmer primality question; Remark~\ref{rem:notlehmer} then makes that finite search
-heuristically empty on all $34$ immune families, by two independent estimates. What survives is the
+than a Lehmer primality question; Proposition~\ref{prop:immunedecide} decides that finite search and finds it empty on all $34$ immune
+families. What survives is the
 branch itself, not its expectation: the construction must now either come from a base outside the
 immune list or exploit the parametrisation $q=2(N\pm k)/m^2$ directly.
 \end{enumerate}
 
 The two exclusions interlock, and the interlock is the real statement. Exactness is what algebra
 supplies, and Theorem~\ref{thm:ff} excludes every argument that survives the passage to $K[t]$,
-where the conclusion is false. The Pell construction escapes that exclusion for one reason only:
-its final input is the primality of a determined term, and primality does not survive to $K[t]$. So a
+where the conclusion is false. The Pell construction, in its earlier form, escapes that exclusion for one reason only: its final input is the primality of a determined term, and primality does not survive to $K[t]$. So a
 successful method must be \emph{archimedean and exact at the same time}, a combination which is
 unusual but not unprecedented, continued fractions solving Pell being the standard instance, and
 Remark~\ref{rem:lehmer} is exactly the analogue here.
@@ -5976,7 +5974,7 @@ The labels differ across the three branches and the difference matters. The excl
 (b) are \textup{HEURISTIC}: both rest on the value of $f(1)$ from Proposition~\ref{prop:f1}, hence on
 the coprimality model, and a reader who rejects that model recovers both branches. The interlock
 itself is not heuristic: Theorem~\ref{thm:ff} and Proposition~\ref{prop:nopoly} are
-\textup{PROVED}, and so is the reduction of branch (c) to a primality question. So what follows is
+\textup{PROVED}, and so is the reduction of branch (c) to a primality test, which Proposition~\ref{prop:tailbound} confines to finitely many divisors. So what follows is
 stated at the strength of its weakest link, which is the model.
 
 What remains of \#307 is therefore one question and not a programme: whether some base admits a
@@ -5987,8 +5985,7 @@ exponential rather than polynomial. That was previously read as placing the ques
 class rather than the Schinzel class, hence open for every non-degenerate sequence; but by
 Proposition~\ref{prop:tailbound} a prime tail satisfies $q\le4N$, so the exponential orbit supplies
 no candidate past a bounded initial segment and the question is neither Lehmer nor Schinzel. It is a
-finite search over the divisors $m\mid4D$ with $AB+Dm^2$ a square, which
-Remark~\ref{rem:notlehmer} makes heuristically empty on all $34$ immune families. At this stage of the analysis the residue was smaller and better located than before, but the
+finite search over the divisors $m\mid4D$ with $AB+Dm^2$ a square, which Proposition~\ref{prop:immunedecide} finds empty on all $34$ immune families. At this stage of the analysis the residue was smaller and better located than before, but the
 bound was proved and the emptiness was not; at level~$60$ it is now settled (Proposition~\ref{prop:level60closed}).
 Nothing in this paper decides the problem.
 \end{remark}
@@ -6112,30 +6109,27 @@ A cycle would give $\delta(n)<\delta(n)$ by Theorem~\ref{thm:halflyap}. The seco
 AM--GM together with the mass estimate of Theorem~\ref{thm:barrier}.
 \end{proof}
 
-There are exactly two ways to exploit the fact that increments cancel around a cycle, and the
-second is foreclosed. Around a two-cycle the two increments of any function sum to zero, so an
+There are exactly two ways to exploit the fact that increments cancel around a cycle. Around a two-cycle the two increments of any function sum to zero, so an
 obstruction must pin down either their \emph{sign}, which is the Lyapunov route above, or their
 \emph{value in a finite group}: if some $\varphi$ satisfied
 $\varphi(n')-\varphi(n)\equiv c\pmod m$ for all $n$ with $2c\not\equiv0$, a two-cycle would give
-$0\equiv2c$. No such $\varphi$ exists, and not for want of searching:
-Proposition~\ref{prop:localcomplete} proves the cycle system soluble modulo every $m$, so any
-obstruction expressible as a congruence is empty a priori. Measured, the increments of
+$0\equiv2c$. Whether such a $\varphi$ exists is statement \textup{(1)} of Theorem~\ref{thm:noinvariant} and is
+open. Separately, by Proposition~\ref{prop:nolocal} no congruence condition on the reduced
+cross--match system modulo a single $m$ can rule out a solution. Measured, the increments of
 $\omega(n)$, of $\#\{p\mid n:p\equiv3\ (4)\}$, of $n$, and of $n+\omega(n)$ each hit every residue
-class modulo $2$, $3$ and $4$ \textup{(\texttt{code/invent\_lyapunov.rs})}. The sign route is
-therefore the only one of the two available, which is another form of the thesis that the
+class modulo $2$, $3$ and $4$ \textup{(\texttt{code/invent\_lyapunov.rs})}. These measurements offer no candidate for the second route, which agrees with the reading that the
 obstruction is ordered--archimedean rather than congruential (Remark~\ref{rem:ordered}).
 
-The sign route is available but not weaker than the problem. Both branches of the
-dichotomy can now be closed at once.
+The sign route is not weaker than the problem. The theorem below records the status of both
+branches; neither is closed.
 
-\begin{theorem}[Both branches are closed]\label{thm:noinvariant}
+\begin{theorem}[The two branches]\label{thm:noinvariant}
 Let $S$ be the set of squarefree $n\ge2$ with $n'$ squarefree.
 \begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
 \item \textup{(Finite-group branch.)} \textsc{Conjecture}, downgraded. The claim that there is no
 $\varphi$ on $S$ and modulus $m$ with $\varphi(n')-\varphi(n)\equiv c\pmod m$ for all $n$ and
-$2c\not\equiv0\pmod m$ is \emph{not} established. Proposition~\ref{prop:localcomplete} settles only
-the moduli it covers, $m\le210$, and the general statement is equivalent to the target rather than
-independent of it: on a functional graph with no periodic orbit one may build a constant-increment
+$2c\not\equiv0\pmod m$ is \emph{not} established. Solubility of the cycle system modulo $m$ (Proposition~\ref{prop:nolocal}) does not settle it, and
+the general statement is tied to the target rather than independent of it: on a functional graph with no periodic orbit one may build a constant-increment
 $\varphi$ for any $(m,c)$ by assigning $\varphi$ along depth, so nonexistence for all $m$ is
 equivalent to the existence of a periodic orbit. Branch (1) therefore has exactly the status of
 branch (2), which Proposition~\ref{prop:lyapuniversal} already proves for the sign side. What is
@@ -6146,8 +6140,8 @@ that condition implies a negative answer to \#307 and is not implied by it.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-(1) is not proved; see the statement. Proposition~\ref{prop:localcomplete} makes the cycle system
-soluble modulo every $m\le210$, which does not reach the quantifier the branch needs.
+(1) is not proved; see the statement. Proposition~\ref{prop:nolocal} concerns solubility of the
+cycle system modulo $m$, which says nothing about functions $\varphi$ on $S$.
 (2) is Proposition~\ref{prop:lyapuniversal}; a two-cycle is a periodic orbit, and periodic orbits of
 length other than two are not excluded by a negative answer to \#307.
 \end{proof}
@@ -6158,22 +6152,20 @@ proves that a constant increment $c$ in any abelian group forces $2c=0$ at a poi
 \texttt{no\_period\_two\_of\_two\_nsmul\_ne\_zero} is the certificate such a $\varphi$ would supply,
 and \texttt{zmod\_two\_mul\_eq\_zero\_of\_period\_two} states it over $\mathbb{Z}/m$; all with $0$
 \texttt{sorry} and on \texttt{propext} alone
-\textup{(\texttt{lean/Erdos307/Congruential.lean})}. What is cited rather than formalised is the
-\emph{emptiness} of the class, that no such $\varphi$ with $2c\neq0$ exists for the arithmetic
-derivative, which is Proposition~\ref{prop:localcomplete} and is arithmetic. Branch (1) is therefore
-\textup{VERIFIED} in its mechanism and \textup{PROVED} in its emptiness, and the two should not be
-conflated.
+\textup{(\texttt{lean/Erdos307/Congruential.lean})}. The \emph{emptiness} of the class, that no such $\varphi$ with $2c\neq0$ exists for the arithmetic
+derivative, is not proved (statement \textup{(1)} above). Branch (1) is therefore
+\textup{VERIFIED} in its mechanism only.
 
-The taxonomy that makes this a closure rather than two isolated facts is the displayed thesis above,
+The division into two branches rests on the thesis above,
 that an invariant whose increments cancel around a cycle can be exploited only through their sign or
 their value in a finite group. That thesis is not a theorem, and an argument outside it is not
 excluded by anything here.
 
 This is a statement about methods, not about \#307, and it is the natural endpoint of the structural
 programme: Proposition~\ref{prop:noplace} removes the absolute values, Theorem~\ref{thm:ff} removes
-the arguments that survive to $K[t]$, Proposition~\ref{prop:localcomplete} removes the congruences,
-and Theorem~\ref{thm:noinvariant} removes what is left of the pointwise route. A proof of the
-negative direction, if there is one, must be global: it must count, and not certify.
+the arguments that survive to $K[t]$, Proposition~\ref{prop:nolocal} removes single--modulus congruences on the reduced system.
+Theorem~\ref{thm:noinvariant} does not remove the pointwise route: it records that the sign
+certificate exists only if there is no periodic orbit.
 
 \begin{remark}[What a counting proof would have to defeat]\label{rem:whatcounting}
 The count it would have to defeat diverges. A two-cycle is exactly $r(a)=1$ for
@@ -6403,8 +6395,8 @@ sequences it has. A fourth block was claimed here and does not stand: it held th
 families could not be examined, and Proposition~\ref{prop:immunedecide} examines them and finds them
 empty (Remark~\ref{rem:untestable}). Removing it strengthens nothing and is recorded because the
 count of independent obstructions is exactly the kind of claim that should not drift.
-What is left is a lower bound for primes in a sparse exponential sequence, which exists for no
-non-degenerate linear recurrence at all. We state plainly that the present work does not decide the
+None of these decides existence. By Proposition~\ref{prop:tailbound} a prime tail satisfies
+$q\le4N$, so what is left is not a question about primes far along a recurrence. We state plainly that the present work does not decide the
 existence direction and does not contain a route to deciding it.
 
 
@@ -6513,8 +6505,7 @@ $N(\log\log N)^{1/2+\delta}(\log N)^{-1/4}$ \textup{(}Theorem~\ref{cor:a9rate}\t
 $N(\log N)^{-1/2}$ is \emph{smaller}, an error term below the claimed rate cannot obstruct it.
 And Theorem~\ref{cor:a9rate} does not travel this route at all: re--derived as in
 Proposition~\ref{prop:condrate} it needs no kernel reversal, and Proposition~\ref{prop:circular}
-shows the reversal is no reduction in any case. The operative blocker is recorded at the corollary
-itself.
+shows the reversal is no reduction in any case. 
 \end{lemma}
 \begin{proof}
 If $\gcd(a_m,r)=1$ then $(a_m/r)=(\pm1/r)(k_m/r)(s_m/r)^2=(\pm1/r)(k_m/r)$. The two sides can differ
@@ -6551,7 +6542,7 @@ Accordingly, the large sieve does apply and Lemma~\ref{lem:reversal} is correct,
 statement is a \emph{reformulation}: $\mathrm{CRUX}\text{-}\mathrm{A}9$ is equivalent to a kernel-collision
 bound, with the equivalence carried by the $k=1$ term. The new attack surface is genuine, since the
 reformulated statement is unsigned and about products, but it is not a reduction and is not counted
-as progress on the crux. The unconditional record is Proposition~\ref{prop:condrate}.
+as progress on the crux. The unconditional rate is Theorem~\ref{cor:a9rate}.
 
 
 \emph{The hypothesis measures, and its constant identifies itself.} $P(D,r)$ against $D^2/r+D$ has ratio $0.3688$, $0.3688$, $0.3689$ at $r=1009$;
@@ -6598,6 +6589,9 @@ give disjoint strata since $p$ is a function of $m$.
 \end{proof}
 
 \begin{theorem}[The residual difficulty sits entirely at the mass-two wall]\label{thm:masstwo}
+\textup{(Label: the first inequality is \textsc{conjecture}, pending a form of
+Proposition~\ref{prop:lines} for rational slopes, as explained in the proof; the Chernoff bound is
+\textsc{proved}.)}
 For every $\varepsilon>0$ and every $c$,
 \[ \#\bigl(D(c)\cap[1,Z]\bigr)\;\le\;\bigl(\delta(2-\varepsilon)+o_\varepsilon(1)\bigr)\,Z+O(|c|), \]
 where $\delta(x)$ is the density of $\{m:\sigma(m)\ge x\}$. Moreover
@@ -6624,9 +6618,8 @@ The product converges because $(e^{t/p}-1)/p\sim t/p^2$.
 
 \begin{remark}[What this settles and what it does not]\label{rem:masstwo}
 Theorem~\ref{thm:masstwo} replaces the constant $\delta=0.0420$ of
-Proposition~\ref{prop:divset}\,(ii) by one below $10^{-105}$, an unconditional gain of more than a
-hundred orders of magnitude, and it does so by \emph{using} the divisibility rather than merely the
-mass condition it forces. It also localises the residue exactly: away from the mass-two wall the set
+Proposition~\ref{prop:divset}\,(ii) by one below $10^{-105}$, a gain, conditional on a rational--slope form of Proposition~\ref{prop:lines}, of more than a hundred orders of magnitude, and it does so by \emph{using} the divisibility rather than merely the
+mass condition it forces. It also localises the residue, under the same condition: away from the mass-two wall the set
 is a bounded union of thin lines, and \emph{all} the remaining difficulty lies in
 $\{\sigma(m)\ge2-\varepsilon\}$. It does not prove $\mathrm{A}9$. The set $\{\sigma\ge2\}$ has
 \emph{positive} density, at least $1/\Pi_{59}=10^{-112.9}$ since every multiple of $\Pi_{59}$ lies
@@ -6671,7 +6664,9 @@ counts at $e=2$ ($28$ over the whole range $|c|\le400$, against $Z^{1/2}=4472$) 
 
 
 \begin{remark}[The two open routes are one question, asked in opposite directions]\label{rem:onequestion}
-The existence route of Remark~\ref{rem:lehmer} and the counting route of
+\emph{This remark states the existence side in its earlier form; by
+Proposition~\ref{prop:tailbound} a prime tail satisfies $q\le4N$, so only a bounded initial segment
+of the orbit matters.} The existence route of Remark~\ref{rem:lehmer} and the counting route of
 Remark~\ref{rem:minusslot} look unrelated (one is a search for a single solution, the other a
 density estimate) but they are the same question about the same kind of object. In each case an
 index determines a single integer, and everything turns on whether that integer is prime: in
@@ -7245,7 +7240,7 @@ statement, which speaks only to the typical integer, not to existence.
 
 \appendix
 
-\section{The minus--layer density theorem, and the square sieve that does not reach its rate}\label{app:sieve}
+\section{The minus--layer density theorem, and the square sieve}\label{app:sieve}
 
 Relegated from \S\ref{ssec:sieve}. This appendix is the historical route to
 Theorem~\ref{thm:a9}: a square sieve at $P\asymp(\log N)^{1/4}$ whose analytic input was never
@@ -7405,8 +7400,7 @@ proves Theorem~\ref{thm:a9} with a rate. One caveat on how much this explains: a
 moduli of Theorem~\ref{cor:a9rate} the $L$--function bound does also fail, but it is not what
 binds there. Even an $O(1)$ per--character bound would leave the requirement
 $\sqrt{\varphi(r)}=o(\log\log N)$, from the \emph{coefficient mass} rather than from any
-$L$--function, a limitation of the character expansion, not of the arithmetic; see the blocker
-recorded at that corollary and the question posed in Remark~\ref{rem:a9ceiling}. What this forecloses is uniformity at the far larger $r$ that Theorem~\ref{cor:a9rate} needs, where $\log r$ is comparable
+$L$--function, a limitation of the character expansion, not of the arithmetic; see Remark~\ref{rem:a9ceiling}. What this forecloses is uniformity at the far larger $r$ that Theorem~\ref{cor:a9rate} needs, where $\log r$ is comparable
 to the main term, and that foreclosure binds only the route that expands in characters. The rate is proved in Theorem~\ref{cor:a9rate} by a route that does not expand \textup{(}Lemma~\ref{lem:swdirect}\textup{)}.
 \end{remark}
 
@@ -7839,14 +7833,8 @@ The proof of Theorem~\ref{thm:a9} sends $P\to\infty$ only after $N$, which costs
 information. Keeping $P$ a function of $N$ would turn it into an explicit rate, and what that
 requires is uniformity in $r$ as $P\to\infty$.
 
-\emph{That uniformity is exactly what is not available}. Lemma~\ref{lem:charcancel} gives
-$M\ge\bigl(1-\sqrt r/\varphi(r)\bigr)\log\log N-O_r(\log\log\log N)$, with the error depending on
-$r$ through the non--principal $L$--functions, and its statement and the remark following it both say so. The constant is $\sqrt r/\varphi(r)$, not the $3/\sqrt r$ printed here previously; the two
-are not interchangeable, since $\varphi(r)\ge r/3$ fails for odd squarefree $r$, first at
-$r=3\cdot5\cdots23=111{,}546{,}435$ with $\varphi(r)/r=0.3272$. The statement below was therefore
-stated as a \textsc{conjecture} when this remark was written, and its argument here is a sketch
-rather than a proof. The uniform input it wanted is Lemma~\ref{lem:swdirect}, and the rate itself is
-Theorem~\ref{cor:a9rate}, proved by a different route.
+Lemma~\ref{lem:charcancel} does not give that uniformity: its error depends on $r$. The uniform
+input is Lemma~\ref{lem:swdirect}, and the rate is Theorem~\ref{cor:a9rate}.
 
 \begin{remark}[The ceiling of the method, and the one input that would break it]\label{rem:a9ceiling}
 Two things are worth recording about how far Proposition~\ref{prop:condrate} can be pushed, since
@@ -7935,27 +7923,15 @@ statement is a deliberate weakening, so that no reader has to track which consta
 The plus case is identical with $c=-2$.
 \end{proof}
 
-\emph{Why the exponent is $-1/2$ and not $-1/4$.} A rate of $\ll N\log\log N(\log N)^{-1/4}$, balancing at $P\asymp(\log N)^{1/4}$. Carrying the balance properly against the Hal\'asz floor gives
+\emph{Why the power of $\log\log N$ is $\tfrac12$ and not $1$.} A first balance, at
+$P\asymp(\log N)^{1/4}$, gave $\ll N\log\log N\,(\log N)^{-1/4}$. Carrying the balance properly against the Hal\'asz floor gives
 $P\asymp(\log N)^{1/4}(\log\log N)^{1/2}$ and a bound better by $(\log\log N)^{1/2}$. Compared with
 Proposition~\ref{prop:condrate}, which remains the statement proved without
 Lemma~\ref{lem:swdirect}, the gain is a full quarter--power of $\log N$: that proposition's ceiling
 is $N(\log\log\log N)^{2+o(1)}/\log\log N$, and no choice of $P$ improves it while the distance is
 estimated through the character expansion.
 
-\begin{proof}[Sketch, conditional on a uniform-in-$r$ form of Lemma~\ref{lem:charcancel}]
-Take $\mathcal{P}$ to be the primes in $(P,2P]$ with $P=P(N)$ to be chosen, so
-$\Pi\sim P/\log P$. The three terms of Theorem~\ref{thm:a9} are then
-\[ \frac{N}{\Pi}\ \ll\ \frac{N\log P}{P},\qquad
-   \frac1{\Pi^2}\sum_{p\neq q}|T_{pq}(N)|\ \le\ \max_{p\neq q}|T_{pq}(N)|,\qquad
-   \sum_{p\in\mathcal{P}}O\!\left(\frac{N}{p^2}\right)\ \ll\ \frac{N}{P\log P}. \]
-Granting a uniform-in-$r$ distance bound, which Lemma~\ref{lem:charcancel} does \emph{not}
-supply, Hal\'asz would give
-$T_r(N)\ll\sqrt r\,N(\log N)^{-1/2}$, and $r=pq\le4P^2$ gives $\sqrt r\le2P$, so the middle term is
-$\ll PN(\log N)^{-1/2}$. Balancing it against the first,
-$N\log P/P=PN(\log N)^{-1/2}$, gives $P\asymp(\log N)^{1/4}$, at which both equal
-$N\log\log N(\log N)^{-1/4}$ up to constants; the third term is then $O\bigl(N(\log N)^{-1/4}/\log\log N\bigr)$
-and is absorbed.
-\end{proof}
+
 
 \begin{remark}[Where the exponent comes from]\label{rem:rateexponent}
 The exponent $\tfrac14$ is not intrinsic to the arithmetic. It is what remains after balancing

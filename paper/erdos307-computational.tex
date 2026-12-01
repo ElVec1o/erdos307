@@ -30,7 +30,7 @@
 \title{The level--$60$ computation for Erd\H{o}s Problem~\#307:\\ a certificate, a split sieve, and the pair sector}
 \author{Vico Bonfioli\thanks{\texttt{vicobonfioli@gmail.com}.
   See the acknowledgments for a candid note on the use of AI assistance in this work.}}
-\date{Version 1.77.1\quad 2 December 2026}
+\date{Version 1.77.2\quad 2 December 2026}
 
 \externaldocument[K-]{erdos307-core}
 \externaldocument[B-]{erdos307-obstructions}
@@ -1173,8 +1173,7 @@ parameter by a fundamental unit and turns the orbit exponential.
 
 \emph{Where the reading broke.} That exponential growth was taken to place the question in the
 Lehmer class, on two grounds: no algebraic factorisation is available, $D_S$ being squarefree so
-that $x^2-D_S$ is irreducible, and no covering congruence can kill the family, by
-Proposition~\ref{prop:localcomplete}. Both observations are correct, and neither is the relevant
+that $x^2-D_S$ is irreducible, and no single odd prime excludes every tail residue through the reciprocity conditions in an unkilled family, by Proposition~\ref{prop:localcomplete}. Both observations are correct, and neither is the relevant
 one. The factorisation that does exist is not of $x^2-D_S$ but of $x^2-y^2=4D_Sq$, available because
 $A_S-B_S=4D_S$ \emph{exactly}: the identity was used here only to build the Pell system, never
 multiplicatively. Proposition~\ref{K-prop:tailbound} draws it, and the ternary recurrence above then
@@ -1190,6 +1189,10 @@ $R=\sqrt\Delta\,L(1,\chi)/(2h)\approx10^{112}$; barring an anomalously large cla
 used in Remark~\ref{rem:notlehmer} as independent corroboration that the second gate is empty. A
 direct sweep to $q\le10^{12}$ was structurally incapable of reaching even the first gate.
 \end{remark}
+
+\emph{The next remarks, on primality along the orbit of Remark~\ref{rem:lehmer}, are kept as a
+record. By Proposition~\ref{K-prop:tailbound} that is not the residual question, since a prime tail
+satisfies $q\le4N$.}
 
 \begin{remark}[The affine sieve does not reach a rank--one orbit]\label{rem:affinesieve}
 The modern instrument for primes in orbits is the affine sieve of Bourgain, Gamburd and Sarnak
@@ -1521,13 +1524,15 @@ for each $q\mid b$ one needs $\sum_{p\mid a}p^{-1}\equiv0\pmod q$, and symmetric
 conditions, however, are individually \emph{empty of obstruction}:
 
 \begin{proposition}[No single--modulus congruence obstruction]\label{prop:nolocal}
-For every modulus $m$ with $2\le m\le210$, the reduced cross--match system $N_P\equiv D_Q$,
-$N_Q\equiv D_P\pmod m$ is realisable by disjoint squarefree prime sets $P,Q$, in both structural
-branches: $\gcd(m,D_PD_Q)=1$, and the branch in which a prime divisor of $m$ lies in $P\cup Q$. Hence
-no individual modulus in this range can rule out a solution of \#307.
+For every modulus $m\ge2$, the reduced cross--match system $N_P\equiv D_Q$, $N_Q\equiv
+D_P\pmod m$ is realisable by disjoint nonempty finite sets of primes $P,Q$; for $2\le m\le210$ it is
+realisable in both structural branches: $\gcd(m,D_PD_Q)=1$, and the branch in which a prime divisor
+of $m$ lies in $P\cup Q$. Hence no individual modulus can rule out a solution of \#307 through the reduced system.
 \end{proposition}
 \begin{proof}[Construction]
-Write $\Sigma_S\equiv\sum_{p\in S}p^{-1}\pmod m$, so $N_S\equiv D_S\Sigma_S$. The reduced system is
+For the first assertion take $P={r_1}$ and $Q={r_2}$ with distinct primes
+$r_1\equiv r_2\equiv1\pmod m$ (Dirichlet): then $N_P=1\equiv r_2=D_Q$ and $N_Q=1\equiv r_1=D_P$.
+For the two branches, write $\Sigma_S\equiv\sum_{p\in S}p^{-1}\pmod m$, so $N_S\equiv D_S\Sigma_S$. The reduced system is
 $\Sigma_P\equiv D_Q D_P^{-1}$, $\Sigma_Q\equiv D_P D_Q^{-1}\pmod m$; its only coupling is
 $\Sigma_P\Sigma_Q\equiv1$, automatic, with $D_P,D_Q$ otherwise free. By Dirichlet each unit class mod
 $m$ contains primes, fixing $D_P,D_Q$; appending a prime $r\equiv1\pmod m$ leaves $D_S$ fixed while
@@ -1540,7 +1545,7 @@ inside branch requires the directed construction above; seeding a prime divisor 
 a blind search missing these as a search--power artefact, not an arithmetic obstruction).
 \end{proof}
 \begin{remark}[Precise scope]
-This excludes only a \emph{single fixed--modulus} congruence disproof. The witnesses are
+This excludes only a \emph{single fixed--modulus} congruence disproof on the reduced system. The witnesses are
 $m$--dependent (the modulus--$6$ witness already fails modulo $210$), and a single $(P,Q)$ solving the
 system for \emph{all} $m$ simultaneously is, for bounded integers, equivalent to the integer identities
 $N_P=D_Q$, $N_Q=D_P$ (that is, to \#307 itself) so per--modulus solvability is \emph{no} evidence
