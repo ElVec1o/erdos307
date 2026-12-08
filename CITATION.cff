@@ -14,8 +14,8 @@ abstract: >-
   technique for problems of this kind. The known approximation theorem is made effective and given a
   certified witness: disjoint prime sets with |(sum 1/p)(sum 1/q) - 1| = 4.98e-4016, all 69 primes
   proved prime. The near-miss frontier is shown to obey a double-logarithmic law, which recovers the
-  barrier constant from an independent direction. The barrier is shown to be uniform in the period,
-  so it bounds the whole Ufnarovski-Ahlander cycle conjecture and not only its period-two case, and
+  barrier constant from an independent direction. The 59-prime barrier is shown to hold for cycles
+  of every period whose members are squarefree, which two-cycle members are, and
   six barriers of the note are identified as one mass-to-size inequality read at different
   constants. The same inequality, read in the size, the ratio, the period, the smallest prime, the
   orbit length and the split, yields a family of barriers that also derives the forced core, the
@@ -33,8 +33,8 @@ authors:
   - family-names: Bonfioli
     given-names: Vico
     email: vicobonfioli@gmail.com
-version: 1.77.3
-date-released: '2026-12-02'
+version: 1.77.4
+date-released: '2026-12-08'
 type: software
 license: MIT
 repository-code: "https://github.com/ElVec1o/erdos307"

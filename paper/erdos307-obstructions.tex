@@ -30,7 +30,7 @@
 \title{Obstructions for Erd\H{o}s Problem~\#307:\\ places, potentials, and two closures on the existence route}
 \author{Vico Bonfioli\thanks{\texttt{vicobonfioli@gmail.com}.
   See the acknowledgments for a candid note on the use of AI assistance in this work.}}
-\date{Version 1.77.3\quad 2 December 2026}
+\date{Version 1.77.4\quad 8 December 2026}
 
 \externaldocument[K-]{erdos307-core}
 \externaldocument[A-]{erdos307-computational}
@@ -889,8 +889,8 @@ with $n(c)=\min\{n:T_n\ge c\}$, and the arithmetic enters only in producing $c$:
 \text{configuration} & c & n(c) & \text{recorded as}\\\hline
 \text{near--miss ratio }r & 2\sqrt r & \text{varies} & \text{Corollary~\ref{cor:cost}}\\
 r=1,\ \text{i.e.\ a two--cycle} & 2 & 59 & \text{Theorem~\ref{K-thm:barrier}}\\
-k\text{--cycle} & k/\lfloor k/2\rfloor & 59\ (k\text{ even}) & \text{Proposition~\ref{K-prop:kuniform}}\\
-\text{three--cycle} & 3 & 361{,}139 & \text{Proposition~\ref{K-prop:kcycles}}\\
+\text{squarefree }k\text{--cycle} & k/\lfloor k/2\rfloor & 59\ (k\text{ even}) & \text{Proposition~\ref{K-prop:kuniform}}\\
+\text{squarefree three--cycle} & 3 & 361{,}139 & \text{Proposition~\ref{K-prop:kcycles}}\\
 \text{all--odd, }\min U\ge3 & 2\ \text{on }p\ge3 & 1{,}412 & \text{Theorem~\ref{K-thm:parity}}\\
 a''\ge2a & 2\sqrt2 & 37{,}963 & \text{above}\\
 \text{orbit of growth }G\text{ in }L\text{ steps} & \tfrac{L}{\lceil L/2\rceil}G^{1/L} &
@@ -1059,7 +1059,7 @@ T_{n(c)}-c & 2.35\!\cdot\!10^{-3} & 2.33\!\cdot\!10^{-4} & 2.44\!\cdot\!10^{-4} 
 \end{array}
 \]
 The row $c=2$ is Propositions~\ref{prop:window} and~\ref{prop:band}, recovered. The row $c=3$ is the
-three--cycle of Proposition~\ref{K-prop:kcycles}: at its minimal level a three--cycle contains
+squarefree three--cycle of Proposition~\ref{K-prop:kcycles}: at its minimal level such a cycle contains
 \emph{every} prime up to $4{,}476{,}608$, that is $314{,}407$ of its $361{,}139$, and no prime beyond
 $6.19\times10^{6}$. Its support is almost completely determined, with a slack of $3.09\times10^{-8}$
 to distribute among the remaining $46{,}732$ places.
@@ -1141,8 +1141,8 @@ accumulates an enormous support \textup{(\texttt{code/growth\_bound.gp})}:
 A squarefree orbit that doubles at every step needs some $4.3\times10^{16}$ distinct primes in its
 supports and a prime past $1.8\times10^{18}$: sustained rapid growth is not merely unobserved but
 impossible on a small support. The hypothesis that every $a_i$ is squarefree is essential and is not
-generic along orbits; it is automatic on cycles, by Ufnarovski--\AA hlander, which is why the cycle
-rows of the dictionary carry no such caveat.
+generic along orbits; it is automatic on two--cycles, by Ufnarovski--\AA hlander, but is not known for
+longer cycles \textup{(}Remark~\ref{K-rem:sqfreehyp}\textup{)}.
 
 \begin{corollary}[Sustained growth needs scale, and the scale is enormous]\label{cor:growthscale}
 Let $a_0\to\dots\to a_L$ be a squarefree orbit segment with every member at most $X$ and geometric
@@ -1580,8 +1580,8 @@ coprime and that $n'=n\sigma(n)$, are Theorem~\ref{K-thm:structure} and the defi
 statement is \textup{VERIFIED} modulo those.
 
 \begin{corollary}[A Lyapunov proof of the barrier]\label{cor:lyapbarrier}
-The arithmetic derivative has no cycle, of any length, all of whose consecutive pairs satisfy
-$\sigma(n\,n')<2$. In particular a two-cycle $a'=b$, $b'=a$ with $a\neq b$ has
+The arithmetic derivative has no cycle with squarefree members, of any length, all of whose
+consecutive pairs satisfy $\sigma(n\,n')<2$. In particular a two-cycle $a'=b$, $b'=a$ with $a\neq b$ has
 $\sigma(ab)=\sigma(a)+\sigma(b)\ge2\sqrt{\sigma(a)\sigma(b)}=2$, with equality only if
 $\sigma(a)=\sigma(b)=1$ and hence $a=b$; so $\sigma(ab)>2$ and therefore $ab\ge\Pi_{59}$.
 \end{corollary}
@@ -1673,7 +1673,7 @@ takes values on both sides of $1$ and within $8\times10^{-3}$ of it.
 Corollary~\ref{cor:lyapbarrier} recovers the barrier by a route independent of the minimisation
 used in Theorem~\ref{K-thm:barrier}: no extremality argument, no enumeration, only $\log x\le x-1$ and
 the coprimality of Theorem~\ref{K-thm:structure}. It is also stronger in one direction, since it
-excludes cycles of every length rather than two-cycles alone. What it does not do is decide
+excludes such cycles with squarefree members of every length rather than two-cycles alone. What it does not do is decide
 \#307: the region it covers is exactly the region where the barrier already says nothing can
 happen, and above $\Pi_{59}$ the hypothesis $\sigma(n\,n')<2$ fails, which is where any solution
 must live. The general conjecture is what remains.

@@ -39,8 +39,8 @@ $P\cap Q=\varnothing$, and a barrier: any solution has $|P\cup Q|\ge61$ and
 $\min(\prod P,\prod Q)>5.89\times10^{58}$, for both members and without hypotheses. The last step,
 that no solution has $|P\cup Q|=60$, is a computer--assisted proof given in the computational
 companion. This is the first valid unconditional bound of its kind; the only prior candidate rests on an invalid step, for
-which we give an explicit model. The barrier is uniform in the period, so it bounds the whole
-Ufnarovski--\AA hlander cycle conjecture and not only its period--two case, and a parity dichotomy
+which we give an explicit model. The bound of $59$ primes holds for cycles of every period whose members are
+squarefree, which two--cycle members are, and a parity dichotomy
 shows that an all--odd cycle would need at least $1412$ primes.
 
 Each level of the problem is finite and effectively decidable: for every pair of cardinalities there

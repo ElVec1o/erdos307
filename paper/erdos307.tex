@@ -29,7 +29,7 @@
        on products of prime--reciprocal sums}
 \author{Vico Bonfioli\thanks{\texttt{vicobonfioli@gmail.com}.
   See the acknowledgments for a candid note on the use of AI assistance in this work.}}
-\date{Version 1.77.3\quad 2 December 2026}
+\date{Version 1.77.4\quad 8 December 2026}
 
 \begin{document}
 \maketitle
@@ -68,7 +68,7 @@ Part of level~$61$ is also excluded, by a computer--assisted argument: no soluti
 product of the primes on the side of the largest prime, that prime excepted; other cores are not treated.
 We add a parity dichotomy (a hypothetical all--odd
 cycle would need $\ge 1412$ primes, a figure others have since raised to $1414$, and have $\min(\prod P,\prod Q)>10^{2519}$), a proof that longer
-cycles are strictly harder ($k=3$ already forces $361{,}139$ primes), and a function--field theorem:
+cycles with squarefree members are harder ($k=3$ already forces $361{,}139$ primes), and a function--field theorem:
 over $\mathbb{F}_q[t]$ the derivative has \emph{no} cycles, so the obstruction over $\mathbb{Z}$ is
 purely archimedean. A local congruence anatomy of the cycle equation, the Erd\H{o}s--Wintner fact
 that the abundance density $0.0420$ is a genuine constant, and a Th\=abit/Euler--type constructive
@@ -196,8 +196,8 @@ $\sum_{p\in S}1/p$ is automatically in lowest terms, which forces, for any solut
 identities $N_P=D_Q$, $N_Q=D_P$, disjointness $P\cap Q=\varnothing$, and $D_Q=s\,D_P$ where
 $s=\sum_{p\in P}1/p$. The disjointness core was anticipated by R.~Israel \cite{MO320838}; the full
 rigidity is what powers everything later. Section~\ref{sec:bridge} establishes the bridge.
-Section~\ref{sec:barrier} proves the barrier, the parity dichotomy, and that longer cycles are
-strictly harder (so two--cycles are extremal). Section~\ref{sec:anatomy} gives a local congruence
+Section~\ref{sec:barrier} proves the barrier, the parity dichotomy, and that longer cycles with
+squarefree members are at least as constrained. Section~\ref{sec:anatomy} gives a local congruence
 anatomy, a heuristic model, and a proof (via Erd\H{o}s--Wintner) that the relevant abundance density
 is a genuine constant. Section~\ref{sec:ff} adds a function--field lens: over $\mathbb{F}_q[t]$ the
 derivative has \emph{no} cycles, so the obstruction in $\mathbb{Z}$ is purely archimedean.
@@ -747,29 +747,30 @@ vastly more constrained than the mixed case and, heuristically, empty.
 The bound $1412$ has since been improved to $1414$ by others (Remark~\ref{rem:independent2026}).
 
 \begin{proposition}[Longer cycles are harder; two--cycles are extremal]\label{prop:kcycles}
-Every member of a $k$--cycle of the arithmetic derivative is squarefree, and for $k\le3$ the members
+Let $a_1\to\dots\to a_k\to a_1$ be a cycle of the arithmetic derivative whose members are all
+squarefree \textup{(}automatic for $k=2$\textup{)}. For $k\le3$ the members
 are pairwise coprime (each pair is consecutive). Their masses $s(a_i)=a_{i+1}/a_i$ multiply to $1$,
 so by AM--GM $\sum_i s(a_i)\ge k$; for $k\le3$ this is the union's reciprocal sum, whence the support
 contains at least $m_k$ primes, where $m_k$ is least with $\sum_{i\le m_k}1/p_i\ge k$. Now $m_2=59$
 and $m_3=361{,}139$ (last prime $5{,}195{,}977$), so a three--cycle has at least $361{,}139$ primes in
 its support and product exceeding $10^{2.26\times10^{6}}$ (hence its largest member exceeds
-$10^{752{,}194}$); by Mertens $m_k$ grows doubly exponentially. Two--cycles are thus the extremal,
-and only practically relevant; case for that measure. For $k\ge4$ non--consecutive members may share
+$10^{752{,}194}$); by Mertens $m_k$ grows doubly exponentially. Among squarefree cycles, two--cycles
+are thus the least constrained by this measure. For $k\ge4$ non--consecutive members may share
 primes, so the displayed bound is one on the \emph{multiset} reciprocal sum; the union's own sum is
 bounded in Proposition~\textup{\ref{prop:kuniform}}.
 \end{proposition}
 
 \begin{proposition}[The barrier is uniform in the period]\label{prop:kuniform}
-Let $a_1\to a_2\to\dots\to a_k\to a_1$ be a cycle of the arithmetic derivative with $k\ge2$ and
-$a_i\neq a_{i+1}$, and let $U=\bigcup_i\operatorname{supp}(a_i)$. Then
+Let $a_1\to a_2\to\dots\to a_k\to a_1$ be a cycle of the arithmetic derivative with $k\ge2$,
+$a_i\neq a_{i+1}$ and every $a_i$ squarefree, and let $U=\bigcup_i\operatorname{supp}(a_i)$. Then
 \[ \sum_{p\in U}\frac1p\ \ge\ \frac{k}{\lfloor k/2\rfloor}, \]
 so $|U|\ge m(k)$, the least $n$ with $T_n\ge k/\lfloor k/2\rfloor$, and $\prod_{p\in U}p\ge\Pi_{m(k)}$.
 Since $k/\lfloor k/2\rfloor\ge2$ always, with equality exactly for even $k$,
 \[ |U|\ \ge\ 59\quad\text{and}\quad \prod_{p\in U}p\ >\ 8.77\times10^{112} \]
-for a cycle of \emph{every} period.
+for such a cycle of \emph{every} period.
 \end{proposition}
 \begin{proof}
-Rigidity gives $\gcd(a_i,a_i')=1$, and $a_{i+1}=a_i'$, so $a_i$ and $a_{i+1}$ are coprime. Hence for
+Since $a_i$ is squarefree, rigidity gives $\gcd(a_i,a_i')=1$, and $a_{i+1}=a_i'$, so $a_i$ and $a_{i+1}$ are coprime. Hence for
 each prime $p$ the set $S_p=\{i:p\mid a_i\}$ contains no two cyclically consecutive indices, i.e.\ it
 is an independent set in the cycle graph $C_k$, and therefore $|S_p|\le\lfloor k/2\rfloor$.
 Consequently
@@ -778,6 +779,15 @@ Consequently
 The masses satisfy $\prod_i\sigma(a_i)=\prod_i a_{i+1}/a_i=1$, so $\sum_i\sigma(a_i)\ge k$ by AM--GM.
 Combining the two displays gives the claim, and $T$ is increasing.
 \end{proof}
+
+\begin{remark}[The squarefree hypothesis]\label{rem:sqfreehyp}
+For $k=2$ the members of a cycle are automatically squarefree \cite{UfnarovskiAhlander2003}. For
+$k\ge3$ we do not know this: if $p^{e}$ exactly divides $n$ with $1\le e<p$, then $p^{e-1}$ exactly
+divides $n'$, but after the exponent reaches $0$ nothing here prevents a later member from being
+divisible by $p^{e}$ again. Versions of this note up to $1.77.3$ stated the results of this
+subsection for all cycles; the proofs given there do not cover cycles with a member that is not
+squarefree.
+\end{remark}
 
 The bound is uniform rather than growing, and it is the union support that a search or a sieve sees.
 Odd periods are genuinely harder, even ones are not:
@@ -790,17 +800,17 @@ m(k) & 59 & 361{,}139 & 59 & 1{,}413 & 59 & 400 & 59 & 231
 \]
 so $m(9)<m(7)<m(5)$: the sequence is not monotone in $k$, and $m(k)=59$ \emph{exactly} for every
 even $k$, not merely in the limit. The consequence
-worth naming is that Theorem~\ref{thm:barrier} is not a statement about period two at all: every
-nontrivial cycle of the arithmetic derivative, of any length, carries at least $59$ primes and a
-product past $8.77\times10^{112}$. The barrier therefore bounds the whole of
-Ufnarovski--\AA hlander's Conjecture~3 and not merely its period--two case, which is \#307.
+worth naming is that Theorem~\ref{thm:barrier} is not a statement about period two only: every
+nontrivial cycle with squarefree members, of any length, carries at least $59$ primes and a
+product past $8.77\times10^{112}$. The barrier therefore bears on the squarefree case of every period
+of Ufnarovski--\AA hlander's Conjecture~3, and not merely on period two, which is \#307.
 
 \begin{corollary}[What a bounded sweep rules out, for every period at once]\label{cor:sweepperiod}
-Let $a_1\to\dots\to a_k\to a_1$ be a cycle with every member at most $X$. Then
+Let $a_1\to\dots\to a_k\to a_1$ be a cycle with squarefree members, each at most $X$. Then
 \[ k\ \ge\ \frac{\log_{10}\Pi_{59}}{\log_{10}X}\ =\ \frac{112.94\ldots}{\log_{10}X}. \]
 \end{corollary}
 \begin{proof}
-Proposition~\ref{prop:kuniform} gives $|U|\ge59$ for a cycle of any period, so
+Proposition~\ref{prop:kuniform} gives $|U|\ge59$ for such a cycle of any period, so
 $\prod_{p\in U}p\ge\Pi_{59}>8.77\times10^{112}$. Every prime of $U$ divides some member, so
 $\prod_{p\in U}p$ divides $\prod_i a_i\le X^{k}$.
 \end{proof}
@@ -812,13 +822,14 @@ X & 10^{6} & 10^{7} & 10^{9} & 10^{12} & 10^{18} & 10^{30}\\\hline
 \end{array}
 \]
 The sweep of Proposition~\ref{prop:nearmiss}, now carried to $10^{8}$, therefore already excludes
-every cycle of period at most $14$ with all members in range, and not merely period two. This is the practical form
+every squarefree cycle of period at most $14$ with all members in range, and not merely period two. This is the practical form
 of Proposition~\ref{prop:kuniform}: because the barrier does not weaken with the period, a single
-bounded search settles a whole initial segment of Ufnarovski--\AA hlander's Conjecture~3 at once,
+bounded search covers the squarefree case of an initial segment of periods in Ufnarovski--\AA hlander's
+Conjecture~3,
 whereas the period--two reading of the same computation settles only $k=2$.
 
 \begin{proposition}[The barrier as a function of period and smallest prime]\label{prop:twoparam}
-Let $a_1\to\dots\to a_k\to a_1$ be a cycle with $k\ge2$, let $U$ be the union of the supports, and
+Let $a_1\to\dots\to a_k\to a_1$ be a cycle with squarefree members and $k\ge2$, let $U$ be the union of the supports, and
 suppose $\min U\ge P$. With $c(k)=k/\lfloor k/2\rfloor$, let $M(k,P)$ be the least $m$ for which the
 $m$ smallest primes $\ge P$ have reciprocal sum at least $c(k)$. Then $|U|\ge M(k,P)$, and
 $\prod_{p\in U}p$ is at least the product of those $m$ primes.
@@ -844,7 +855,7 @@ $\min(\prod P,\prod Q)>10^{2519}$, is the all--odd branch of Theorem~\ref{thm:pa
 $M(3,2)=361{,}139$ is Proposition~\ref{prop:kcycles}. That three independent derivations land on the
 same integers is the check the family deserves.
 
-Two readings. The parity dichotomy is not special to period two: an all--odd cycle of \emph{any} even
+Two readings. The parity dichotomy is not special to period two: a squarefree all--odd cycle of \emph{any} even
 period needs $1{,}412$ primes and a product past $10^{5040}$, and of period $9$ still needs
 $15{,}473$. And the family supplies, in valid form, the conditional statements that
 Proposition~18 of \cite{Kovic2012} asserts but does not establish: for $\min U\ge3$ that proposition
@@ -3857,8 +3868,8 @@ and the arithmetic of each result enters only in producing its $c$ (Remark~\ref{
 Read in the size it gives the double--logarithmic frontier law
 (Proposition~\ref{prop:frontier}); in the near--miss ratio, the cost family
 (Corollary~\ref{cor:cost}), whose endpoint at $r=1$ is the barrier and which shows $a''\ge2a$ needs
-$37{,}963$ primes; in the period, that the barrier is uniform in $k$, so it bounds the whole of
-Ufnarovski--\AA hlander's Conjecture~3 and not only \#307 (Proposition~\ref{prop:kuniform}); in the
+$37{,}963$ primes; in the period, that on squarefree cycles the barrier is uniform in $k$, so it bears on
+Ufnarovski--\AA hlander's Conjecture~3 on squarefree cycles and not only on \#307 (Proposition~\ref{prop:kuniform}); in the
 orbit length, that the derivative cannot outgrow its own support
 (Proposition~\ref{prop:growth}); in the split, that $\min(\omega(a),\omega(b))\ge3$ whenever
 $|U|\le68$ (Proposition~\ref{prop:split}); and in the level, the forced core and the ceiling that
@@ -3948,7 +3959,7 @@ cross--matching, the local anatomy, the parity restriction, a one--sided exact t
 solvability, and the union criterion of Proposition~\ref{prop:pyth}. \emph{Present note:} the identification of \#307 with
 Ufnarovski--\AA hlander's Conjecture~4 and the resulting two--way bridge to the $n''=n$ literature; the product barrier $2.09\times10^{56}$; the
 function--field theorem and archimedean localisation; the constructive deficit analysis and seed
-obstruction; the Erd\H{o}s--Wintner density theorem, and the $k$--cycle barriers. Both external
+obstruction; the Erd\H{o}s--Wintner density theorem, and the barriers for squarefree $k$--cycles. Both external
 sources \cite{Seva323194,Bado2026} have been examined directly and the overlaps above reflect their
 actual contents.
 
@@ -4086,7 +4097,7 @@ the approximation theorem (his Thm.~10.2, sharper than our greedy version in tha
 given bound), and the union discriminant / Pythagorean structure (his Thms.~7.1, 7.4). He cites only
 Barbeau, Bloom, and Erd\H{o}s--Graham: crucially, he does \emph{not} identify the map with the
 arithmetic derivative, and his note contains none of the present note's $n''=n$ bridge, explicit
-barrier constant, function--field theorem, density theorem, $k$--cycle bounds, or constructive
+barrier constant, function--field theorem, density theorem, squarefree $k$--cycle bounds, or constructive
 deficit analysis. We regard the overlap on the shared structural layer as strong independent
 validation, and import his union criterion with credit. Bado has confirmed this account in
 correspondence (August 2026): he agrees that the results listed above were present in his
@@ -4481,7 +4492,7 @@ $\kappa_i=(a_i'-a_{i+1})/a_i$ (indices mod $k$): the ratios $a_{i+1}/a_i$ have p
 (telescoping), and $\sigma(N)=\sum_i a_{i+1}/a_i+\sum_i\kappa_i$. On the relaxed layer
 $\sum_i\kappa_i=0$ (which contains the cycles $\kappa_1=\dots=\kappa_k=0$) AM--GM gives
 $\sigma(N)\ge k$, so the distinct--prime barrier $m_k$ of Proposition~\ref{prop:kcycles} extends to the
-relaxed problem for every $k$, and to genuine $k$--cycles for $k\le3$; for $k\ge4$ it inherits the
+relaxed problem for every $k$, and to squarefree $k$--cycles for $k\le3$; for $k\ge4$ it inherits the
 pairwise--coprimality caveat of Proposition~\ref{prop:kcycles} (the bound then holds for the multiset
 reciprocal sum). At $k=2$, $\kappa_1=-\kappa_2$ is the deviation of Proposition~\ref{prop:ladder} and
 $\sum\kappa_i=0$ is $a^2+b^2=(ab)'$.
@@ -5408,8 +5419,8 @@ with $n(c)=\min\{n:T_n\ge c\}$, and the arithmetic enters only in producing $c$:
 \text{configuration} & c & n(c) & \text{recorded as}\\\hline
 \text{near--miss ratio }r & 2\sqrt r & \text{varies} & \text{Corollary~\ref{cor:cost}}\\
 r=1,\ \text{i.e.\ a two--cycle} & 2 & 59 & \text{Theorem~\ref{thm:barrier}}\\
-k\text{--cycle} & k/\lfloor k/2\rfloor & 59\ (k\text{ even}) & \text{Proposition~\ref{prop:kuniform}}\\
-\text{three--cycle} & 3 & 361{,}139 & \text{Proposition~\ref{prop:kcycles}}\\
+\text{squarefree }k\text{--cycle} & k/\lfloor k/2\rfloor & 59\ (k\text{ even}) & \text{Proposition~\ref{prop:kuniform}}\\
+\text{squarefree three--cycle} & 3 & 361{,}139 & \text{Proposition~\ref{prop:kcycles}}\\
 \text{all--odd, }\min U\ge3 & 2\ \text{on }p\ge3 & 1{,}412 & \text{Theorem~\ref{thm:parity}}\\
 a''\ge2a & 2\sqrt2 & 37{,}963 & \text{above}\\
 \text{orbit of growth }G\text{ in }L\text{ steps} & \tfrac{L}{\lceil L/2\rceil}G^{1/L} &
@@ -5578,7 +5589,7 @@ T_{n(c)}-c & 2.35\!\cdot\!10^{-3} & 2.33\!\cdot\!10^{-4} & 2.44\!\cdot\!10^{-4} 
 \end{array}
 \]
 The row $c=2$ is Propositions~\ref{prop:window} and~\ref{prop:band}, recovered. The row $c=3$ is the
-three--cycle of Proposition~\ref{prop:kcycles}: at its minimal level a three--cycle contains
+squarefree three--cycle of Proposition~\ref{prop:kcycles}: at its minimal level such a cycle contains
 \emph{every} prime up to $4{,}476{,}608$, that is $314{,}407$ of its $361{,}139$, and no prime beyond
 $6.19\times10^{6}$. Its support is almost completely determined, with a slack of $3.09\times10^{-8}$
 to distribute among the remaining $46{,}732$ places.
@@ -5660,8 +5671,8 @@ accumulates an enormous support \textup{(\texttt{code/growth\_bound.gp})}:
 A squarefree orbit that doubles at every step needs some $4.3\times10^{16}$ distinct primes in its
 supports and a prime past $1.8\times10^{18}$: sustained rapid growth is not merely unobserved but
 impossible on a small support. The hypothesis that every $a_i$ is squarefree is essential and is not
-generic along orbits; it is automatic on cycles, by Ufnarovski--\AA hlander, which is why the cycle
-rows of the dictionary carry no such caveat.
+generic along orbits; it is automatic on two--cycles, by Ufnarovski--\AA hlander, but is not known for
+longer cycles \textup{(}Remark~\ref{rem:sqfreehyp}\textup{)}.
 
 \begin{corollary}[Sustained growth needs scale, and the scale is enormous]\label{cor:growthscale}
 Let $a_0\to\dots\to a_L$ be a squarefree orbit segment with every member at most $X$ and geometric
@@ -6099,8 +6110,8 @@ coprime and that $n'=n\sigma(n)$, are Theorem~\ref{thm:structure} and the defini
 statement is \textup{VERIFIED} modulo those.
 
 \begin{corollary}[A Lyapunov proof of the barrier]\label{cor:lyapbarrier}
-The arithmetic derivative has no cycle, of any length, all of whose consecutive pairs satisfy
-$\sigma(n\,n')<2$. In particular a two-cycle $a'=b$, $b'=a$ with $a\neq b$ has
+The arithmetic derivative has no cycle with squarefree members, of any length, all of whose
+consecutive pairs satisfy $\sigma(n\,n')<2$. In particular a two-cycle $a'=b$, $b'=a$ with $a\neq b$ has
 $\sigma(ab)=\sigma(a)+\sigma(b)\ge2\sqrt{\sigma(a)\sigma(b)}=2$, with equality only if
 $\sigma(a)=\sigma(b)=1$ and hence $a=b$; so $\sigma(ab)>2$ and therefore $ab\ge\Pi_{59}$.
 \end{corollary}
@@ -6192,7 +6203,7 @@ takes values on both sides of $1$ and within $8\times10^{-3}$ of it.
 Corollary~\ref{cor:lyapbarrier} recovers the barrier by a route independent of the minimisation
 used in Theorem~\ref{thm:barrier}: no extremality argument, no enumeration, only $\log x\le x-1$ and
 the coprimality of Theorem~\ref{thm:structure}. It is also stronger in one direction, since it
-excludes cycles of every length rather than two-cycles alone. What it does not do is decide
+excludes such cycles with squarefree members of every length rather than two-cycles alone. What it does not do is decide
 \#307: the region it covers is exactly the region where the barrier already says nothing can
 happen, and above $\Pi_{59}$ the hypothesis $\sigma(n\,n')<2$ fails, which is where any solution
 must live. The general conjecture is what remains.
