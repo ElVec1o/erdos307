@@ -33,7 +33,7 @@ authors:
   - family-names: Bonfioli
     given-names: Vico
     email: vicobonfioli@gmail.com
-version: 1.77.4
+version: 1.77.5
 date-released: '2026-12-08'
 type: software
 license: MIT

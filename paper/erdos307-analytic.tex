@@ -30,7 +30,7 @@
 \title{The Pythagorean layers of Erd\H{o}s Problem~\#307:\\ a density theorem and the square sieve at the mass--two wall}
 \author{Vico Bonfioli\thanks{\texttt{vicobonfioli@gmail.com}.
   See the acknowledgments for a candid note on the use of AI assistance in this work.}}
-\date{Version 1.77.4\quad 8 December 2026}
+\date{Version 1.77.5\quad 8 December 2026}
 
 \externaldocument[K-]{erdos307-core}
 \externaldocument[A-]{erdos307-computational}
@@ -1327,56 +1327,36 @@ neighbour. Both are ``a member of a slope--two line whose shifted predecessor is
 The difference between the open problem and its solved neighbour is the constant in the line. And the
 obstruction changes character with it: Proposition~\ref{prop:family} is barred from rung $0$
 \emph{structurally} (its $a$ is prime, so $a'=1\ne b$) whereas Proposition~\ref{prop:compositea}
-is barred only by \emph{scale}, since $\sigma(b)=2-4/b$ forces $\omega(b)\ge58$ and $b\ge\Pi_{58}$,
-putting the whole family above $10^{108}$ and the resulting $N=2qb$ at the barrier. A direct search of
+is barred only by \emph{scale}, since $b$ is odd and $\sigma(b)=2-4/b$, which forces $\omega(b)\ge1412$ and puts the
+whole family above $10^{5000}$. A direct search of
 the reduction over odd squarefree $m\le2\times10^6$ ($810{,}590$ admissible $m$, of which $111{,}464$
 prime) finds none, with nearest miss $|b'-2m|=5$ at $m=3$ (\texttt{code/composite\_a.rs}); exactly
 as Corollary~\ref{K-cor:emptytest} demands. This is the composite mechanism the rung--$0$ case requires;
 what it does not do is evade the barrier, which reappears as the mass of the line.
 
 
-\begin{proposition}[The barrier is a function of the split]\label{prop:sectorbarrier}
-For a solution with $|P|=j$ write $a=\prod P$, $b=\prod Q$. Since $\sigma(a)\sigma(b)=1$ and
-$P\cap Q=\varnothing$, fixing $j$ forces $\sigma(b)=1/\sigma(a)$ and leaves $Q$ only the odd primes
-outside $P$, which bounds $N$ from below split by split. Taking $a=2\cdot(\text{the }j-1\text{
-smallest odd primes})$, the most favourable configuration at that size:
-\[
-\begin{array}{r|cccc}
-|P| & \sigma(a) & \sigma(b) & |Q|\ge & \log_{10}N\ge\\\hline
-2 & 0.8333 & 1.2000 & 67 & 137.9\\
-3 & 1.0333 & 0.9677 & 56 & 112.9\\
-4 & 1.1762 & 0.8502 & 63 & 132.8\\
-5 & 1.2671 & 0.7892 & 73 & 161.0\\
-6 & 1.3440 & 0.7440 & 85 & 195.3\\
-12 & 1.5927 & 0.6279 & 181 & 491.1
-\end{array}
-\]
-The minimum over splits is $10^{112.9}$ at $|P|=3$, recovering the constant of
-Theorem~\ref{K-thm:barrier} by an independent route, and every other split is strictly dearer.
+\begin{proposition}[What the split costs on the mass condition]\label{prop:sectorbarrier}
+Let $(P,Q)$ be a solution and suppose one of the two sets, say $P$, has $j$ elements, $j$ being the
+smaller of the two sizes. If $j=2$ then $|P\cup Q|\ge69$ and $N=\prod P\prod Q\ge\Pi_{69}>10^{137.8}$.
+For $j=3,4,5$ the mass condition $\sigma(P)\sigma(Q)\ge1$ alone forces no more than $59$ elements:
+$P=\{2,3,5\}$, $\{2,3,5,283\}$, $\{2,3,5,281,283\}$ admit sets $Q$ of $56$, $55$, $54$ primes
+disjoint from $P$ with $\sigma(P)\sigma(Q)\ge1$.
 \end{proposition}
 \begin{proof}
-$\sigma(b)=1/\sigma(a)$ is the cross--match. $Q$ is disjoint from $P$, so its mass must be assembled
-from odd primes outside $P$; the least number of them reaching $\sigma(b)$, and the product of that
-many, are finite computations (\texttt{code/sector\_barrier.rs}). Enlarging any prime of $a$ lowers
-$\sigma(a)$, raises $\sigma(b)$ and hence $|Q|$, so the displayed configuration is extremal for each
-$j$.
+The case $j=2$ is Proposition~\ref{B-prop:split}. For the three sets, take for $Q$ the smallest primes
+outside $P$ until $\sigma(Q)\ge1/\sigma(P)$ \textup{(}a finite computation\textup{)}.
 \end{proof}
 
-\emph{Why the composite mechanism is out of reach.} Proposition~\ref{prop:sectorbarrier} settles the standing of the clean reduction of
-Proposition~\ref{prop:compositea}. There $|P|=2$, and the mechanism is forced through the dearest
-small sector: $b$ is odd, so $Q$ must assemble mass $\sigma(b)=2q/(q+2)$ from odd primes alone, and
-the sector cannot begin below $10^{137.9}$; some twenty--five orders of magnitude \emph{above} the
-general barrier $10^{112.9}$. The line $n'=2n-4$ is therefore a correct and complete description of
-the $|P|=2$ case and simultaneously the most expensive place to look.
+Versions of this note up to $1.77.4$ gave a table of lower bounds for $|Q|$ at each $|P|=j$, computed
+with $P=\{2\}$ followed by the $j-1$ smallest odd primes, and asserted that this choice is extremal.
+It is not: enlarging a prime of $P$ frees the smaller prime for $Q$. The entries for $j\ge4$ were not
+lower bounds, and the statement that the cost rises away from $j=3$ was unfounded. No other result of
+this note used the table.
 
-This also explains the balance the barrier strikes. The cheapest configuration is the near--balanced
-one, $\sigma(a)\approx\sigma(b)\approx1$ at $|P|=3$; pushing the split either way (towards a small
-$P$ with $\sigma(b)\to2$, or towards a large $P$ with $\sigma(b)\to0$) costs orders rapidly, because
-mass near $2$ needs the odd primes to $\approx10^4$ and mass near $0$ needs many large ones. The
-$59$--prime barrier is thus not merely a statement about $|P\cup Q|$ but the \emph{minimum of a
-convex profile over splits}, and Theorem~\ref{K-thm:barrier}'s constant is the value at that minimum.
-(Rows with $|P|+|Q|<60$ are further excluded by Proposition~\ref{K-prop:close59}, which sharpens the
-$|P|=3$ entry without moving the minimum's location.)
+\emph{The composite mechanism.} In the clean reduction of Proposition~\ref{prop:compositea} the
+member $b$ is odd and $\sigma(b)=2-4/b$, so $b$ needs at least $1412$ odd primes, and $b>10^{5000}$.
+The line $n'=2n-4$ is therefore a correct and complete description of the case $a=2q$ with $q$ prime,
+and an extremely expensive place to look.
 
 \begin{proposition}[The cycle condition does not improve the barrier]\label{prop:nogain}
 A two--cycle satisfies more than the mass inequality: it forces $b=a'$, that is $b=a\,\sigma(a)$

@@ -30,7 +30,7 @@
 \title{Obstructions for Erd\H{o}s Problem~\#307:\\ places, potentials, and two closures on the existence route}
 \author{Vico Bonfioli\thanks{\texttt{vicobonfioli@gmail.com}.
   See the acknowledgments for a candid note on the use of AI assistance in this work.}}
-\date{Version 1.77.4\quad 8 December 2026}
+\date{Version 1.77.5\quad 8 December 2026}
 
 \externaldocument[K-]{erdos307-core}
 \externaldocument[A-]{erdos307-computational}
@@ -734,7 +734,7 @@ $R(10^{8})\le0.67270$ and the range $[0.55,0.62]$ suggested by the earlier decad
 recorded before the computation, and both hold. In particular $r\ge1$ never occurs, the defect
 $|a''-a|$ is of size $a^{0.9}$ or larger in all but three cases, and the smallest relative defect is
 $0.4465$. Consequently the constant in the heuristic count of two-cycles, $f(1)\log X$ with $f$ the
-density of $r$ at $1$, is \emph{not measurable}, and the obstruction is two--sided.
+density of $r$ at $1$, \emph{cannot be measured from values of $r$}, and the obstruction is two--sided.
 
 By Theorem~\textup{\ref{K-thm:barrier}} the region $r\ge1$ lies above $10^{112.9}$. The window
 immediately to the \emph{left} of $1$ is barred as well, by AM--GM rather than by the barrier
@@ -1098,7 +1098,7 @@ condition is $T\ge T_k+1/T_k$: at $k=1$, $T\ge2.5$ and $|U|\ge1413$; at $k=2$, $
 $|U|\ge69$.
 \end{proof}
 
-The stratification is sharp at each end. At $k=1$ the member is a prime $p$, so $\sigma(b)=p\ge2$ and
+The stratification is sharp at each end for the mass relaxation. At $k=1$ the member is a prime $p$, so $\sigma(b)=p\ge2$ and
 $b$ must carry mass $2$ on primes other than $p$, which needs $1412$ of them; at $k=2$ the best case
 is $a=6$, whence $\sigma(b)\ge6/5$ on primes $\ge5$, which needs $67$. This contains and extends
 Proposition~16 of \cite{Kovic2012}, that no two--cycle has both members a product of two primes: the
@@ -1106,6 +1106,60 @@ present statement rules out \emph{either} member having two prime factors unless
 either having one unless $|U|\ge1413$. Since Proposition~\ref{K-prop:close59} gives $|U|\ge60$, the
 window $60\le|U|\le68$ that any level--by--level search must cross admits only splits with both
 $\omega(a)\ge3$ and $\omega(b)\ge3$ \textup{(\texttt{code/split\_bound.gp})}.
+
+\begin{proposition}[A member with few primes]\label{prop:giant}
+Let $(a,b)$ be a two--cycle, $U$ the set of primes of $ab$, $A\in\{a,b\}$ one of the members and
+$k=\omega(A)$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+\item If $k=2$ then $|U|\ge1414$. If $k=3$ then $|U|\ge70$.
+\item If $A$ is odd and $k=3,4,5,6,7$ then $|U|\ge686,\,132,\,84,\,69,\,63$ respectively.
+\end{enumerate}
+In particular, if $|U|\le62$ then both members have at least four primes, and an odd member has at
+least eight.
+\end{proposition}
+\begin{proof}
+First, $k\ge2$: a prime member would give the other member the value $1$, whose derivative is $0$. Let $B$ be the other member, so $B=A\,\sigma(A)$, $A=B\,\sigma(B)$ and $\sigma(A)\sigma(B)=1$. In every
+case of the statement $k\le7$, so by Theorem~\ref{K-thm:barrier} $B$ has at least $52$ primes and
+$B>10^{90}$. Hence $A=B/\sigma(A)>10^{89}$, and the largest prime $g$ of $A$ satisfies
+$g\ge A^{1/7}>10^{12}$. Let $S$ be the set of the other $k-1$ primes of $A$ and $x=\sigma(S)$. Then
+$\sigma(A)=x+1/g<x+\delta$ with $\delta=10^{-12}$. The primes of $S$ and of $B$ are $|U|-1$ distinct
+primes, whence
+\[ T_{|U|-1}\ \ge\ x+\sigma(B)\ =\ x+\frac1{\sigma(A)}\ >\ x+\frac1{x+\delta}. \]
+Let $y_0$ be the largest value $x$ can take: $1/2$ for $k=2$, $5/6$ for $k=3$, and for odd $A$ the sum
+of the reciprocals of the $k-1$ smallest odd primes. In all cases $0<x\le y_0<0.91$. The function
+$x+1/(x+\delta)=f(x+\delta)-\delta$, with $f(y)=y+1/y$ decreasing on $(0,1)$, is therefore at least
+$f(y_0+\delta)-\delta>f(y_0)-10\,\delta$, since $y_0\ge1/2$ in all these cases.
+The stated bounds are $n+1$, where $n$ is the least integer with $T_n\ge f(y_0)$; the difference
+$f(y_0)-T_{n-1}$ exceeds $6\times10^{-5}$ in every case, so $T_{|U|-1}>f(y_0)-10\,\delta$ forces
+$|U|-1\ge n$.
+\end{proof}
+
+This sharpens Proposition~\ref{prop:split} at $k=2$ and $k=3$. The point is that the identity
+$A=B/\sigma(A)$ forces one prime of the smaller member to be enormous, so that its mass is that of
+$k-1$ primes and not of $k$.
+
+\begin{proposition}[A law modulo $4$]\label{prop:onemodfour}
+Let $N$ be an even squarefree integer such that $N'+2N$ is a perfect square. Then the number of primes
+$p\mid N$ with $p\equiv1\pmod4$ is $\equiv2\pmod4$. In particular this holds for $N=ab$ whenever
+$(a,b)$ is a two--cycle with one member even: the number of primes $\equiv1\pmod4$ in $P\cup Q$ is
+$\equiv2\pmod4$.
+\end{proposition}
+\begin{proof}
+Write $N=2M$, let $w=\omega(M)$ and let $t$ be the number of primes of $M$ that are $\equiv3\pmod4$.
+Put $s^2=N'+2N=M+2M'+4M$. Since $M$ is odd and squarefree and each prime $r\mid M$ satisfies
+$r^{-1}\equiv r\pmod 8$, we have $M'\equiv M\sum_{r\mid M}r\pmod8$. For an odd prime $r\mid M$,
+$N'\equiv N/r\pmod r$ and $r\mid N$, so $s^2\equiv N/r\not\equiv0\pmod r$ and
+$\bigl(\tfrac{2M/r}{r}\bigr)=1$. Multiplying over $r$ and using quadratic reciprocity,
+\[ \Bigl(\frac2M\Bigr)=(-1)^{\binom t2}, \]
+the left side being the Jacobi symbol. Next, $M'$ is a sum of $w$ odd numbers, so $M'\equiv w\pmod2$
+and $s$ is odd. Hence $s^2\equiv1$ and $M+2M'\equiv1-4M\equiv5\pmod8$, that is
+$M\bigl(1+2\sum r\bigr)\equiv5\pmod8$. Now $\sum r\equiv w+2t\pmod4$, so
+$M\equiv5(1+2w+4t)\pmod8$. Reducing modulo $4$ and comparing with $M\equiv(-1)^t$ gives
+$t\equiv w\pmod2$. Then $M\pmod8$ is $5,3,1,7$ according as $w\equiv0,1,2,3\pmod4$, so
+$\bigl(\tfrac2M\bigr)=-1,-1,1,1$, and $(-1)^{\binom t2}$ with $t\equiv w\pmod2$ then forces
+$t\equiv w-2\pmod4$ in all four cases. So $w-t$, the number of primes $\equiv1\pmod4$, is
+$\equiv2\pmod4$. For a two--cycle, $N'+2N=(a+b)^2$.
+\end{proof}
 
 \begin{proposition}[The derivative cannot outgrow its own support]\label{prop:growth}
 Let $a_0\to a_1\to\dots\to a_L$ be an orbit segment of the arithmetic derivative with every $a_i$
@@ -1290,8 +1344,21 @@ merely unlucky at $M=30$; the corresponding tuning is empty in every stratum. Co
 lies past the barrier: $118>113$ digits, and $r$ sits inside the barred neighbourhood
 $(0.998740,\infty)$.
 
-What remains unmeasurable is the density of $r$ at $1$,
+What remains out of reach of observation is the density of $r$ at $1$,
 since constructed points do not estimate a density, and that is what the heuristic constant needs.
+
+\begin{remark}[The constant in a model; heuristic]\label{rem:ratemodel}
+Treat the divisibility of $a$ and of $b=a'$ by distinct primes as independent, and $b'$ as an integer
+whose value near $a$ is not otherwise constrained. Then the expected number of two--cycles with $a$ in
+$[X,eX]$ tends to the density at $1$ of the limiting distribution of $\sigma(a)\sigma(b)$, where each
+prime $p$ enters $a$ with weight $(p-1)/p^{2}$, enters $b$ with weight $(1-1/p)/p$ and neither with
+weight $(1-1/p)^{2}$; the weights include the squarefree condition and a local factor $p/(p-1)$ for
+primes of $b$. Importance sampling over the primes below $20{,}000$ gives about $10^{-88}$
+\textup{(\texttt{code/rate\_model.rs})}. \emph{If the model is accurate}, there are infinitely many
+two--cycles but the first is far too large to write down, and a search for one has a negligible
+chance of success at any attainable height. The independence assumptions are unproved, and parity and
+other local constraints are ignored.
+\end{remark}
 
 The situation is not the usual one. Heuristics of Bateman--Horn or Hardy--Littlewood
 type are normally checked against data, and the agreement is what justifies confidence in them. Here

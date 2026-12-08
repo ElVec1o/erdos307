@@ -1,6 +1,6 @@
 # On the equation n″ = n and Erdős Problem #307
 
-**Version 1.77.4 · 8 December 2026** · Erdős #307 is **open**; this repository holds the paper, its Lean formalization, and every program behind its numbers.
+**Version 1.77.5 · 8 December 2026** · Erdős #307 is **open**; this repository holds the paper, its Lean formalization, and every program behind its numbers.
 
 **Author:** Vico Bonfioli — <vicobonfioli@gmail.com>
 
@@ -138,15 +138,20 @@ the Ufnarovski–Åhlander / Kovič `n″ = n` literature in both directions.
   `data/certs/immune_ecpp.txt` archives **independently checkable ECPP certificates** for every one
   (68 verified, 0 invalid). The structural half is formal: `Erdos307.jacobiSym_A_eq_B` proves
   `(D_S|A_S) = (D_S|B_S)` in Lean 4 on the three standard axioms, with no `native_decide`.
+- **A member with few primes** (v1.77.5): if one side has two primes then `|P ∪ Q| ≥ 1414`, if three then
+  `≥ 70`; and when one member is even, the number of primes `≡ 1 (mod 4)` in `P ∪ Q` is `≡ 2 (mod 4)`.
+  Proved on paper, not formalised.
 - **Three independent blocks on the existence route**, no two the same obstruction: the construction
   has zero free slots (`∏Q = a′` exactly); no purely algebraic argument can work (it would refute
   `thm:ff`); and a large family of sequences does not help, since the union stays logarithmically thin.
 
 **On the heuristics.** The usual statement that heuristics weakly favour existence is weaker than it
 looks. The expected count is `f(1)·log X` with `f` the density of `σ(a)σ(a′)` at 1, and that constant
-**cannot be measured**: the barrier places the entire region `σ(a)σ(a′) ≥ 1` above `10^112.9`, while
-the largest value observed below `10⁷` is `0.5535`. Unlike Bateman–Horn or Hardy–Littlewood, this
-heuristic has no empirical support and cannot acquire any. **No proof either way is claimed.**
+**cannot be measured from data**: the barrier places the entire region `σ(a)σ(a′) ≥ 1` above
+`10^112.9`, while the largest value observed below `10⁷` is `0.5535`. Under explicit, unproved
+independence assumptions it can be computed and is about `10^-88` (`code/rate_model.rs`). Unlike
+Bateman–Horn or Hardy–Littlewood, this heuristic cannot be tested on the problem itself.
+**No proof either way is claimed.**
 
 ## Upstream
 
@@ -178,7 +183,7 @@ LICENSE        licence for the repository
 
 paper/   erdos307-core.pdf       — the paper (34 pp; the results)
          erdos307-computational.pdf — the computational companion (36 pp; certificate, split sieve, pair sector)
-         erdos307-obstructions.pdf  — the obstructions companion (35 pp; places, potentials, two closures)
+         erdos307-obstructions.pdf  — the obstructions companion (37 pp; places, potentials, two closures)
          erdos307-analytic.pdf      — the analytic companion (48 pp; density theorem, square sieve)
          erdos307.tex            — the single source both are generated from
 lean/    Lean 4 (mathlib v4.30.0) formalization of the rigidity and barrier results (core: `lean/Erdos307`; tier V2: `lean/Erdos307/Computational`, `lean/QNative`)

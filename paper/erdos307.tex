@@ -29,7 +29,7 @@
        on products of prime--reciprocal sums}
 \author{Vico Bonfioli\thanks{\texttt{vicobonfioli@gmail.com}.
   See the acknowledgments for a candid note on the use of AI assistance in this work.}}
-\date{Version 1.77.4\quad 8 December 2026}
+\date{Version 1.77.5\quad 8 December 2026}
 
 \begin{document}
 \maketitle
@@ -68,7 +68,9 @@ Part of level~$61$ is also excluded, by a computer--assisted argument: no soluti
 product of the primes on the side of the largest prime, that prime excepted; other cores are not treated.
 We add a parity dichotomy (a hypothetical all--odd
 cycle would need $\ge 1412$ primes, a figure others have since raised to $1414$, and have $\min(\prod P,\prod Q)>10^{2519}$), a proof that longer
-cycles with squarefree members are harder ($k=3$ already forces $361{,}139$ primes), and a function--field theorem:
+cycles with squarefree members are harder ($k=3$ already forces $361{,}139$ primes), the facts that a member
+with two primes forces $|P\cup Q|\ge1414$ and one with three forces $|P\cup Q|\ge70$, and that when one
+member is even the number of primes $\equiv1\pmod4$ in $P\cup Q$ is $\equiv2\pmod4$, and a function--field theorem:
 over $\mathbb{F}_q[t]$ the derivative has \emph{no} cycles, so the obstruction over $\mathbb{Z}$ is
 purely archimedean. A local congruence anatomy of the cycle equation, the Erd\H{o}s--Wintner fact
 that the abundance density $0.0420$ is a genuine constant, and a Th\=abit/Euler--type constructive
@@ -97,9 +99,10 @@ rather than assumed. The step to $61$ is only partly formalised: the pair sector
 discards bases and the tail sieve are checked in a separate tier that uses \texttt{native\_decide}, and
 $|P\cup Q|\ge61$ is there a theorem under one named hypothesis, the split enumeration, which an
 independent program re-ran but which is not in Lean. The problem remains open. The heuristic case for existence is weaker than it appears: the constant in
-the expected-count heuristic cannot be measured even in principle, since the barrier places the
-entire relevant region above $10^{112.9}$ while the largest value of $\sigma(a)\sigma(a')$ observed
-below $10^{7}$ is $0.5535$.
+the expected-count heuristic cannot be measured from data, since the barrier places the entire
+relevant region above $10^{112.9}$ while the largest value of $\sigma(a)\sigma(a')$ observed below
+$10^{7}$ is $0.5535$; under explicit independence assumptions it can be computed, and is then about
+$10^{-88}$ per unit of $\log X$.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -1158,7 +1161,9 @@ family whose $A_S$ is factored. One cheap idea deserves to be recorded as closed
 all $49{,}961$ share the $39$ forced primes below $167$, so one may hope that two of the $A_S$ share a
 prime factor and split each other for free. A batch \textsc{gcd} in the sense of Bernstein (one
 product tree over the hard cofactors, then a remainder tree) tests this for every pair at once in
-seconds. Over the $7{,}713$ families that survive the Jacobi certificate and trial division to $10^6$,
+seconds. Over the $7{,}713$ families that survive the Jacobi test applied both to $A_S$ and to
+$B_S=N_S-2D_S$ (each with its prime factors below $10^{6}$ and the remaining cofactor; $A_S$ alone
+would leave $11{,}969$),
 a superset of the $3{,}478$, exactly two of the $6{,}972$ composite cofactors of $A_S$ share a factor,
 and both shared factors have seven digits, so they lie barely past the trial--division bound and are
 found instantly by any factoring method. The structure the bases share is in $D_S$ and does not
@@ -1224,7 +1229,11 @@ width about $\rho/\sqrt{\Sigma^{2}-4}$ around a root of $X(\Sigma-X)=1$; every $
 a meet--in--the--middle over four quarters of $S$ and decided exactly. For $\rho>2^{-40}$ the tail is bounded,
 $q=\sigma(S\setminus T)/\rho<\Sigma\,2^{40}$, and the square of Proposition~\ref{prop:lvl60factor} fixes $(q\mid p)=((D/p)\mid p)$
 at the $58$ odd $p\in S$; every $q$ in range is sieved by these conditions and each survivor decided by the two squares.
-Over the $7{,}713$ bases, a superset of the $3{,}444$ open families, the first search examines $4.50\times10^{11}$
+Both $x^{2}=A_Sq+D_S$ and $y^{2}=B_Sq+D_S$, with $B_S=N_S-2D_S$, must be squares, so a base has no tail
+if some odd $d$ dividing $A_S$ or $B_S$ has $(D_S\mid d)=-1$. Taking $d$ among $A_S$, $B_S$, their
+prime factors below $10^{6}$ and the remaining cofactors leaves $7{,}713$ bases \textup{(}$A_S$ alone
+would leave $11{,}969$\textup{)}.
+Over these $7{,}713$ bases, a superset of the $3{,}444$ open families, the first search examines $4.50\times10^{11}$
 candidates and finds no $T$ satisfying the identity, and the second examines $2.27\times10^{13}$ candidates and leaves no
 $q$ making both squares perfect. The last claim is Proposition~\ref{prop:sectors} with the barrier of
 Theorem~\ref{thm:barrier}.
@@ -5264,7 +5273,7 @@ $R(10^{8})\le0.67270$ and the range $[0.55,0.62]$ suggested by the earlier decad
 recorded before the computation, and both hold. In particular $r\ge1$ never occurs, the defect
 $|a''-a|$ is of size $a^{0.9}$ or larger in all but three cases, and the smallest relative defect is
 $0.4465$. Consequently the constant in the heuristic count of two-cycles, $f(1)\log X$ with $f$ the
-density of $r$ at $1$, is \emph{not measurable}, and the obstruction is two--sided.
+density of $r$ at $1$, \emph{cannot be measured from values of $r$}, and the obstruction is two--sided.
 
 By Theorem~\textup{\ref{thm:barrier}} the region $r\ge1$ lies above $10^{112.9}$. The window
 immediately to the \emph{left} of $1$ is barred as well, by AM--GM rather than by the barrier
@@ -5628,7 +5637,7 @@ condition is $T\ge T_k+1/T_k$: at $k=1$, $T\ge2.5$ and $|U|\ge1413$; at $k=2$, $
 $|U|\ge69$.
 \end{proof}
 
-The stratification is sharp at each end. At $k=1$ the member is a prime $p$, so $\sigma(b)=p\ge2$ and
+The stratification is sharp at each end for the mass relaxation. At $k=1$ the member is a prime $p$, so $\sigma(b)=p\ge2$ and
 $b$ must carry mass $2$ on primes other than $p$, which needs $1412$ of them; at $k=2$ the best case
 is $a=6$, whence $\sigma(b)\ge6/5$ on primes $\ge5$, which needs $67$. This contains and extends
 Proposition~16 of \cite{Kovic2012}, that no two--cycle has both members a product of two primes: the
@@ -5636,6 +5645,60 @@ present statement rules out \emph{either} member having two prime factors unless
 either having one unless $|U|\ge1413$. Since Proposition~\ref{prop:close59} gives $|U|\ge60$, the
 window $60\le|U|\le68$ that any level--by--level search must cross admits only splits with both
 $\omega(a)\ge3$ and $\omega(b)\ge3$ \textup{(\texttt{code/split\_bound.gp})}.
+
+\begin{proposition}[A member with few primes]\label{prop:giant}
+Let $(a,b)$ be a two--cycle, $U$ the set of primes of $ab$, $A\in\{a,b\}$ one of the members and
+$k=\omega(A)$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em]
+\item If $k=2$ then $|U|\ge1414$. If $k=3$ then $|U|\ge70$.
+\item If $A$ is odd and $k=3,4,5,6,7$ then $|U|\ge686,\,132,\,84,\,69,\,63$ respectively.
+\end{enumerate}
+In particular, if $|U|\le62$ then both members have at least four primes, and an odd member has at
+least eight.
+\end{proposition}
+\begin{proof}
+First, $k\ge2$: a prime member would give the other member the value $1$, whose derivative is $0$. Let $B$ be the other member, so $B=A\,\sigma(A)$, $A=B\,\sigma(B)$ and $\sigma(A)\sigma(B)=1$. In every
+case of the statement $k\le7$, so by Theorem~\ref{thm:barrier} $B$ has at least $52$ primes and
+$B>10^{90}$. Hence $A=B/\sigma(A)>10^{89}$, and the largest prime $g$ of $A$ satisfies
+$g\ge A^{1/7}>10^{12}$. Let $S$ be the set of the other $k-1$ primes of $A$ and $x=\sigma(S)$. Then
+$\sigma(A)=x+1/g<x+\delta$ with $\delta=10^{-12}$. The primes of $S$ and of $B$ are $|U|-1$ distinct
+primes, whence
+\[ T_{|U|-1}\ \ge\ x+\sigma(B)\ =\ x+\frac1{\sigma(A)}\ >\ x+\frac1{x+\delta}. \]
+Let $y_0$ be the largest value $x$ can take: $1/2$ for $k=2$, $5/6$ for $k=3$, and for odd $A$ the sum
+of the reciprocals of the $k-1$ smallest odd primes. In all cases $0<x\le y_0<0.91$. The function
+$x+1/(x+\delta)=f(x+\delta)-\delta$, with $f(y)=y+1/y$ decreasing on $(0,1)$, is therefore at least
+$f(y_0+\delta)-\delta>f(y_0)-10\,\delta$, since $y_0\ge1/2$ in all these cases.
+The stated bounds are $n+1$, where $n$ is the least integer with $T_n\ge f(y_0)$; the difference
+$f(y_0)-T_{n-1}$ exceeds $6\times10^{-5}$ in every case, so $T_{|U|-1}>f(y_0)-10\,\delta$ forces
+$|U|-1\ge n$.
+\end{proof}
+
+This sharpens Proposition~\ref{prop:split} at $k=2$ and $k=3$. The point is that the identity
+$A=B/\sigma(A)$ forces one prime of the smaller member to be enormous, so that its mass is that of
+$k-1$ primes and not of $k$.
+
+\begin{proposition}[A law modulo $4$]\label{prop:onemodfour}
+Let $N$ be an even squarefree integer such that $N'+2N$ is a perfect square. Then the number of primes
+$p\mid N$ with $p\equiv1\pmod4$ is $\equiv2\pmod4$. In particular this holds for $N=ab$ whenever
+$(a,b)$ is a two--cycle with one member even: the number of primes $\equiv1\pmod4$ in $P\cup Q$ is
+$\equiv2\pmod4$.
+\end{proposition}
+\begin{proof}
+Write $N=2M$, let $w=\omega(M)$ and let $t$ be the number of primes of $M$ that are $\equiv3\pmod4$.
+Put $s^2=N'+2N=M+2M'+4M$. Since $M$ is odd and squarefree and each prime $r\mid M$ satisfies
+$r^{-1}\equiv r\pmod 8$, we have $M'\equiv M\sum_{r\mid M}r\pmod8$. For an odd prime $r\mid M$,
+$N'\equiv N/r\pmod r$ and $r\mid N$, so $s^2\equiv N/r\not\equiv0\pmod r$ and
+$\bigl(\tfrac{2M/r}{r}\bigr)=1$. Multiplying over $r$ and using quadratic reciprocity,
+\[ \Bigl(\frac2M\Bigr)=(-1)^{\binom t2}, \]
+the left side being the Jacobi symbol. Next, $M'$ is a sum of $w$ odd numbers, so $M'\equiv w\pmod2$
+and $s$ is odd. Hence $s^2\equiv1$ and $M+2M'\equiv1-4M\equiv5\pmod8$, that is
+$M\bigl(1+2\sum r\bigr)\equiv5\pmod8$. Now $\sum r\equiv w+2t\pmod4$, so
+$M\equiv5(1+2w+4t)\pmod8$. Reducing modulo $4$ and comparing with $M\equiv(-1)^t$ gives
+$t\equiv w\pmod2$. Then $M\pmod8$ is $5,3,1,7$ according as $w\equiv0,1,2,3\pmod4$, so
+$\bigl(\tfrac2M\bigr)=-1,-1,1,1$, and $(-1)^{\binom t2}$ with $t\equiv w\pmod2$ then forces
+$t\equiv w-2\pmod4$ in all four cases. So $w-t$, the number of primes $\equiv1\pmod4$, is
+$\equiv2\pmod4$. For a two--cycle, $N'+2N=(a+b)^2$.
+\end{proof}
 
 \begin{proposition}[The derivative cannot outgrow its own support]\label{prop:growth}
 Let $a_0\to a_1\to\dots\to a_L$ be an orbit segment of the arithmetic derivative with every $a_i$
@@ -5820,8 +5883,21 @@ merely unlucky at $M=30$; the corresponding tuning is empty in every stratum. Co
 lies past the barrier: $118>113$ digits, and $r$ sits inside the barred neighbourhood
 $(0.998740,\infty)$.
 
-What remains unmeasurable is the density of $r$ at $1$,
+What remains out of reach of observation is the density of $r$ at $1$,
 since constructed points do not estimate a density, and that is what the heuristic constant needs.
+
+\begin{remark}[The constant in a model; heuristic]\label{rem:ratemodel}
+Treat the divisibility of $a$ and of $b=a'$ by distinct primes as independent, and $b'$ as an integer
+whose value near $a$ is not otherwise constrained. Then the expected number of two--cycles with $a$ in
+$[X,eX]$ tends to the density at $1$ of the limiting distribution of $\sigma(a)\sigma(b)$, where each
+prime $p$ enters $a$ with weight $(p-1)/p^{2}$, enters $b$ with weight $(1-1/p)/p$ and neither with
+weight $(1-1/p)^{2}$; the weights include the squarefree condition and a local factor $p/(p-1)$ for
+primes of $b$. Importance sampling over the primes below $20{,}000$ gives about $10^{-88}$
+\textup{(\texttt{code/rate\_model.rs})}. \emph{If the model is accurate}, there are infinitely many
+two--cycles but the first is far too large to write down, and a search for one has a negligible
+chance of success at any attainable height. The independence assumptions are unproved, and parity and
+other local constraints are ignored.
+\end{remark}
 
 The situation is not the usual one. Heuristics of Bateman--Horn or Hardy--Littlewood
 type are normally checked against data, and the agreement is what justifies confidence in them. Here
@@ -6837,56 +6913,36 @@ neighbour. Both are ``a member of a slope--two line whose shifted predecessor is
 The difference between the open problem and its solved neighbour is the constant in the line. And the
 obstruction changes character with it: Proposition~\ref{prop:family} is barred from rung $0$
 \emph{structurally} (its $a$ is prime, so $a'=1\ne b$) whereas Proposition~\ref{prop:compositea}
-is barred only by \emph{scale}, since $\sigma(b)=2-4/b$ forces $\omega(b)\ge58$ and $b\ge\Pi_{58}$,
-putting the whole family above $10^{108}$ and the resulting $N=2qb$ at the barrier. A direct search of
+is barred only by \emph{scale}, since $b$ is odd and $\sigma(b)=2-4/b$, which forces $\omega(b)\ge1412$ and puts the
+whole family above $10^{5000}$. A direct search of
 the reduction over odd squarefree $m\le2\times10^6$ ($810{,}590$ admissible $m$, of which $111{,}464$
 prime) finds none, with nearest miss $|b'-2m|=5$ at $m=3$ (\texttt{code/composite\_a.rs}); exactly
 as Corollary~\ref{cor:emptytest} demands. This is the composite mechanism the rung--$0$ case requires;
 what it does not do is evade the barrier, which reappears as the mass of the line.
 
 
-\begin{proposition}[The barrier is a function of the split]\label{prop:sectorbarrier}
-For a solution with $|P|=j$ write $a=\prod P$, $b=\prod Q$. Since $\sigma(a)\sigma(b)=1$ and
-$P\cap Q=\varnothing$, fixing $j$ forces $\sigma(b)=1/\sigma(a)$ and leaves $Q$ only the odd primes
-outside $P$, which bounds $N$ from below split by split. Taking $a=2\cdot(\text{the }j-1\text{
-smallest odd primes})$, the most favourable configuration at that size:
-\[
-\begin{array}{r|cccc}
-|P| & \sigma(a) & \sigma(b) & |Q|\ge & \log_{10}N\ge\\\hline
-2 & 0.8333 & 1.2000 & 67 & 137.9\\
-3 & 1.0333 & 0.9677 & 56 & 112.9\\
-4 & 1.1762 & 0.8502 & 63 & 132.8\\
-5 & 1.2671 & 0.7892 & 73 & 161.0\\
-6 & 1.3440 & 0.7440 & 85 & 195.3\\
-12 & 1.5927 & 0.6279 & 181 & 491.1
-\end{array}
-\]
-The minimum over splits is $10^{112.9}$ at $|P|=3$, recovering the constant of
-Theorem~\ref{thm:barrier} by an independent route, and every other split is strictly dearer.
+\begin{proposition}[What the split costs on the mass condition]\label{prop:sectorbarrier}
+Let $(P,Q)$ be a solution and suppose one of the two sets, say $P$, has $j$ elements, $j$ being the
+smaller of the two sizes. If $j=2$ then $|P\cup Q|\ge69$ and $N=\prod P\prod Q\ge\Pi_{69}>10^{137.8}$.
+For $j=3,4,5$ the mass condition $\sigma(P)\sigma(Q)\ge1$ alone forces no more than $59$ elements:
+$P=\{2,3,5\}$, $\{2,3,5,283\}$, $\{2,3,5,281,283\}$ admit sets $Q$ of $56$, $55$, $54$ primes
+disjoint from $P$ with $\sigma(P)\sigma(Q)\ge1$.
 \end{proposition}
 \begin{proof}
-$\sigma(b)=1/\sigma(a)$ is the cross--match. $Q$ is disjoint from $P$, so its mass must be assembled
-from odd primes outside $P$; the least number of them reaching $\sigma(b)$, and the product of that
-many, are finite computations (\texttt{code/sector\_barrier.rs}). Enlarging any prime of $a$ lowers
-$\sigma(a)$, raises $\sigma(b)$ and hence $|Q|$, so the displayed configuration is extremal for each
-$j$.
+The case $j=2$ is Proposition~\ref{prop:split}. For the three sets, take for $Q$ the smallest primes
+outside $P$ until $\sigma(Q)\ge1/\sigma(P)$ \textup{(}a finite computation\textup{)}.
 \end{proof}
 
-\emph{Why the composite mechanism is out of reach.} Proposition~\ref{prop:sectorbarrier} settles the standing of the clean reduction of
-Proposition~\ref{prop:compositea}. There $|P|=2$, and the mechanism is forced through the dearest
-small sector: $b$ is odd, so $Q$ must assemble mass $\sigma(b)=2q/(q+2)$ from odd primes alone, and
-the sector cannot begin below $10^{137.9}$; some twenty--five orders of magnitude \emph{above} the
-general barrier $10^{112.9}$. The line $n'=2n-4$ is therefore a correct and complete description of
-the $|P|=2$ case and simultaneously the most expensive place to look.
+Versions of this note up to $1.77.4$ gave a table of lower bounds for $|Q|$ at each $|P|=j$, computed
+with $P=\{2\}$ followed by the $j-1$ smallest odd primes, and asserted that this choice is extremal.
+It is not: enlarging a prime of $P$ frees the smaller prime for $Q$. The entries for $j\ge4$ were not
+lower bounds, and the statement that the cost rises away from $j=3$ was unfounded. No other result of
+this note used the table.
 
-This also explains the balance the barrier strikes. The cheapest configuration is the near--balanced
-one, $\sigma(a)\approx\sigma(b)\approx1$ at $|P|=3$; pushing the split either way (towards a small
-$P$ with $\sigma(b)\to2$, or towards a large $P$ with $\sigma(b)\to0$) costs orders rapidly, because
-mass near $2$ needs the odd primes to $\approx10^4$ and mass near $0$ needs many large ones. The
-$59$--prime barrier is thus not merely a statement about $|P\cup Q|$ but the \emph{minimum of a
-convex profile over splits}, and Theorem~\ref{thm:barrier}'s constant is the value at that minimum.
-(Rows with $|P|+|Q|<60$ are further excluded by Proposition~\ref{prop:close59}, which sharpens the
-$|P|=3$ entry without moving the minimum's location.)
+\emph{The composite mechanism.} In the clean reduction of Proposition~\ref{prop:compositea} the
+member $b$ is odd and $\sigma(b)=2-4/b$, so $b$ needs at least $1412$ odd primes, and $b>10^{5000}$.
+The line $n'=2n-4$ is therefore a correct and complete description of the case $a=2q$ with $q$ prime,
+and an extremely expensive place to look.
 
 \begin{proposition}[The cycle condition does not improve the barrier]\label{prop:nogain}
 A two--cycle satisfies more than the mass inequality: it forces $b=a'$, that is $b=a\,\sigma(a)$

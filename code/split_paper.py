@@ -40,7 +40,9 @@ $\min(\prod P,\prod Q)>5.89\times10^{58}$, for both members and without hypothes
 that no solution has $|P\cup Q|=60$, is a computer--assisted proof given in the computational
 companion. This is the first valid unconditional bound of its kind; the only prior candidate rests on an invalid step, for
 which we give an explicit model. The bound of $59$ primes holds for cycles of every period whose members are
-squarefree, which two--cycle members are, and a parity dichotomy
+squarefree, which two--cycle members are. A member with two primes forces $|P\cup Q|\ge1414$ and one
+with three forces $|P\cup Q|\ge70$; when one member is even, the number of primes $\equiv1\pmod4$ in
+$P\cup Q$ is $\equiv2\pmod4$. A parity dichotomy
 shows that an all--odd cycle would need at least $1412$ primes.
 
 Each level of the problem is finite and effectively decidable: for every pair of cardinalities there
@@ -78,7 +80,8 @@ A solution of Erd\H{o}s Problem~\#307 is a two--cycle of the arithmetic derivati
 the computations at level $60$. They end in the statement that no solution has $|P\cup Q|=60$
 (Proposition~\ref{prop:level60closed}), so that every solution has $|P\cup Q|\ge61$.
 The certificate of Proposition~\ref{prop:tailkill} empties $31{,}219$ of the $49{,}961$ admissible
-bases by a Jacobi symbol, and trial division to $10^{6}$ leaves $7{,}713$. For the rest we give the
+bases by a Jacobi symbol, and the same test on the factors of $A_S$ and $B_S$ found by trial division
+to $10^{6}$ leaves $7{,}713$. For the rest we give the
 split sieve: writing a cycle on a family $S\cup M$ as $a=\prod(T\cup M)$, $b=\prod(S\setminus T)$,
 the two cycle equations give $\prod T\mid\partial(\prod(S\setminus T))$ together with an identity
 free of the tail. The divisibility is the identity read modulo $\prod T$, so it is a consequence
