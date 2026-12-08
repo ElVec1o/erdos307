@@ -1,6 +1,6 @@
 # On the equation n″ = n and Erdős Problem #307
 
-**Version 1.77.6 · 9 December 2026** · Erdős #307 is **open**; this repository holds the paper, its Lean formalization, and every program behind its numbers.
+**Version 1.77.7 · 9 December 2026** · Erdős #307 is **open**; this repository holds the paper, its Lean formalization, and every program behind its numbers.
 
 **Author:** Vico Bonfioli — <vicobonfioli@gmail.com>
 
@@ -141,7 +141,11 @@ the Ufnarovski–Åhlander / Kovič `n″ = n` literature in both directions.
 - **A member with few primes** (v1.77.5): if one side has two primes then `|P ∪ Q| ≥ 1414`, if three then
   `≥ 70`; and when one member is even, the number of primes `≡ 1 (mod 4)` in `P ∪ Q` is `≡ 2 (mod 4)`.
   Proved on paper, not formalised.
-- **Three primes on one side** (v1.77.6): then `|P ∪ Q| ≥ 209` (previously 70). Proved on paper, not formalised.
+- **Three primes on one side** (v1.77.6): then `|P ∪ Q| ≥ 209`. Y. Qiao proved `≥ 208` first, in Lean; parity adds the one.
+  Proved on paper, not formalised.
+- **Four primes on one side** (v1.77.7): then `|P ∪ Q| ≥ 66`. Computer-assisted, not formalised.
+- **Correction** (v1.77.7): the floating-point windows of one step of the level-60 computation were incomplete on some
+  bases; they were recomputed exactly and searched again, with no solution. The bound 61 is unchanged.
 - **Three independent blocks on the existence route**, no two the same obstruction: the construction
   has zero free slots (`∏Q = a′` exactly); no purely algebraic argument can work (it would refute
   `thm:ff`); and a large family of sequences does not help, since the union stays logarithmically thin.
@@ -264,7 +268,7 @@ against the build by `code/check_consistency.sh` at every push. Summary:
 | `prop:ppninherit` (the ten-factor primary pseudoperfect number extends by neither one nor two primes; Erdős #313) | `Erdos307.PPNInherit`, `Erdos307.PrattN10`, `Erdos307.Pratt` | VERIFIED |
 | `prop:pairclosed` (the level-60 pair sector is empty; algebraic core, finite check in `code/pairsector_close.rs`) | `Erdos307.PairClosed`; V2 end to end: `Erdos307.Computational.PairNative.pair_sector_empty` (one `native_decide`) | VERIFIED (core), V2 (finite check) |
 | `cor:splitexact` (the single-tail criterion is exact; every split has `|T|` odd) | `Erdos307.SplitExact` | VERIFIED |
-| `prop:level60closed` (level 60 is empty: pair sector by mass, single-tail sector by identity, no factorisation) | computations `code/splitmitm/split_mitm.rs` (re-run by `stageA2.rs`), `code/qsieve/q_sieve.rs`, `q_sieve2.rs`; Lean reduction `Erdos307.Level60Sectors`, `KillSearch`, `JacobiAlg`, `QSieveLemmas`; V2 tier `Computational/PairNative`, `KillNative`, `QSieveBase`, `QSChunk/C00`-`C36`, `QSieveFinal` (`erdos307_sixtyone_of_stageA`) | VERIFIED at tier V2 modulo one named statement, Stage A (`StageAList`, computed twice, not in Lean) |
+| `prop:level60closed` (level 60 is empty: pair sector by mass, single-tail sector by identity, no factorisation) | computations `code/splitmitm/stageA2.rs` with `stageA2_exact.rs` (the older `split_mitm.rs` had incomplete windows), `code/qsieve/q_sieve.rs`, `q_sieve2.rs`; Lean reduction `Erdos307.Level60Sectors`, `KillSearch`, `JacobiAlg`, `QSieveLemmas`; V2 tier `Computational/PairNative`, `KillNative`, `QSieveBase`, `QSChunk/C00`-`C36`, `QSieveFinal` (`erdos307_sixtyone_of_stageA`) | VERIFIED at tier V2 modulo one named statement, Stage A (`StageAList`, computed twice, not in Lean) |
 | `cor:level61bound` (barrier sharpened to `\|P\cup Q\| >= 61`, `min(prod P, prod Q) > 5.89e58`; assembly `Erdos307.Sixtyone`) | `Erdos307.Sixtyone` | VERIFIED (assembly) |
 | `prop:splitsieve` (split sieve for single-tail families; the `q`-free criterion and the parity law) | `Erdos307.SplitSieve` | VERIFIED |
 | `prop:sector42` (algebraic half) | `Erdos307.Sector42` | PROVED ⭐ (enumeration not formalizable at 3.7×10¹⁰ leaves) |

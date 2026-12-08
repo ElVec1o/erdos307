@@ -30,7 +30,7 @@
 \title{Obstructions for Erd\H{o}s Problem~\#307:\\ places, potentials, and two closures on the existence route}
 \author{Vico Bonfioli\thanks{\texttt{vicobonfioli@gmail.com}.
   See the acknowledgments for a candid note on the use of AI assistance in this work.}}
-\date{Version 1.77.6\quad 9 December 2026}
+\date{Version 1.77.7\quad 9 December 2026}
 
 \externaldocument[K-]{erdos307-core}
 \externaldocument[A-]{erdos307-computational}
@@ -1141,6 +1141,7 @@ $k-1$ primes and not of $k$.
 \begin{proposition}[Three primes force $209$]\label{prop:three}
 If one member of a two--cycle has exactly three primes, then $|U|\ge209$.
 \end{proposition}
+\noindent Qiao \cite{Qiao2026} proved $|U|\ge208$ first, in Lean; parity adds the one.
 \begin{proof}
 If that member $A$ is odd, this is Proposition~\ref{prop:giant}\textup{(b)}. Let $A$ be even, $g$ its
 largest prime and $A=2pg$. Put $S=2p$, so that $S'=p+2$, and let $B$ be the other member. Then
@@ -1151,6 +1152,20 @@ and the primes of $p+2$. For $p\ge13$ one has $x\le1/2+1/13$. For $p=3,5,7,11$ t
 $1/(x+\delta)$ is $205$, $262$, $1846$ and $479$; for $p\ge13$, avoiding only $2$, it is at least
 $207$ \textup{(}each by direct summation, with a margin exceeding $10^{-7}$\textup{)}. With $\omega(B)$
 even, $|U|=\omega(B)+3\ge209$.
+\end{proof}
+
+\begin{proposition}[Four primes force $66$]\label{prop:four}
+If one member of a two--cycle has exactly four primes, then $|U|\ge66$.
+\end{proposition}
+\begin{proof}
+An odd member $A$ with four primes is covered by Proposition~\ref{prop:giant}\textup{(b)}. Let $A$ be even, $g$ its
+largest prime and $A=dg$ with $d=2pr$, $p<r$. By the barrier $g>10^{12}$, so with $B$ the other member
+$\sigma(B)>1/(\sigma(d)+10^{-12})$; since $B=d'g+d$ and $\gcd(d,d')=1$, the primes of $B$ avoid those of $d$ and of
+$d'$; and $\omega(B)$ is even. For each of the $6{,}728$ pairs with $p\le60$ and $r\le3000$ we count the least number of
+allowed primes whose reciprocals reach $1/(\sigma(d)+10^{-12})$, and round up to an even number: the smallest value of
+$\omega(B)+4$ is $66$. For $p\le60$ and $r>3000$, bounding $\sigma(d)$ by $\tfrac12+\tfrac1p+\tfrac1{3000}$ and excluding
+only $2$ and $p$ gives at least $72$; for $p>60$, bounding $\sigma(d)$ by $\tfrac12+\tfrac2{61}$ and excluding only $2$
+gives more than $500$ \textup{(\texttt{code/four\_primes.gp})}.
 \end{proof}
 
 \begin{proposition}[A law modulo $4$]\label{prop:onemodfour}
