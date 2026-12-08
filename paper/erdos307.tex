@@ -29,7 +29,7 @@
        on products of prime--reciprocal sums}
 \author{Vico Bonfioli\thanks{\texttt{vicobonfioli@gmail.com}.
   See the acknowledgments for a candid note on the use of AI assistance in this work.}}
-\date{Version 1.77.5\quad 8 December 2026}
+\date{Version 1.77.6\quad 9 December 2026}
 
 \begin{document}
 \maketitle
@@ -5676,6 +5676,21 @@ $|U|-1\ge n$.
 This sharpens Proposition~\ref{prop:split} at $k=2$ and $k=3$. The point is that the identity
 $A=B/\sigma(A)$ forces one prime of the smaller member to be enormous, so that its mass is that of
 $k-1$ primes and not of $k$.
+
+\begin{proposition}[Three primes force $209$]\label{prop:three}
+If one member of a two--cycle has exactly three primes, then $|U|\ge209$.
+\end{proposition}
+\begin{proof}
+If that member $A$ is odd, this is Proposition~\ref{prop:giant}\textup{(b)}. Let $A$ be even, $g$ its
+largest prime and $A=2pg$. Put $S=2p$, so that $S'=p+2$, and let $B$ be the other member. Then
+$B=A'=S'g+S$, and since $\gcd(S,S')=1$ \emph{no prime of $S'$ divides $B$}. Also $\omega(B)$ is even,
+by Theorem~\ref{thm:parity}. As in the proof of Proposition~\ref{prop:giant},
+$\sigma(B)>1/(x+\delta)$ with $x=1/2+1/p$ and $\delta=10^{-12}$, and the primes of $B$ avoid $2$, $p$
+and the primes of $p+2$. For $p\ge13$ one has $x\le1/2+1/13$. For $p=3,5,7,11$ the least number of such primes whose reciprocals reach
+$1/(x+\delta)$ is $205$, $262$, $1846$ and $479$; for $p\ge13$, avoiding only $2$, it is at least
+$207$ \textup{(}each by direct summation, with a margin exceeding $10^{-7}$\textup{)}. With $\omega(B)$
+even, $|U|=\omega(B)+3\ge209$.
+\end{proof}
 
 \begin{proposition}[A law modulo $4$]\label{prop:onemodfour}
 Let $N$ be an even squarefree integer such that $N'+2N$ is a perfect square. Then the number of primes

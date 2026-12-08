@@ -1,6 +1,6 @@
 # On the equation n″ = n and Erdős Problem #307
 
-**Version 1.77.5 · 8 December 2026** · Erdős #307 is **open**; this repository holds the paper, its Lean formalization, and every program behind its numbers.
+**Version 1.77.6 · 9 December 2026** · Erdős #307 is **open**; this repository holds the paper, its Lean formalization, and every program behind its numbers.
 
 **Author:** Vico Bonfioli — <vicobonfioli@gmail.com>
 
@@ -141,6 +141,7 @@ the Ufnarovski–Åhlander / Kovič `n″ = n` literature in both directions.
 - **A member with few primes** (v1.77.5): if one side has two primes then `|P ∪ Q| ≥ 1414`, if three then
   `≥ 70`; and when one member is even, the number of primes `≡ 1 (mod 4)` in `P ∪ Q` is `≡ 2 (mod 4)`.
   Proved on paper, not formalised.
+- **Three primes on one side** (v1.77.6): then `|P ∪ Q| ≥ 209` (previously 70). Proved on paper, not formalised.
 - **Three independent blocks on the existence route**, no two the same obstruction: the construction
   has zero free slots (`∏Q = a′` exactly); no purely algebraic argument can work (it would refute
   `thm:ff`); and a large family of sequences does not help, since the union stays logarithmically thin.

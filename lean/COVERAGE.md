@@ -1,6 +1,6 @@
 # Formal coverage of `paper/erdos307.tex`
 
-**99 of 166** labelled results are named by a Lean file in `Erdos307/` (*named*, not necessarily fully proved: an anchor can cover the whole statement, one component, or a statement conditional on explicit hypotheses; see `private/anchor_audit_2026-10.md`) (83 files, **0 `sorry`**).
+**99 of 167** labelled results are named by a Lean file in `Erdos307/` (*named*, not necessarily fully proved: an anchor can cover the whole statement, one component, or a statement conditional on explicit hypotheses; see `private/anchor_audit_2026-10.md`) (83 files, **0 `sorry`**).
 
 `lake env lean Check.lean` probes **478 declarations across all 83 modules**. Everything is on the
 three standard axioms or fewer, with no exceptions. `dfs_run`, the pruned-search execution that
@@ -195,6 +195,7 @@ The result *is* a number a program produces.
 | `prop:sector42` | The d=42 sector at 64 primes |
 | `prop:sectorbarrier` | What the split costs on the mass condition |
 | `prop:giant` | A member with few primes |
+| `prop:three` | Three primes force 209 |
 | `prop:onemodfour` | A law modulo 4 |
 | `prop:sectors` | Sector decomposition of level 60 |
 | `prop:slotstrat` | Slot stratification of the divisibility set |
