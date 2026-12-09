@@ -1,0 +1,6 @@
+DONE pre=P split=22 shard=0/6 start=0 hbits=30 margin=0.1 t=1084.4s splitnodes=148549 nodes=780388748 pruned=219910224 leaves=246648441 cands=64465 certfail=35101 nkill=148894282 maxprime=229 meanleafprime_idx=44.4
+DONE pre=P split=22 shard=1/6 start=0 hbits=30 margin=0.1 t=923.7s splitnodes=148549 nodes=870205179 pruned=242926547 leaves=277924346 cands=67949 certfail=36382 nkill=165330958 maxprime=223 meanleafprime_idx=44.5
+DONE pre=P split=22 shard=2/6 start=0 hbits=30 margin=0.1 t=771.0s splitnodes=148549 nodes=783986536 pruned=220982799 leaves=247450417 cands=65608 certfail=35563 nkill=150299249 maxprime=223 meanleafprime_idx=44.4
+DONE pre=P split=22 shard=3/6 start=0 hbits=30 margin=0.1 t=1309.6s splitnodes=148549 nodes=848386302 pruned=237434978 leaves=270022554 cands=67086 certfail=36543 nkill=161885931 maxprime=223 meanleafprime_idx=44.5
+DONE pre=P split=22 shard=4/6 start=0 hbits=30 margin=0.1 t=1388.3s splitnodes=148549 nodes=788018535 pruned=222007502 leaves=248717851 cands=65818 certfail=35599 nkill=151445888 maxprime=223 meanleafprime_idx=44.4
+DONE pre=P split=22 shard=5/6 start=0 hbits=30 margin=0.1 t=1282.2s splitnodes=148549 nodes=823369263 pruned=231463167 leaves=260424844 cands=67242 certfail=38357 nkill=158516606 maxprime=223 meanleafprime_idx=44.4

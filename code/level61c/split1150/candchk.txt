@@ -1,0 +1,1 @@
+CANDCHK complete-core flagged=382766 incomplete-core flagged=15402 rejected: not-a-product-of-tq-primes=382766 X-or-n-test=15402 z-not-integer=0 N(Q)!=dz=0 SURVIVORS=0

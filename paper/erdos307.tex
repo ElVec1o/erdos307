@@ -29,7 +29,7 @@
        on products of prime--reciprocal sums}
 \author{Vico Bonfioli\thanks{\texttt{vicobonfioli@gmail.com}.
   See the acknowledgments for a candid note on the use of AI assistance in this work.}}
-\date{Version 1.77.8\quad 9 December 2026}
+\date{Version 1.77.9\quad 10 December 2026}
 
 \begin{document}
 \maketitle
@@ -2326,14 +2326,14 @@ Phillips \cite{Phillips2026} state that an all--odd solution needs at least $141
 the $1412$ of Theorem~\ref{thm:parity}; we recomputed the linear system over $\mathbb F_2$ on which
 this rests and obtain the same contradiction at $1412$. Royce \cite{Royce2026} also states that at
 level $61$ every prime up to $139$ lies in $P\cup Q$, extending the bound $73$ of
-Lemma~\ref{lem:coreforced}. We have reproduced this, by computer, for the primes up to $109$ only; Subsection~\ref{sec:level61height} reproduces its counts and first two steps at $139$ and treats the branch omitting $149$.
+Lemma~\ref{lem:coreforced}. We have reproduced this, by computer, for the primes up to $109$ only; Subsection~\ref{sec:level61height} reproduces its counts and first two steps at $139$ and treats the branches omitting $149$ and $151$.
 Proposition~\ref{prop:level61cores} uses none of these statements.
 \end{remark}
 
-\subsection{Level $61$: a height bound, and the branch that omits $149$}\label{sec:level61height}
+\subsection{Level $61$: a height bound, the branches that omit $149$ and $151$, and a slice of the split $11+50$}\label{sec:level61height}
 
-This subsection adds two computer--assisted statements about $|U|=61$. They are independent of
-Proposition~\ref{prop:level61cores}. Neither closes level $61$, and neither is formalised.
+This subsection adds computer--assisted statements about $|U|=61$. They are independent of
+Proposition~\ref{prop:level61cores}. None closes level $61$, and none is formalised.
 Write $N=ab$, $S(X)=\sum_{p\in X}1/p$, and call $U=P\cup Q$.
 
 \begin{lemma}\label{lem:l61nec}
@@ -2448,6 +2448,81 @@ least omitted prime are Royce's \cite{Royce2026}; the $\mathbb F_2$ reading of (
 \cite{Phillips2026} and Royce's; forcing the last two primes is Bado's \cite{Bado2026} and Qiao's \cite{Qiao2026}. The pieces
 specific to this subsection are the hash join over pairs, the exact additive conditions with shared half--sums in
 step~(iv), and the numbers above. We have not run any of their programs.
+
+\begin{proposition}[The branch omitting $151$]\label{prop:l61n151}
+No solution with $|U|=61$ contains every prime up to $149$ and omits $151$.
+\end{proposition}
+
+\emph{Proof (computer--assisted).} The proof of Proposition~\ref{prop:l61n149} applies with $149$ replaced
+by $151$; we give the numbers. There are $224{,}391$ cores with $S(M)>2$, all certified, none ambiguous, the
+largest prime in such a core being $1399$; every $59$--set of the branch has mass at most $2-1/1401$, so no two--tail $59$--set occurs.
+
+\emph{(i)} Of the cores with $S(M)\le2$, eleven have $2-10^{-8}<S(M)<2$; their tails satisfy
+$y<1.207\times10^{9}$, and the wheel run on these eleven cores to $1.3\times10^{9}$ leaves no candidate
+($61{,}828$ pass the primes up to $43$). All other cores with $S(M)\le2$ have $2-S(M)>10^{-8}$, hence $y<10^{8}$, and fall under
+Proposition~\ref{prop:l61height}.
+
+\emph{(ii)} Witnesses dispose of $186{,}797$ cores for every $y$ (Jacobi symbol $132{,}954$, a prime factor below
+$10^{6}$ $53{,}843$); $37{,}594$ remain. The list of survivors is in
+\texttt{code/level61c/branch151/wit151\_deep\_survivors.txt.gz}.
+
+\emph{(iii)} For the $37{,}594$ cores the wheel to $y\le2\times10^{12}$ gives $3.25\times10^{11}$ candidates
+passing the primes up to $43$, none passing all.
+
+\emph{(iv)} For $y>2\times10^{12}$, $37{,}592$ cores share their first $39$ primes and form the main pass
+($98$ blocks); the other two are a separate pass ($69$ blocks). In all, $3.84\times10^{11}$ pairs fell in a window,
+$1.02\times10^{9}$ survived the fast filter and the exact window test, and no pair satisfied all the conditions. A
+completion check confirms that every wheel shard and every block finished. \qed
+
+\emph{Limits.} The programs are those of Proposition~\ref{prop:l61n149}, with the branch prime changed; the tests
+listed there were not all repeated. The large runs used one implementation.
+
+\begin{corollary}[Conditional]\label{cor:l61n151}
+If Royce's statement of Corollary~\ref{cor:l61n149} is correct, then every $61$--prime solution contains every
+prime up to $151$.
+\end{corollary}
+
+\begin{remark}[Two--tail supports and the law modulo $4$]\label{rem:l61modfour}
+In the proof of Proposition~\ref{prop:l61height}, call a supercritical $W$ (of $59$ primes, $S(W)>2$) a
+\emph{family}; there are $49{,}961$. Every family contains $2$, so by Proposition~\ref{prop:onemodfour} the number of
+primes $\equiv3\pmod4$ in $U=W\cup\{u,v\}$ is $\equiv2\pmod4$ (the number of primes $\equiv1\pmod4$ among the $60$ odd
+primes of $U$ is $\equiv2\pmod4$, so the number $\equiv3\pmod4$ is $\equiv60-2\equiv2\pmod4$). If $t_W$ denotes the number of primes $\equiv3\pmod4$ in $W$, then
+$t_W+e\equiv2\pmod4$ with $e\in\{0,1,2\}$ the number of $u,v$ that are $\equiv3\pmod4$. Hence the
+$18{,}520$ families with $t_W\equiv3\pmod4$ admit no completion whatever, for every height; and in the others the
+classes of $u,v$ modulo $4$ are fixed ($t_W\equiv0$: both $\equiv3$; $t_W\equiv1$: one of each;
+$t_W\equiv2$: both $\equiv1$), for the $12{,}276$, $6{,}466$ and $12{,}699$ families respectively. The mass of each family is checked
+in rational arithmetic, and the count agrees with the $49{,}961$ of the proof above. This removes
+$37\%$ of the families from any search beyond $10^{8}$, but does not change the cost of the rest by more than a
+constant.
+\end{remark}
+
+\begin{proposition}[A slice of the split $11+50$]\label{prop:l61split1150}
+There is no solution with $|U|=61$, $|P|=11$, $|Q|=50$ and $2\in P$ such that $\max P\ge10^{9}$, every other
+prime of $P$ is at most $4095$, and every prime of $Q$ is at most $2^{30}$.
+\end{proposition}
+
+\emph{Proof (computer--assisted).} Let $z=\max P$ and $F=P\setminus\{z\}$. The program
+\texttt{tail6.rs} assigns each small prime to $P$, to $Q$ or to neither by a depth--first search, bounding the
+unknown primes by $S(U)>2$ in fixed point with outward rounding. At a leaf, for each prime $q$ of $Q$ already
+known, $(a,b)$ being a two--cycle gives a congruence modulo $q$ between the unknown part of $Q$ and the unknown part of $F$
+(once $Q$ is complete, a congruence modulo $q^{2}$ on $z$ alone, depending only on $F$ and $q$); the Chinese remainder theorem over the known $q$
+and a Euclidean (lattice) certificate then exclude the leaf whenever the modulus exceeds the product of the
+bounds. The convexity bound used for the product of the unknown primes given their reciprocal sum is proved in the
+source. Floating point only decides whether a certificate is attempted. The search ran in six disjoint and
+exhaustive shards: $1.55\times10^{9}$ leaves, of which $398{,}168$ could not be certified
+($382{,}766$ with $Q$ complete, $15{,}402$ with $Q$ incomplete). Each was tested in PARI/GP from the definitions
+and fails an exact test: for the first kind the reconstructed cofactor is not a product of the required number of
+primes, for the second the unknown part of $F$ is not a squarefree product of the required number of primes,
+each larger than every known prime and at most $4095$, or the divisibility forced by the two--cycle relation fails (the check uses that at most one unknown prime of $Q$ exceeds $3000$, which
+follows from the mass bound). \qed
+
+\emph{Checks and limits.} The certificate along the search path was compared with the residue computation of an
+earlier, slower program on $3{,}971{,}386$ leaves ($0$ mismatches); $523$ planted pairs were recovered; $400$
+mass--consistent configurations violate no bound; an independent reader re--derived the bounds and found no
+defect. The full run used one implementation. Proposition~\ref{prop:l61split1150} is a slice: it does not treat
+$2\in Q$, $\max P<10^{9}$, primes of $F$ above $4095$ or primes of $Q$ above $2^{30}$, so it does not exclude the
+split $11+50$. Qiao \cite{Qiao2026} states that at level $61$ each side has at least $11$ primes and that $12+49$
+is impossible; we have not checked these statements, and the proposition above does not depend on them.
 
 \section{Local anatomy and a heuristic model}\label{sec:anatomy}
 

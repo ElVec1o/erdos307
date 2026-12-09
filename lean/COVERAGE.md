@@ -1,6 +1,6 @@
 # Formal coverage of `paper/erdos307.tex`
 
-**99 of 172** labelled results are named by a Lean file in `Erdos307/` (*named*, not necessarily fully proved: an anchor can cover the whole statement, one component, or a statement conditional on explicit hypotheses; see `private/anchor_audit_2026-10.md`) (83 files, **0 `sorry`**).
+**99 of 175** labelled results are named by a Lean file in `Erdos307/` (*named*, not necessarily fully proved: an anchor can cover the whole statement, one component, or a statement conditional on explicit hypotheses; see `private/anchor_audit_2026-10.md`) (83 files, **0 `sorry`**).
 
 `lake env lean Check.lean` probes **478 declarations across all 83 modules**. Everything is on the
 three standard axioms or fewer, with no exceptions. `dfs_run`, the pruned-search execution that
@@ -201,6 +201,9 @@ The result *is* a number a program produces.
 | `prop:l61height` | No 61-prime solution has largest prime at most 10^8 (computer-assisted) |
 | `prop:l61n149` | No 61-prime solution contains every prime up to 139 and omits 149 (computer-assisted) |
 | `cor:l61n149` | Conditional on Royce: every 61-prime solution contains 149 |
+| `prop:l61n151` | No 61-prime solution contains every prime up to 149 and omits 151 (computer-assisted) |
+| `cor:l61n151` | Conditional on Royce: every 61-prime solution contains every prime up to 151 |
+| `prop:l61split1150` | A slice of the split 11+50 has no solution (computer-assisted) |
 | `prop:onemodfour` | A law modulo 4 |
 | `prop:sectors` | Sector decomposition of level 60 |
 | `prop:slotstrat` | Slot stratification of the divisibility set |

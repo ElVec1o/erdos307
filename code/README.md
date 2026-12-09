@@ -5,7 +5,7 @@ standalone. All *verdicts* use exact integer/rational arithmetic; floating point
 pre-screening, and where a float appears in a printed constant the exact form is given beside it.
 Runtimes are approximate (a laptop).
 
-This table documents the scripts the paper cites by name. `code/` (including the `hunt/` subdirectory, moved there from the repository root so that the layout matches the canonical one) holds 323 tracked files in total;
+This table documents the scripts the paper cites by name. `code/` (including the `hunt/` subdirectory, moved there from the repository root so that the layout matches the canonical one) holds 357 tracked files in total;
 the remainder are supporting Rust and GP sources reachable from those, or superseded working
 scripts, and are not individually documented here.
 
@@ -126,4 +126,6 @@ danger-window maxima `0.548`, `0.484` of the near-miss and Lyapunov sections.
 | `level61/recount.gp` | Direct recount, independent of the Rust search, for `d = 858, 1722, 770`. | counts by largest prime. | seconds |
 | `level61/README.md` | How to reproduce `prop:level61cores`. | — | — |
 
-`level61b/` (v1.77.8): the programs, lists and logs behind Section "Level 61: a height bound, and the branch that omits 149"; see `level61b/README.md`.
+`level61b/` (v1.77.8): the programs, lists and logs behind the height bound and the branch omitting 149 in Section "Level 61: a height bound, the branches that omit 149 and 151, and a slice of the split 11+50"; see `level61b/README.md`.
+
+`level61c/` (v1.77.9): the programs, lists and logs behind the branch omitting 151, the law modulo 4 on two-tail supports and the slice of the split 11+50; see `level61c/README.md`.

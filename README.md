@@ -1,6 +1,6 @@
 # On the equation n″ = n and Erdős Problem #307
 
-**Version 1.77.8 · 9 December 2026** · Erdős #307 is **open**; this repository holds the paper, its Lean formalization, and every program behind its numbers.
+**Version 1.77.9 · 10 December 2026** · Erdős #307 is **open**; this repository holds the paper, its Lean formalization, and every program behind its numbers.
 
 **Author:** Vico Bonfioli — <vicobonfioli@gmail.com>
 
@@ -149,6 +149,10 @@ the Ufnarovski–Åhlander / Kovič `n″ = n` literature in both directions.
 - **Two level-61 results** (v1.77.8, computer-assisted, not formalised): no solution with `|P ∪ Q| = 61` has largest prime
   `≤ 10^8`; and none contains every prime up to 139 while omitting 149. With J. A. Royce's claim for the least omitted prime
   up to 139 (not reproved here), every 61-prime solution would contain 149. Level 61 is not closed. Code: `code/level61b/`.
+- **Three more level-61 results** (v1.77.9, computer-assisted, not formalised): none contains every prime up to 149 while
+  omitting 151 (so, with Royce's claim, every 61-prime solution would contain every prime up to 151); by the law modulo 4,
+  18,520 of the 49,961 two-tail supports admit no completion at any height; and a slice of the split 11+50 (2 in P,
+  max P ≥ 10^9, other primes of P ≤ 4095, primes of Q ≤ 2^30) has no solution. Level 61 is not closed. Code: `code/level61c/`.
 - **Three independent blocks on the existence route**, no two the same obstruction: the construction
   has zero free slots (`∏Q = a′` exactly); no purely algebraic argument can work (it would refute
   `thm:ff`); and a large family of sequences does not help, since the union stays logarithmically thin.
