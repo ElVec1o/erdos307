@@ -1,0 +1,33 @@
+primes <= 100000000 : 5761455   p[58]=277 p[59]=281 p[60]=283
+S_58 = 1.99874004 (floor, sum of the first 58 prime reciprocals)
+S_59 = 2.00235015 (floor, sum of the first 59 prime reciprocals)
+S_60 = 2.00590887 (floor, sum of the first 60 prime reciprocals)
+S_61 = 2.00944243 (floor, sum of the first 61 prime reciprocals)
+S_62 = 2.01285540 (floor, sum of the first 62 prime reciprocals)
+tables built t=5.8s
+PROGRESS leafindex=20029 done=10015 sup=923 probes=5320548007 keyhits=14615330690 f128=0 full=0 t=30s
+PROGRESS leafindex=97829 done=48915 sup=2108 probes=12153605082 keyhits=33382997971 f128=0 full=0 t=60s
+PROGRESS leafindex=219829 done=109915 sup=3286 probes=18949641308 keyhits=52047571702 f128=0 full=0 t=90s
+PROGRESS leafindex=561361 done=280681 sup=4432 probes=25565348729 keyhits=70207251671 f128=0 full=0 t=120s
+PROGRESS leafindex=751661 done=375831 sup=5548 probes=32007269549 keyhits=87896626233 f128=0 full=0 t=150s
+PROGRESS leafindex=1308671 done=654336 sup=6714 probes=38743390886 keyhits=106378426859 f128=0 full=0 t=180s
+PROGRESS leafindex=2514465 done=1257233 sup=7838 probes=45248543355 keyhits=124205990645 f128=0 full=0 t=210s
+PROGRESS leafindex=2859857 done=1429929 sup=9003 probes=51974534745 keyhits=142668715770 f128=0 full=0 t=240s
+PROGRESS leafindex=4217267 done=2108634 sup=10100 probes=58329456293 keyhits=160078725689 f128=0 full=0 t=270s
+PROGRESS leafindex=8267665 done=4133833 sup=11145 probes=64418328868 keyhits=176678578198 f128=0 full=0 t=300s
+PROGRESS leafindex=8617073 done=4308537 sup=12311 probes=71149282576 keyhits=195154598694 f128=0 full=0 t=330s
+PROGRESS leafindex=11000915 done=5500458 sup=13458 probes=77807670719 keyhits=213360774438 f128=0 full=0 t=360s
+PROGRESS leafindex=20980305 done=10490153 sup=14571 probes=84342081502 keyhits=231042545456 f128=0 full=0 t=390s
+PROGRESS leafindex=22372935 done=11186468 sup=15738 probes=91098108628 keyhits=249550823006 f128=0 full=0 t=420s
+PROGRESS leafindex=33108679 done=16554340 sup=16828 probes=97514537596 keyhits=266879788628 f128=0 full=0 t=450s
+PROGRESS leafindex=46016317 done=23008159 sup=17940 probes=104051046184 keyhits=284532989014 f128=0 full=0 t=480s
+PROGRESS leafindex=52578303 done=26289152 sup=19044 probes=110510444220 keyhits=302078390043 f128=0 full=0 t=510s
+PROGRESS leafindex=85392207 done=42696104 sup=20082 probes=116781712755 keyhits=318590313979 f128=0 full=0 t=540s
+PROGRESS leafindex=105054097 done=52527049 sup=21121 probes=122979434575 keyhits=335128077864 f128=0 full=0 t=570s
+PROGRESS leafindex=143135351 done=71567676 sup=22155 probes=129242162646 keyhits=351577008328 f128=0 full=0 t=600s
+PROGRESS leafindex=220751671 done=110375836 sup=23015 probes=134804381628 keyhits=365322989941 f128=0 full=0 t=630s
+PROGRESS leafindex=238597829 done=119298915 sup=24068 probes=141066616334 keyhits=382085389199 f128=0 full=0 t=660s
+PROGRESS leafindex=406241279 done=203120640 sup=24737 probes=146041368009 keyhits=392830652036 f128=0 full=0 t=690s
+PROGRESS leafindex=765073407 done=382536704 sup=25022 probes=149688547635 keyhits=397516188571 f128=0 full=0 t=720s
+  naive-only: passB(coords 79..179)=0 selftest_mismatch=0
+DONE mode=search X=100000000 shard=0/2 start=0 leaves(W)=827348669 processed=413674335 supercriticalW=25022 probes(W,u)=149962283881 keyhits=397523669856 f128=0 full=0 supports=0 maxWnext=2381 t=723s

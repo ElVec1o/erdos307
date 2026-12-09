@@ -30,7 +30,7 @@
 \title{The level--$60$ computation for Erd\H{o}s Problem~\#307:\\ a certificate, a split sieve, and the pair sector}
 \author{Vico Bonfioli\thanks{\texttt{vicobonfioli@gmail.com}.
   See the acknowledgments for a candid note on the use of AI assistance in this work.}}
-\date{Version 1.77.7\quad 9 December 2026}
+\date{Version 1.77.8\quad 9 December 2026}
 
 \externaldocument[K-]{erdos307-core}
 \externaldocument[B-]{erdos307-obstructions}
@@ -1522,9 +1522,128 @@ Phillips \cite{Phillips2026} state that an all--odd solution needs at least $141
 the $1412$ of Theorem~\ref{K-thm:parity}; we recomputed the linear system over $\mathbb F_2$ on which
 this rests and obtain the same contradiction at $1412$. Royce \cite{Royce2026} also states that at
 level $61$ every prime up to $139$ lies in $P\cup Q$, extending the bound $73$ of
-Lemma~\ref{lem:coreforced}. We have reproduced this, by computer, for the primes up to $109$ only.
+Lemma~\ref{lem:coreforced}. We have reproduced this, by computer, for the primes up to $109$ only; Subsection~\ref{sec:level61height} reproduces its counts and first two steps at $139$ and treats the branch omitting $149$.
 Proposition~\ref{prop:level61cores} uses none of these statements.
 \end{remark}
+
+\subsection{Level $61$: a height bound, and the branch that omits $149$}\label{sec:level61height}
+
+This subsection adds two computer--assisted statements about $|U|=61$. They are independent of
+Proposition~\ref{prop:level61cores}. Neither closes level $61$, and neither is formalised.
+Write $N=ab$, $S(X)=\sum_{p\in X}1/p$, and call $U=P\cup Q$.
+
+\begin{lemma}\label{lem:l61nec}
+Let $(a,b)$ be a solution with $|U|=61$. Then \textup{(M)} $S(U)>2$; \textup{(Q)} $N'\pm2N=(a\pm b)^2$;
+\textup{(L)} for every odd $\ell\in U$ the Legendre symbol $\bigl(N/\ell\mid\ell\bigr)$ equals $+1$; and
+\textup{(P)} every prime $\ell\le73$ lies in $U$.
+\end{lemma}
+\begin{proof}
+(M) is stated above. As $N'=a'b+ab'=b^2+a^2$, (Q) follows. For (L), let $\ell\mid a$. Then
+$N'\equiv N/\ell\pmod\ell$, because every other term of $N'$ is divisible by $\ell$, and $N'=a^2+b^2\equiv b^2$,
+with $\ell\nmid b$ by rigidity. The case $\ell\mid b$ is the same. (P) is Lemma~\ref{lem:coreforced}: a $61$--set
+omitting some $\ell\le73$ has reciprocal sum at most $1.99915\ldots$.
+\end{proof}
+
+\begin{proposition}[A height bound at level $61$]\label{prop:l61height}
+No solution with $|U|=61$ has $\max U\le10^{8}$.
+\end{proposition}
+
+\emph{Proof (computer--assisted).} Write $U=W\cup\{u,v\}$ with $u<v$ the two largest primes and $W$ the other $59$; by (P), $W$ contains every
+prime up to $73$. The program
+\textup{(\texttt{code/level61b/l61v3.rs})} lists every $W$ of primes at most $10^{8}$ that can be completed
+to a set of mass above $2$ (a branch is dropped only when it is certified below $2$; the reciprocals are
+$\lfloor2^{100}/p\rfloor$ and no floating point enters any decision). There are $827{,}348{,}669$ such $W$, of
+which $49{,}961$ are \emph{supercritical}: $S(W)>2$, so that $u$ and $v$ are not bounded by mass. Condition (L)
+at the primes of $W$ is linear over $\mathbb F_2$ in the support: with $r(p)\in\mathbb F_2^{128}$ the vector whose
+$c$-th bit is $1$ iff $p$ is a non--residue modulo the $c$-th prime, (L) says that the sum of the vectors of $U$
+vanishes on the coordinates of $U$. For a given $W$ the pair $(u,v)$ must therefore satisfy
+$r(u)+r(v)=\mathrm{syn}(W)$ on the coordinates of $W$, and the pairs are found by a hash join on the first $20$
+coordinates (those of the primes at most $73$, common to every support), so that the cost is the number of pairs
+$(W,u)$, $2.99\times10^{11}$ here, and not the number of supports. Every pair passing all coordinates of $W$ is
+then tested by Euler's criterion on all $61$ primes. Exactly one support passes (L) at all $60$ odd primes: the
+primes up to $281$ without $257,263,271$, together with $313,317,5282143,43419059$. It has mass above $2$, and
+$N'\pm2N\equiv3\pmod8$, so neither is a square, contradicting (Q). The run was split in two shards; both finished.
+\qed
+
+\emph{Checks and limits.} For all primes at most $313$ and at most $331$ ($54{,}200$ and $1{,}200{,}421$ supports,
+of which $0$ and $2$ pass (L) at the primes up to $73$) the join, a direct double loop and an independent PARI/GP
+recount in exact rationals agree; the bit vectors agree with Euler's criterion on $3{,}000$ supports; and three
+implementations of the join agree on shards at $10^{5}$ and $10^{7}$. An independent reader reimplemented the
+enumeration by omitted primes and reproduced the counts at $X\le337$ and on one shard at $10^{5}$, and re--derived
+the necessary conditions by hand. The
+$10^{8}$ run itself used one implementation, and was repeated once with the same binary; the counts of both shards are identical
+\textup{(\texttt{logs/search\_1e8\_rerun\_s*of2.log})}, which tests reproducibility, not independence. There is no test on a true solution, because none is known. Mass and (L) alone do not
+empty the range: the one surviving support is removed only by (Q).
+For comparison, Phillips \cite{Phillips2026} states that every solution has largest prime at least $577$, for
+solutions of every size; Proposition~\ref{prop:l61height} concerns $|U|=61$ only.
+
+\begin{proposition}[The branch omitting $149$]\label{prop:l61n149}
+No solution with $|U|=61$ contains every prime up to $139$ and omits $149$.
+\end{proposition}
+
+\emph{Proof (computer--assisted).} Let $y=\max U$ and $M=U\setminus\{y\}$, a \emph{core} of $60$ primes. Write
+$F(M)=M'$, $A=F(M)+2M$, $B=F(M)-2M$. By (Q), $yA+M$ and $yB+M$ are squares. By (M), $S(M)+1/y>2$. The cores
+containing every prime up to $139$ and omitting $149$ were enumerated by two independent programs: there are
+$172{,}723$ with $S(M)>2$, where $y$ is not bounded by mass, none within $2^{-94}$ of $2$; the others have
+$y<1/(2-S(M))$.
+
+\emph{(i) Cores with $S(M)\le2$.} All but five have $2-S(M)>10^{-8}$, hence $y<10^{8}$, and fall under
+Proposition~\ref{prop:l61height}. The five with $2-10^{-8}<S(M)<2$ have $y<9.02\times10^{8}$ and are removed by
+the wheel of step~(iii) below, run on these five cores to $10^{9}$ (\texttt{code/level61b/logs/near\_ymax.log},
+\texttt{wheel\_near\_1e9.log}: $21{,}550$ candidates pass the primes up to $43$, none passes all).
+
+\emph{(ii) Witnesses.} Suppose some prime $\ell\mid A$ has $(M\mid\ell)=-1$. Then $\ell\nmid M$ by rigidity, and
+$yA+M\equiv M\pmod\ell$ cannot be a square; so no $y$ whatever exists for $M$. The same holds
+for $B$ (for $B<0$ use $|B|$). Here $\gcd(A,M)=\gcd(B,M)=1$, since $A\equiv B\equiv F(M)\not\equiv0\pmod p$ for each
+$p\mid M$, so no $(M\mid\ell)$ vanishes. If the Jacobi symbol $(M\mid A)$ is $-1$, such an $\ell$ exists (a prime of odd multiplicity). The two Jacobi
+symbols coincide: $A-B=4M$, and $n\mapsto(M\mid n)$ is an even character modulo $4M$, so the sign of $B$ is
+immaterial. A witness is also sought
+among the prime factors of $AB$ below $10^{6}$ and in the Jacobi symbol of the remaining cofactor. This disposes of $145{,}572$ of the $172{,}723$ cores
+(Jacobi symbol $107{,}085$, prime or cofactor witnesses $38{,}487$), for every $y$. The witness tables were
+recomputed in full by a second program. The remaining $27{,}151$ cores are listed in
+\texttt{code/level61b/wit149\_deep\_survivors.txt.gz}.
+
+\emph{(iii) Small tails.} For each of the $27{,}151$ cores \texttt{wheel.rs} lists every integer $y\le2\times10^{12}$
+with $y\equiv y_8\pmod 8$ (the class forced by $yA+M$ being an odd square) and $(y\mid p)=(M/p\mid p)$ at every odd
+$p\mid M$ (from (L)), by a Chinese--remainder join on the primes up to $43$, and tests the other $46$ primes.
+$2.35\times10^{11}$ candidates pass the primes up to $43$; none passes all $59$. The candidate lists agree with a direct loop and with PARI/GP.
+
+\emph{(iv) Large tails, $y>2\times10^{12}$.} Let $Z$ be the side of the solution not containing $y$ and
+$x=\sigma(Z)$. Then $x(S(M)-x+1/y)=1$, so $x$ is a root of $X^2-(S(M)+1/y)X+1$; as $y$ ranges over
+$(2\times10^{12},\infty)$ this confines $x$ to two short windows. For each odd $p\mid M$ there is an exact
+condition on $Z$ not involving $y$: if $p\notin Z$, $\sum_{q\in Z}q^{-1}\equiv0\pmod p$; if $p\in Z$, one
+quadratic relation modulo $p$ (linear for $p=2,3$). The program \texttt{mitm.rs} enumerates the subsets $Z$ of $M$ with
+$x$ in the windows by a meet--in--the--middle join, in fixed point with integer square roots and no floating--point
+decision, and tests every pair passing a fast filter against all conditions in exact arithmetic. As $27{,}149$ of the
+cores share their first $39$ primes, the lower halves are generated once for all cores. The remaining two cores
+(sharing the first $36$ primes) are a separate pass. The run covered all $98$ blocks of the main pass and all $71$
+blocks of the second: $2.85\times10^{11}$ pairs fell in a window, $7.6\times10^{8}$ survived the fast filter and the exact window test, and no pair satisfied all the conditions.
+
+Hence no core of the branch admits a solution. \qed
+
+\emph{Checks and limits.} The search of step~(iv) was tested against brute force over $2^{30}$ subsets on synthetic cores
+(identical hit sets); the filter tables against $700{,}000$ direct evaluations ($0$ mismatches) and against GP from
+the definitions ($11{,}700$ conditions, $0$ mismatches); and $300$ of $300$ planted pairs, including with the
+filter active, were found. The windows were recomputed independently in PARI/GP at $90$ digits for all
+$27{,}151$ cores, and all cover the true windows. An earlier version of the join lost pairs with an empty middle
+part; it was found by review, fixed, covered by the planted test, and its outputs discarded. The large run was
+done by one implementation.
+
+\begin{corollary}[Conditional]\label{cor:l61n149}
+If Royce's statement that every $61$--prime solution contains every prime up to $139$ is correct, then every
+$61$--prime solution contains $149$.
+\end{corollary}
+Royce's statement is the branch computation for the least omitted prime up to $139$; we reproduced its
+enumeration (counts $1,4,50,27{,}819,39{,}113$ at the least omitted primes $107,109,113,137,139$; we did not compare the
+counts at $127$ and $131$) and its first two
+steps at $139$ ($39{,}113$ cores, $23{,}825$ killed by a Jacobi symbol, $6{,}272$ left after prime witnesses),
+but not the last steps nor his tail searches. Without his statement, Proposition~\ref{prop:l61n149} holds as stated.
+
+\emph{What is known elsewhere.} The reduction to a core and a tail, the Jacobi witness and the branching on the
+least omitted prime are Royce's \cite{Royce2026}; the $\mathbb F_2$ reading of (L) on a whole support is Phillips's
+\cite{Phillips2026} and Royce's; forcing the last two primes is Bado's \cite{Bado2026} and Qiao's \cite{Qiao2026}. The pieces
+specific to this subsection are the hash join over pairs, the exact additive conditions with shared half--sums in
+step~(iv), and the numbers above. We have not run any of their programs.
 
 \section{Local anatomy and a heuristic model}\label{sec:anatomy}
 

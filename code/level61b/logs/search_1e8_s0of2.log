@@ -1,0 +1,77 @@
+primes <= 100000000 : 5761455   p[58]=277 p[59]=281 p[60]=283
+S_58 = 1.99874004 (floor, sum of the first 58 prime reciprocals)
+S_59 = 2.00235015 (floor, sum of the first 59 prime reciprocals)
+S_60 = 2.00590887 (floor, sum of the first 60 prime reciprocals)
+S_61 = 2.00944243 (floor, sum of the first 61 prime reciprocals)
+S_62 = 2.01285540 (floor, sum of the first 62 prime reciprocals)
+tables built t=18.9s
+PROGRESS leafindex=841 done=421 sup=117 probes=674265839 keyhits=1852217462 f128=0 full=0 t=30s
+PROGRESS leafindex=7579 done=3790 sup=434 probes=2501498492 keyhits=6871501206 f128=0 full=0 t=60s
+PROGRESS leafindex=14503 done=7252 sup=739 probes=4259738752 keyhits=11701334696 f128=0 full=0 t=90s
+PROGRESS leafindex=25461 done=12731 sup=1080 probes=6225697891 keyhits=17101669890 f128=0 full=0 t=120s
+PROGRESS leafindex=80341 done=40171 sup=1449 probes=8354673025 keyhits=22947530219 f128=0 full=0 t=150s
+PROGRESS leafindex=87867 done=43934 sup=1837 probes=10591136944 keyhits=29091100289 f128=0 full=0 t=180s
+PROGRESS leafindex=97663 done=48832 sup=2096 probes=12084445759 keyhits=33193003001 f128=0 full=0 t=210s
+PROGRESS leafindex=113583 done=56792 sup=2335 probes=13463864891 keyhits=36982152672 f128=0 full=0 t=240s
+PROGRESS leafindex=159757 done=79879 sup=2748 probes=15845960675 keyhits=43524085912 f128=0 full=0 t=270s
+PROGRESS leafindex=215251 done=107626 sup=3198 probes=18442103632 keyhits=50653477120 f128=0 full=0 t=300s
+PROGRESS leafindex=307819 done=153910 sup=3632 probes=20947935241 keyhits=57533206229 f128=0 full=0 t=331s
+PROGRESS leafindex=546513 done=273257 sup=4035 probes=23276225798 keyhits=63919339520 f128=0 full=0 t=361s
+PROGRESS leafindex=565201 done=282601 sup=4479 probes=25836433377 keyhits=70951759700 f128=0 full=0 t=391s
+PROGRESS leafindex=615253 done=307627 sup=4915 probes=28351108910 keyhits=77857581899 f128=0 full=0 t=421s
+PROGRESS leafindex=673439 done=336720 sup=5314 probes=30654264009 keyhits=84182503639 f128=0 full=0 t=451s
+PROGRESS leafindex=965721 done=482861 sup=5683 probes=32790133679 keyhits=90038485957 f128=0 full=0 t=481s
+PROGRESS leafindex=979663 done=489832 sup=6018 probes=34722046981 keyhits=95345179610 f128=0 full=0 t=511s
+PROGRESS leafindex=1064213 done=532107 sup=6362 probes=36708368047 keyhits=100798053916 f128=0 full=0 t=541s
+PROGRESS leafindex=1308661 done=654331 sup=6709 probes=38714583971 keyhits=106299277177 f128=0 full=0 t=571s
+PROGRESS leafindex=1579257 done=789629 sup=7038 probes=40619254238 keyhits=111521020175 f128=0 full=0 t=601s
+PROGRESS leafindex=2457231 done=1228616 sup=7346 probes=42409552186 keyhits=116409000970 f128=0 full=0 t=631s
+PROGRESS leafindex=2470445 done=1235223 sup=7662 probes=44232475765 keyhits=121416829878 f128=0 full=0 t=661s
+PROGRESS leafindex=2519093 done=1259547 sup=7959 probes=45946130650 keyhits=126122146596 f128=0 full=0 t=691s
+PROGRESS leafindex=2567227 done=1283614 sup=8270 probes=47741328690 keyhits=131051912828 f128=0 full=0 t=721s
+PROGRESS leafindex=2622303 done=1311152 sup=8601 probes=49651794326 keyhits=136297678426 f128=0 full=0 t=751s
+PROGRESS leafindex=2859587 done=1429794 sup=8989 probes=51893837644 keyhits=142447044165 f128=0 full=0 t=781s
+PROGRESS leafindex=2977771 done=1488886 sup=9377 probes=54136062068 keyhits=148602241710 f128=0 full=0 t=811s
+PROGRESS leafindex=3407073 done=1703537 sup=9740 probes=56238468678 keyhits=154360444405 f128=0 full=0 t=841s
+PROGRESS leafindex=4251291 done=2125646 sup=10159 probes=58671932328 keyhits=161018905122 f128=0 full=0 t=871s
+PROGRESS leafindex=4534331 done=2267166 sup=10628 probes=61382570890 keyhits=168453321285 f128=0 full=0 t=902s
+PROGRESS leafindex=8267279 done=4133640 sup=11098 probes=64147494607 keyhits=175934567693 f128=0 full=0 t=932s
+PROGRESS leafindex=8324003 done=4162002 sup=11682 probes=67515817815 keyhits=185185369207 f128=0 full=0 t=962s
+PROGRESS leafindex=8610699 done=4305350 sup=12249 probes=70791555729 keyhits=194172206790 f128=0 full=0 t=992s
+PROGRESS leafindex=8938547 done=4469274 sup=12734 probes=73596283991 keyhits=201863240479 f128=0 full=0 t=1022s
+PROGRESS leafindex=10004621 done=5002311 sup=13170 probes=76129210272 keyhits=208784137444 f128=0 full=0 t=1052s
+PROGRESS leafindex=13161045 done=6580523 sup=13525 probes=78219426759 keyhits=214431711940 f128=0 full=0 t=1082s
+PROGRESS leafindex=14124717 done=7062359 sup=13906 probes=80433486070 keyhits=220480659638 f128=0 full=0 t=1112s
+PROGRESS leafindex=20934399 done=10467200 sup=14280 probes=82662894724 keyhits=226431687692 f128=0 full=0 t=1142s
+PROGRESS leafindex=20988213 done=10494107 sup=14710 probes=85143728661 keyhits=233244433963 f128=0 full=0 t=1172s
+PROGRESS leafindex=21257815 done=10628908 sup=15069 probes=87220903180 keyhits=238939781097 f128=0 full=0 t=1202s
+PROGRESS leafindex=21338633 done=10669317 sup=15409 probes=89183809776 keyhits=244328554454 f128=0 full=0 t=1232s
+PROGRESS leafindex=22375971 done=11187986 sup=15760 probes=91225062636 keyhits=249899427086 f128=0 full=0 t=1262s
+PROGRESS leafindex=22642961 done=11321481 sup=16090 probes=93134416996 keyhits=255133689642 f128=0 full=0 t=1292s
+PROGRESS leafindex=25655959 done=12827980 sup=16403 probes=94979642897 keyhits=260113546803 f128=0 full=0 t=1322s
+PROGRESS leafindex=28615949 done=14307975 sup=16777 probes=97176095473 keyhits=266058251496 f128=0 full=0 t=1352s
+PROGRESS leafindex=44070911 done=22035456 sup=17105 probes=99220098981 keyhits=271300913339 f128=0 full=0 t=1382s
+PROGRESS leafindex=45760863 done=22880432 sup=17509 probes=101560235883 keyhits=277700991388 f128=0 full=0 t=1412s
+PROGRESS leafindex=46016013 done=23008007 sup=17914 probes=103901187879 keyhits=284121300799 f128=0 full=0 t=1442s
+PROGRESS leafindex=47014907 done=23507454 sup=18343 probes=106391945785 keyhits=290928592661 f128=0 full=0 t=1472s
+PROGRESS leafindex=49931761 done=24965881 sup=18733 probes=108682234454 keyhits=297134332372 f128=0 full=0 t=1502s
+PROGRESS leafindex=56705021 done=28352511 sup=19184 probes=111359056459 keyhits=304309432669 f128=0 full=0 t=1532s
+PROGRESS leafindex=85109231 done=42554616 sup=19459 probes=113183141205 keyhits=308716388262 f128=0 full=0 t=1562s
+PROGRESS leafindex=85165921 done=42582961 sup=19858 probes=115485237955 keyhits=315037907841 f128=0 full=0 t=1592s
+PROGRESS leafindex=85430819 done=42715410 sup=20192 probes=117417075616 keyhits=320333965524 f128=0 full=0 t=1622s
+PROGRESS leafindex=86520215 done=43260108 sup=20545 probes=119473025905 keyhits=325944642352 f128=0 full=0 t=1653s
+PROGRESS leafindex=89810323 done=44905162 sup=20892 probes=121518057004 keyhits=331463837131 f128=0 full=0 t=1683s
+PROGRESS leafindex=121074065 done=60537033 sup=21217 probes=123661894534 keyhits=336675305239 f128=0 full=0 t=1713s
+PROGRESS leafindex=142009411 done=71004706 sup=21567 probes=125829278094 keyhits=342240081330 f128=0 full=0 t=1743s
+PROGRESS leafindex=142272319 done=71136160 sup=21942 probes=127999539777 keyhits=348192669910 f128=0 full=0 t=1773s
+PROGRESS leafindex=143952027 done=71976014 sup=22327 probes=130247205679 keyhits=354310296738 f128=0 full=0 t=1803s
+PROGRESS leafindex=151622139 done=75811070 sup=22674 probes=132333066730 keyhits=359841419440 f128=0 full=0 t=1833s
+PROGRESS leafindex=212854783 done=106427392 sup=22887 probes=134024285050 keyhits=363294161541 f128=0 full=0 t=1863s
+PROGRESS leafindex=221013365 done=110506683 sup=23440 probes=137266020557 keyhits=372075758686 f128=0 full=0 t=1893s
+PROGRESS leafindex=229434853 done=114717427 sup=23953 probes=140321248834 keyhits=380242561796 f128=0 full=0 t=1923s
+PROGRESS leafindex=318341887 done=159170944 sup=24171 probes=142189768816 keyhits=383779239209 f128=0 full=0 t=1953s
+PROGRESS leafindex=334895103 done=167447552 sup=24608 probes=144866365779 keyhits=390747699133 f128=0 full=0 t=1983s
+PROGRESS leafindex=472274327 done=236137164 sup=24779 probes=146678961785 keyhits=393531594938 f128=0 full=0 t=2013s
+PROGRESS leafindex=601176391 done=300588196 sup=24962 probes=148481977015 keyhits=396509478634 f128=0 full=0 t=2043s
+  naive-only: passB(coords 79..179)=0 selftest_mismatch=0
+DONE mode=search X=100000000 shard=0/2 start=0 leaves(W)=827348669 processed=413674335 supercriticalW=25022 probes(W,u)=149962283881 keyhits=397523669856 f128=0 full=0 supports=0 maxWnext=2381 t=2073s

@@ -1,0 +1,36 @@
+primes <= 100000000 : 5761455   p[58]=277 p[59]=281 p[60]=283
+S_58 = 1.99874004 (floor, sum of the first 58 prime reciprocals)
+S_59 = 2.00235015 (floor, sum of the first 59 prime reciprocals)
+S_60 = 2.00590887 (floor, sum of the first 60 prime reciprocals)
+S_61 = 2.00944243 (floor, sum of the first 61 prime reciprocals)
+S_62 = 2.01285540 (floor, sum of the first 62 prime reciprocals)
+tables built t=4.9s
+F128 full=0 bad=2 U=[2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199, 211, 223, 227, 229, 233, 239, 241, 251, 257, 263, 269, 277, 691, 20445443, 84343381]
+PROGRESS leafindex=21046 done=10523 sup=1001 probes=5774025294 keyhits=15863861646 f128=1 full=0 t=30s
+PROGRESS leafindex=98144 done=49072 sup=2112 probes=12180890202 keyhits=33460793559 f128=1 full=0 t=60s
+PROGRESS leafindex=214930 done=107465 sup=3143 probes=18128667201 keyhits=49794669047 f128=1 full=0 t=90s
+PROGRESS leafindex=552048 done=276024 sup=4188 probes=24161048257 keyhits=66351688884 f128=1 full=0 t=120s
+PROGRESS leafindex=666478 done=333239 sup=5218 probes=30102362301 keyhits=82667827735 f128=1 full=0 t=150s
+F128 full=1 bad=0 U=[2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199, 211, 223, 227, 229, 233, 239, 241, 251, 269, 277, 281, 313, 317, 5282143, 43419059]
+PROGRESS leafindex=1071428 done=535714 sup=6417 probes=37026062711 keyhits=101670550882 f128=2 full=1 t=180s
+PROGRESS leafindex=2470006 done=1235003 sup=7615 probes=43960428013 keyhits=120669255165 f128=2 full=1 t=210s
+PROGRESS leafindex=2851732 done=1425866 sup=8832 probes=50988030070 keyhits=139959686562 f128=2 full=1 t=240s
+PROGRESS leafindex=4213684 done=2106842 sup=10038 probes=57967651489 keyhits=159083014737 f128=2 full=1 t=270s
+PROGRESS leafindex=8271764 done=4135882 sup=11206 probes=64762676867 keyhits=177620266748 f128=2 full=1 t=300s
+PROGRESS leafindex=8652958 done=4326479 sup=12405 probes=71687716372 keyhits=196629490710 f128=2 full=1 t=330s
+PROGRESS leafindex=13164780 done=6582390 sup=13577 probes=78512443115 keyhits=215232487012 f128=2 full=1 t=360s
+PROGRESS leafindex=20988060 done=10494030 sup=14692 probes=85041885804 keyhits=232961784019 f128=2 full=1 t=390s
+PROGRESS leafindex=22411936 done=11205968 sup=15877 probes=91903180618 keyhits=251757965235 f128=2 full=1 t=420s
+F128 full=0 bad=2 U=[2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167, 173, 179, 181, 191, 193, 197, 199, 211, 223, 227, 229, 233, 251, 257, 263, 269, 271, 277, 281, 283, 38792707, 56663507]
+PROGRESS leafindex=33297104 done=16648552 sup=16946 probes=98201116015 keyhits=268755726950 f128=3 full=1 t=450s
+PROGRESS leafindex=46245888 done=23122944 sup=18118 probes=105085688258 keyhits=287363585455 f128=3 full=1 t=480s
+PROGRESS leafindex=67504220 done=33752110 sup=19208 probes=111598777803 keyhits=304726174440 f128=3 full=1 t=510s
+PROGRESS leafindex=85617264 done=42808632 sup=20269 probes=117870568129 keyhits=321571026279 f128=3 full=1 t=540s
+PROGRESS leafindex=121187164 done=60593582 sup=21186 probes=123488669230 keyhits=336192702330 f128=3 full=1 t=570s
+PROGRESS leafindex=143138572 done=71569286 sup=22156 probes=129249741841 keyhits=351593483524 f128=3 full=1 t=600s
+PROGRESS leafindex=220751090 done=110375545 sup=22935 probes=134343702860 keyhits=364052490708 f128=3 full=1 t=630s
+PROGRESS leafindex=234344448 done=117172224 sup=23946 probes=140331280446 keyhits=380143844441 f128=3 full=1 t=660s
+PROGRESS leafindex=405802644 done=202901322 sup=24615 probes=145334554287 keyhits=390900170247 f128=3 full=1 t=690s
+PROGRESS leafindex=764327936 done=382163968 sup=24939 probes=149205256977 keyhits=396195717760 f128=3 full=1 t=720s
+  naive-only: passB(coords 79..179)=0 selftest_mismatch=0
+DONE mode=search X=100000000 shard=1/2 start=0 leaves(W)=827348669 processed=413674334 supercriticalW=24939 probes(W,u)=149484469412 keyhits=396204434298 f128=3 full=1 supports=0 maxWnext=2381 t=723s

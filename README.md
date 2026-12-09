@@ -1,6 +1,6 @@
 # On the equation n″ = n and Erdős Problem #307
 
-**Version 1.77.7 · 9 December 2026** · Erdős #307 is **open**; this repository holds the paper, its Lean formalization, and every program behind its numbers.
+**Version 1.77.8 · 9 December 2026** · Erdős #307 is **open**; this repository holds the paper, its Lean formalization, and every program behind its numbers.
 
 **Author:** Vico Bonfioli — <vicobonfioli@gmail.com>
 
@@ -146,6 +146,9 @@ the Ufnarovski–Åhlander / Kovič `n″ = n` literature in both directions.
 - **Four primes on one side** (v1.77.7): then `|P ∪ Q| ≥ 66`. Computer-assisted, not formalised.
 - **Correction** (v1.77.7): the floating-point windows of one step of the level-60 computation were incomplete on some
   bases; they were recomputed exactly and searched again, with no solution. The bound 61 is unchanged.
+- **Two level-61 results** (v1.77.8, computer-assisted, not formalised): no solution with `|P ∪ Q| = 61` has largest prime
+  `≤ 10^8`; and none contains every prime up to 139 while omitting 149. With J. A. Royce's claim for the least omitted prime
+  up to 139 (not reproved here), every 61-prime solution would contain 149. Level 61 is not closed. Code: `code/level61b/`.
 - **Three independent blocks on the existence route**, no two the same obstruction: the construction
   has zero free slots (`∏Q = a′` exactly); no purely algebraic argument can work (it would refute
   `thm:ff`); and a large family of sequences does not help, since the union stays logarithmically thin.
@@ -187,7 +190,7 @@ LICENSE        licence for the repository
 .gitignore     excludes private/, which never ships
 
 paper/   erdos307-core.pdf       — the paper (34 pp; the results)
-         erdos307-computational.pdf — the computational companion (36 pp; certificate, split sieve, pair sector)
+         erdos307-computational.pdf — the computational companion (39 pp; certificate, split sieve, pair sector)
          erdos307-obstructions.pdf  — the obstructions companion (37 pp; places, potentials, two closures)
          erdos307-analytic.pdf      — the analytic companion (48 pp; density theorem, square sieve)
          erdos307.tex            — the single source both are generated from
