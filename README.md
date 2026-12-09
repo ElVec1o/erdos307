@@ -194,7 +194,7 @@ LICENSE        licence for the repository
 .gitignore     excludes private/, which never ships
 
 paper/   erdos307-core.pdf       — the paper (34 pp; the results)
-         erdos307-computational.pdf — the computational companion (39 pp; certificate, split sieve, pair sector)
+         erdos307-computational.pdf — the computational companion (40 pp; certificate, split sieve, pair sector)
          erdos307-obstructions.pdf  — the obstructions companion (37 pp; places, potentials, two closures)
          erdos307-analytic.pdf      — the analytic companion (48 pp; density theorem, square sieve)
          erdos307.tex            — the single source both are generated from
