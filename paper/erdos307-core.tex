@@ -31,7 +31,7 @@
        on products of prime--reciprocal sums}
 \author{Vico Bonfioli\thanks{\texttt{vicobonfioli@gmail.com}.
   See the acknowledgments for a candid note on the use of AI assistance in this work.}}
-\date{Version 1.78.0\quad 11 December 2026}
+\date{Version 1.78.1\quad 12 December 2026}
 
 \externaldocument[A-]{erdos307-computational}
 \externaldocument[B-]{erdos307-obstructions}
@@ -655,7 +655,7 @@ pins all but the top few elements of a support, leaving a bounded search. It doe
 pinning weakens as the level rises: a prime $p$ is forced into a $k$--element support exactly when
 $1/p>T_{k+1}-2$, which forces $39$ primes at level $59$, $27$ at level $60$ and only $21$
 \textup{(}all $p\le73$\textup{)} at level $61$, leaving $40$ of the $61$ elements unconstrained by
-mass. The bound of Corollary~\ref{cor:maxbound} comes from the square conditions, not from the mass,
+mass (a computer--assisted branch analysis, Corollary~\ref{A-cor:l61n167}, forces the $39$ primes up to $167$). The bound of Corollary~\ref{cor:maxbound} comes from the square conditions, not from the mass,
 and this is why: past level $59$ the mass condition, once met, constrains nothing further.
 Consistency check: at the base of the first $58$ primes the mass regime gives $q\le793.67\ldots$,
 while \texttt{Erdos307.elt\_le\_795} bounds the elements of a $59$--element support by $795$ through

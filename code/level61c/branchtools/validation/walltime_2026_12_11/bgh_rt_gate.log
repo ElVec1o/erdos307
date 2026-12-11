@@ -1,0 +1,6 @@
+bgh_rt.gp gate, 2026-12-11 (walltime seat), nice 19, load ~33 on 10 cores
+A) first 6000 lines of branch167/wit_deep_survivors.txt, LIMMAX 10^8: bgh.gp NB 3000: 46 s GP time; bgh_rt.gp NB 3000: 6 s; NB 6000: 5 s; CERT and OPEN files byte-identical (1527 certs, 4473 open)
+B) first 30000 lines, LIMMAX 10^9, bgh_rt.gp NB 30000: DONE cores 30000 killed 9841 open 20159 LIMMAX 1000000000 time 161s; peak RSS 390 MB
+   CERT = first 9841 lines of branch167/bg/cert.txt, OPEN = first 20159 lines of branch167/bg_survivors.txt (cmp: identical)
+   production bgh.gp on 60000 lines: 3611-3877 s per part (logs/bg.log of branch167), i.e. about 1800 s per 30000: ratio about 11x
+sha256 bgh_rt.gp: bfac5fbb59f5bfef77e9fa7dcc5ba3e220bb26feab6358c24be3418d18d8c308

@@ -80,6 +80,12 @@ import Erdos307.SplitSieve
 import Erdos307.Pratt
 import Erdos307.PrattN10
 import Erdos307.PPNInherit
+import Erdos307.L61Nec
+import Erdos307.L61Assembly
+import Erdos307.OneModFour
+import Erdos307.L61Root
+import Erdos307.L61Cores
+import Erdos307.ThreePrimes
 
 /-! # Axiom audit for the whole development
 
@@ -578,3 +584,32 @@ open Erdos307
 #print axioms Erdos307.tail_legendre
 #print axioms Erdos307.tail_of_survivors
 #print axioms Erdos307.same_side_delta_pos
+#print axioms Erdos307.l61nec_M
+#print axioms Erdos307.l61nec_Q
+#print axioms Erdos307.l61nec_L
+#print axioms Erdos307.l61nec_P
+#print axioms Erdos307.small_omission_height
+#print axioms Erdos307.cor_l61n163_of
+#print axioms Erdos307.l61n163_of
+#print axioms Erdos307.one_mod_four
+#print axioms Erdos307.one_mod_four_solution
+#print axioms Erdos307.two_tail_mod4
+#print axioms Erdos307.l61root_squares
+#print axioms Erdos307.l61root_odd
+#print axioms Erdos307.l61root_coprime
+#print axioms Erdos307.l61root_y_lt
+#print axioms Erdos307.no_tail_of_roots
+#print axioms Erdos307.l61cf_a
+#print axioms Erdos307.l61cf_b
+#print axioms Erdos307.l61cf_b_pos
+#print axioms Erdos307.coreid_coprime
+#print axioms Erdos307.coreid_sigma
+#print axioms Erdos307.coreid_lt
+#print axioms Erdos307.coreid_card
+#print axioms Erdos307.coreforced
+#print axioms Erdos307.coremass
+#print axioms Erdos307.corelarge
+#print axioms Erdos307.coreforcedr
+#print axioms Erdos307.coreforcedr_window
+#print axioms Erdos307.mass_le_tbl
+#print axioms Erdos307.three_primes_209

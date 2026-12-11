@@ -1,0 +1,791 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage[expansion=false]{microtype}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\FF}{\mathbb{F}}
+
+\title{Every $61$--prime solution of Erd\H{o}s Problem~\#307 contains every prime up to $167$}
+\author{Vico Bonfioli\thanks{\texttt{vicobonfioli@gmail.com}.
+  See the acknowledgments for a candid note on the use of AI assistance in this work.}}
+\date{12 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Erd\H{o}s Problem~\#307 asks whether there are finite sets $P,Q$ of primes such that
+the product of $\sum_{p\in P}1/p$ and $\sum_{q\in Q}1/q$ equals $1$; equivalently, whether the arithmetic
+derivative has a two--cycle. Any solution has $|P\cup Q|\ge61$, and $61$ is the first open level. We
+prove three computer--assisted statements about solutions with $|P\cup Q|=61$. First, no such solution
+has its largest prime at most $10^{8}$. Second, every such solution contains every prime up to $167$;
+the proof branches on the least omitted prime, disposes of most of the $60$--prime cores of each branch by
+quadratic--residue witnesses (Jacobi symbols, prime witnesses below $10^{9}$ found by batch gcd) and by a
+deterministic root search whose large prime factors carry independently checked primality certificates, and searches the tails of the remaining cores exhaustively,
+below $2\times10^{12}$ by a residue wheel and above by a meet--in--the--middle over the subsets of the core.
+Third, if the two largest primes lie on opposite sides, then $\max(u,v)\le12.67\,W/\Delta_0$, where $W$ is
+the product of the other $59$ primes and $\Delta_0=\sqrt{S(W)^2-4}$. Along the way we record a law modulo
+$4$ for the primes $\equiv1\pmod4$ of a solution, by which $18{,}520$ of the $49{,}961$ supports of
+$59$ primes with reciprocal sum above $2$ admit no completion by two further primes. Level $61$ is not
+closed. All proofs, programs and logs are public; the computations have not been refereed.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Let $P,Q$ be finite, nonempty sets of primes. Erd\H{o}s Problem~\#307 \cite{ErdosProblems307},
+which goes back to Barbeau's problem \#477 \cite{Barbeau1976} and is listed in Erd\H{o}s--Graham
+\cite{ErdosGraham1980}, asks whether
+\begin{equation}\label{eq:307}
+\Bigl(\sum_{p\in P}\frac1p\Bigr)\Bigl(\sum_{q\in Q}\frac1q\Bigr)=1
+\end{equation}
+has a solution. No solution is known. The \emph{arithmetic derivative} is the map $n\mapsto n'$ with
+$p'=1$ for primes $p$ and $(mn)'=m'n+mn'$; for squarefree $n$ it is $n'=n\sum_{p\mid n}1/p$. Writing
+$a=\prod P$ and $b=\prod Q$, \eqref{eq:307} holds if and only if $a'=b$ and $b'=a$ with $a\ne b$, that
+is, iff $n\mapsto n'$ has a two--cycle \cite[Thm.~3.2]{Bonfioli2026}. That two--cycles of the derivative
+have squarefree members with disjoint supports, and the resulting equivalence with \eqref{eq:307}, is in
+Ufnarovski--\AA hlander \cite{UfnarovskiAhlander2003}, whose Conjecture~4 is the statement that
+\eqref{eq:307} has no solution in distinct primes.
+
+\paragraph{The size of a solution.}
+Put $U=P\cup Q$ and $S(X)=\sum_{p\in X}1/p$ for a finite set $X$ of primes. Since the two factors of
+\eqref{eq:307} have product $1$ and neither equals $1$, their sum exceeds $2$, and since $P\cap Q=\varnothing$
+\cite[Thm.~2.3]{Bonfioli2026} this sum is $S(U)$. The reciprocals of the first $59$ primes sum to
+$2.00235\ldots$, which gives $|U|\ge59$ (Rosen \cite{MO320838}). In \cite{Bonfioli2026} the levels $59$ and $60$ are
+closed by finite computations, so that
+\begin{equation}\label{eq:barrier}
+|P\cup Q|\ge61\qquad\text{for every solution}
+\end{equation}
+\cite[Prop.~4.5 and Prop.~5.9]{Bonfioli2026}. The steps up to $|U|\ge60$ are formalised there in Lean~4 on the three
+standard axioms; the step to $61$ is formalised only in part. Qiao \cite{Qiao2026} gives a Lean~4
+development of \eqref{eq:barrier} whose author states that its main theorems use only the standard
+axioms; it reuses part of the library of \cite{Bonfioli2026} and treats the level--$60$ single--tail
+families by a different argument. We have read its statements and searched its sources but have not compiled it.
+Level $61$ is therefore the first open level, and this paper is about it.
+
+\paragraph{Results.}
+Throughout, a \emph{$61$--prime solution} is a solution of \eqref{eq:307} with $|U|=61$. Our main result
+is the following.
+
+\begin{theorem}\label{thm:main}
+Every $61$--prime solution of \eqref{eq:307} contains every prime up to $167$ in $P\cup Q$.
+\end{theorem}
+
+The proof is computer--assisted (Section~\ref{sec:branches}). The mass condition $S(U)>2$ alone forces
+every prime up to $73$ into $U$; Theorem~\ref{thm:main} raises this to $167$, that is, to $39$ of the $61$ primes. Two further statements
+are used in the proof or are of independent interest.
+
+\begin{theorem}\label{thm:height}
+No $61$--prime solution has $\max(P\cup Q)\le10^{8}$.
+\end{theorem}
+
+\begin{theorem}\label{thm:cf}
+Let $(P,Q)$ be a $61$--prime solution, let $u,v$ be the two largest primes of $U$, and let $W=U\setminus\{u,v\}$
+with $S(W)>2$. If $u$ and $v$ lie on opposite sides, then
+\[
+\max(u,v)\le12.67\,\frac{W}{\Delta_0},\qquad \Delta_0=\sqrt{S(W)^{2}-4},
+\]
+where $W$ also denotes the product of its primes.
+\end{theorem}
+
+Theorem~\ref{thm:height} is proved in Section~\ref{sec:height}, Theorem~\ref{thm:cf} in Section~\ref{sec:cf}.
+Both are computer--assisted; the second has a short computer part. In Section~\ref{sec:modfour} we
+record a law modulo $4$ (Proposition~\ref{prop:onemodfour}): when one member of a two--cycle is even,
+the number of primes $\equiv1\pmod4$ in $U$ is $\equiv2\pmod4$. Applied to the $49{,}961$ supports of
+$59$ primes with $S>2$ that occur in the proof of Theorem~\ref{thm:height}, it shows that $18{,}520$ of
+them have no completion to a solution by two further primes, at any height (Proposition~\ref{prop:twotail}).
+
+None of these statements closes level $61$. The branches of Section~\ref{sec:branches} whose least
+omitted prime exceeds $167$ are not treated, and their number of cores grows quickly with the branch prime.
+
+\paragraph{Origin and status.}
+The results are extracted from \cite[Subsection~5.2]{Bonfioli2026} (version 1.78.1), where they appear
+with their history and with further level--$61$ statements not repeated here (a family of excluded cores
+after a reduction of Bado, and a slice of the split $11+50$). We have tried to make the present account
+self--contained: every lemma used by the computations is proved here, except the rigidity lemma
+and the bound \eqref{eq:barrier}, for which we refer to \cite{Bonfioli2026}. The computations are
+described in enough detail to be re--implemented; the programs, their logs and the certificates are
+public (Section~\ref{sec:data}). We are explicit about which parts rest on a single implementation
+(Section~\ref{sec:checks}). Related work, in particular the earlier statement of Royce for the primes up
+to $139$, is discussed in Section~\ref{sec:related}.
+
+\paragraph{Notation.}
+For a finite set $X$ of primes we write $X$ also for the product of its elements, $S(X)=\sum_{p\in X}1/p$,
+and $F(X)=X'=\sum_{p\in X}X/p=X\,S(X)$. For a squarefree integer $n$, $\sigma(n)=n'/n=\sum_{p\mid n}1/p$.
+$T_k$ is the sum of the reciprocals of the first $k$ primes; $T_{59}=2.00235\ldots$, $T_{61}=2.00944\ldots$.
+$(x\mid n)$ is the Jacobi symbol. For a solution, $a=\prod P$, $b=\prod Q$, $N=ab$.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Rigidity}
+For a finite set $X$ of primes the fraction $S(X)=F(X)/X$ is in lowest terms: modulo $p\in X$ every term
+of $F(X)$ but $X/p$ vanishes, and $X/p\not\equiv0$. From this \cite[Lemma~2.1, Thm.~2.3]{Bonfioli2026}:
+in a solution of \eqref{eq:307}, $F(P)=\prod Q$, $F(Q)=\prod P$ and $P\cap Q=\varnothing$. In particular
+$a'=b$, $b'=a$, $\gcd(a,b)=1$, and $\gcd(n,n')=1$ for every squarefree $n$. We use these facts freely.
+
+\subsection{\texorpdfstring{Necessary conditions at level $61$}{Necessary conditions at level 61}}
+
+\begin{lemma}[Necessary conditions]\label{lem:nec}
+Let $(a,b)$ be a $61$--prime solution, $U=P\cup Q$, $N=ab$. Then
+\begin{enumerate}[label=\textup{(\Alph*)}]
+\item[\textup{(M)}] $S(U)>2$;
+\item[\textup{(Q)}] $N'+2N=(a+b)^{2}$ and $N'-2N=(a-b)^{2}$;
+\item[\textup{(L)}] for every odd $\ell\in U$, $\bigl(N/\ell\mid\ell\bigr)=+1$;
+\item[\textup{(P)}] every prime $\ell\le73$ lies in $U$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(M) Put $s=\sigma(a)$, $t=\sigma(b)$. Then $st=1$, $s\ne1$ (a prime--reciprocal sum is a fraction in
+lowest terms with denominator $>1$), so $S(U)=s+t=s+1/s>2$.
+(Q) $N'=a'b+ab'=b^{2}+a^{2}$.
+(L) Let $\ell\mid a$. Every term $N/p$ of $N'$ with $p\ne\ell$ is divisible by $\ell$, so
+$N'\equiv N/\ell\pmod\ell$; also $N'=a^{2}+b^{2}\equiv b^{2}\pmod\ell$, and $\ell\nmid b$. Hence $N/\ell$ is a
+nonzero square modulo $\ell$. The case $\ell\mid b$ is symmetric.
+(P) The largest reciprocal sum of $61$ primes omitting a given prime $\ell$ is $T_{62}-1/\ell$, and
+$T_{62}-1/73=1.99915\ldots<2$; for $\ell<73$ the sum is smaller still. Apply (M).
+\end{proof}
+
+Condition (L) at all odd primes of $U$ is a system of linear equations over $\FF_2$ in the support. Write
+$\epsilon_p(\ell)\in\FF_2$ for the bit with $(-1)^{\epsilon_p(\ell)}=(p\mid\ell)$, for a prime $p$ and an odd prime $\ell\ne p$. Then
+(L) at $\ell$ reads $\sum_{p\in U\setminus\{\ell\}}\epsilon_p(\ell)=0$. This reading of (L) on a whole support
+is due to Phillips \cite{Phillips2026} and Royce \cite{Royce2026}.
+
+\subsection{Cores and tails}
+
+Let $(a,b)$ be a $61$--prime solution, $y=\max U$ and $M=U\setminus\{y\}$, a set of $60$ primes that we call the
+\emph{core}. As $N=My$ and $N'=F(M)y+M$, condition (Q) becomes
+\begin{equation}\label{eq:twosquares}
+(a+b)^{2}=yA+M,\qquad (a-b)^{2}=yB+M,\qquad A=F(M)+2M,\ \ B=F(M)-2M .
+\end{equation}
+By (M), $S(M)+1/y>2$. Hence if $S(M)\le2$ then $y<1/(2-S(M))$, and the tail is bounded by mass; if
+$S(M)>2$ mass gives no bound on $y$, and these are the cores the computation must treat.
+
+\begin{lemma}\label{lem:AB}
+Let $M$ be a core with $S(M)>2$ containing every prime up to $73$. Then $B>0$, $A>4M$, and $A$ and $B$
+are odd and coprime to $M$.
+\end{lemma}
+\begin{proof}
+$F(M)=M\,S(M)>2M$ gives $B>0$ and $A=B+4M>4M$. Modulo any $p\in M$, $A\equiv B\equiv F(M)\equiv M/p\not\equiv0$.
+In particular $2\in M$, the term $M/2$ of $F(M)$ is odd and every other term is even, so $F(M)$ is odd and so are
+$A$ and $B$.
+\end{proof}
+
+\begin{lemma}[Witnesses]\label{lem:witness}
+Let $M$ be as in Lemma~\textup{\ref{lem:AB}}. If some prime $w$ dividing $A$ or $B$ has $(M\mid w)=-1$,
+then no prime $y$ completes $M$ to a $61$--prime solution. This is the case in particular if
+$(M\mid A)=-1$; and $(M\mid A)=(M\mid B)$.
+\end{lemma}
+\begin{proof}
+If $w\mid A$, then by \eqref{eq:twosquares} $(a+b)^{2}\equiv M\pmod w$, and $w\nmid M$ by Lemma~\ref{lem:AB},
+so $M$ is a nonzero square modulo $w$; the case $w\mid B$ is the same with $a-b$. If $(M\mid A)=-1$, some prime
+dividing $A$ to an odd power has $(M\mid w)=-1$. Finally $A-B=4M$, and $n\mapsto(M\mid n)$ on odd $n>0$ coprime
+to $M$ depends only on $n$ modulo $4M$ (for odd $M$ this is reciprocity; here $M=2M_1$ with
+$M_1$ odd, and the symbol is the product of $(2\mid n)$, which depends on $n\bmod 8$, and $(M_1\mid n)$,
+which depends on $n\bmod 4M_1$). Hence $(M\mid A)=(M\mid B)$.
+\end{proof}
+
+A witness kills a core for \emph{every} tail $y$, with no search over $y$. Witnesses of this kind are used
+by Royce \cite{Royce2026}; at level $60$ the same test is used in the proof of \cite[Prop.~5.9]{Bonfioli2026}.
+
+\section{\texorpdfstring{The law modulo $4$ and two--tail supports}{The law modulo 4 and two-tail supports}}\label{sec:modfour}
+
+\begin{proposition}[A law modulo $4$]\label{prop:onemodfour}
+Let $N$ be an even squarefree integer such that $N'+2N$ is a perfect square. Then the number of primes
+$p\mid N$ with $p\equiv1\pmod4$ is $\equiv2\pmod4$. In particular, if $(a,b)$ is a two--cycle of the
+derivative with one member even, the number of primes $\equiv1\pmod4$ in $P\cup Q$ is $\equiv2\pmod4$.
+\end{proposition}
+\begin{proof}
+Write $N=2M$, let $w=\omega(M)$, and let $t$ be the number of primes of $M$ that are $\equiv3\pmod4$. Put
+$s^{2}=N'+2N=M+2M'+4M$. Since $M$ is odd and squarefree and $r^{-1}\equiv r\pmod8$ for odd $r$, we have
+$M'\equiv M\sum_{r\mid M}r\pmod8$. For a prime $r\mid M$, $N'\equiv N/r\pmod r$ and $r\mid N$, so
+$s^{2}\equiv N/r\not\equiv0\pmod r$ and $\bigl(\tfrac{2M/r}{r}\bigr)=1$. Multiplying over $r$ and using
+quadratic reciprocity,
+\[
+\Bigl(\frac2M\Bigr)=(-1)^{\binom t2}.
+\]
+Next, $M'$ is a sum of $w$ odd numbers, so $M'\equiv w\pmod2$ and $s$ is odd. Hence $s^{2}\equiv1\pmod8$ and
+$M+2M'\equiv1-4M\equiv5\pmod8$, that is, $M(1+2\sum r)\equiv5\pmod8$. As $\sum r\equiv w+2t\pmod4$, this gives
+$M\equiv5(1+2w+4t)\pmod8$. Reducing modulo $4$ and comparing with $M\equiv(-1)^{t}\pmod4$ gives $t\equiv w\pmod2$.
+Then $M\bmod8$ is $5,3,1,7$ according as $w\equiv0,1,2,3\pmod4$, so $\bigl(\tfrac2M\bigr)=-1,-1,1,1$, and
+$(-1)^{\binom t2}$ with $t\equiv w\pmod2$ forces $t\equiv w-2\pmod4$ in all four cases. Thus $w-t$, the number of
+primes $\equiv1\pmod4$, is $\equiv2\pmod4$. For a two--cycle, $N'+2N=(a+b)^{2}$ by Lemma~\ref{lem:nec}(Q).
+\end{proof}
+
+Call a set $W$ of $59$ primes, each at most $10^{8}$ and including every prime up to $73$, a \emph{family} if
+$S(W)>2$. These are the supports on which a $61$--prime solution $U=W\cup\{u,v\}$ with $u<v$ the two largest
+primes leaves both $u$ and $v$ unbounded by mass. The enumeration of Section~\ref{sec:height} finds exactly
+$49{,}961$ families. (This number coincides with the number of admissible $59$--prime supports in the closure
+of level $59$ \cite[Prop.~4.5]{Bonfioli2026}: a $59$--set with $S>2$ is the same object.)
+
+\begin{proposition}[Two--tail supports]\label{prop:twotail}
+Let $t_W$ be the number of primes $\equiv3\pmod4$ in a family $W$. The $18{,}520$ families with $t_W\equiv3\pmod4$
+admit no completion $U=W\cup\{u,v\}$ to a $61$--prime solution, for any $u,v$. In the others the classes of
+$u,v$ modulo $4$ are fixed: both $\equiv3$ if $t_W\equiv0$ \textup{(}$12{,}276$ families\textup{)}, one of each if
+$t_W\equiv1$ \textup{(}$6{,}466$\textup{)}, both $\equiv1$ if $t_W\equiv2$ \textup{(}$12{,}699$\textup{)}.
+\end{proposition}
+\begin{proof}
+Every family contains $2$, so $N=\prod U$ is even and Proposition~\ref{prop:onemodfour} applies: among the $60$ odd
+primes of $U$ the number $\equiv1\pmod4$ is $\equiv2\pmod4$, so the number $\equiv3\pmod4$ is
+$\equiv60-2\equiv2\pmod4$. With $e\in\{0,1,2\}$ the number of $u,v$ that are $\equiv3\pmod4$, $t_W+e\equiv2\pmod4$.
+For $t_W\equiv3$ no $e$ works; the other cases read off. The counts are those of the program \texttt{e5.gp}
+(Section~\ref{sec:data}), which checks the mass of each family in rational arithmetic and recovers the
+total $49{,}961$; $18{,}520+12{,}276+6{,}466+12{,}699=49{,}961$.
+\end{proof}
+
+So $37\%$ of the families are removed from any search for two large tails, at every height. For the
+remaining $31{,}441$ this fixes a class modulo $4$ for each tail; it changes the cost of a search by a
+constant factor only.
+
+\section{A height bound}\label{sec:height}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:height}} \textup{(computer--assisted)}]
+Suppose $U$ is a $61$--prime solution with $\max U\le10^{8}$, and write $U=W\cup\{u,v\}$ with $u<v$ the two
+largest primes. By (P), $W$ contains every prime up to $73$.
+
+\emph{Enumeration.} The program \texttt{l61v3.rs} lists every $59$--set $W$ of primes at most $10^{8}$ that contains
+the primes up to $73$ and can be completed by two larger primes at most $10^{8}$ to a set of mass above $2$. A
+branch of the search is dropped only when it is certified to stay below $2$; reciprocals are represented as
+$\lfloor2^{100}/p\rfloor$ with the rounding error accounted for, and no floating point enters any decision. There are
+$827{,}348{,}669$ such $W$; of these, $49{,}961$ have $S(W)>2$ (the families of Section~\ref{sec:modfour}), so
+that $u$ and $v$ are not bounded by mass.
+
+\emph{The $\FF_2$ join.} Let $r(p)\in\FF_2^{128}$ be the vector whose $c$-th coordinate is $\epsilon_{p}(\ell_c)$,
+$\ell_c$ the $c$-th odd prime, so that (L) at an odd $\ell_c\in U$ says that the $c$-th coordinate of
+$\sum_{p\in U}r(p)$ vanishes. For fixed $W$ the pair $(u,v)$ must therefore satisfy
+\[
+r(u)+r(v)=\mathrm{syn}(W)\qquad\text{on the coordinates of the odd primes of }W,
+\]
+where $\mathrm{syn}(W)$ is the sum of $r(p)$ over $p\in W$ (at the coordinate of $p$ itself the bit of $p$ is taken
+to be $0$). The candidates are found by a hash join on the $20$ coordinates of the odd primes up to $73$, which are
+common to every $W$: for each $W$ and each admissible $u$ one looks up the $v$ with the required $20$ bits. The cost is
+the number of pairs $(W,u)$, $2.99\times10^{11}$, and not the number of supports. Every pair that matches on all
+coordinates of $W$ is then tested by Euler's criterion at all $60$ odd primes of $U$, that is, (L) in full.
+
+\emph{Result.} Exactly one support passes (L) at all $60$ odd primes: the primes up to $281$ except
+$257,263,271$, together with $313$, $317$, $5{,}282{,}143$ and $43{,}419{,}059$. It has mass above $2$, but for it
+$N'\pm2N\equiv3\pmod8$, so neither is a square, contrary to (Q). The run was split in two shards; both finished.
+\end{proof}
+
+\emph{Remarks.} Mass and (L) alone do not empty the range $\max U\le10^{8}$; the one surviving support is removed only
+by (Q). Lemma~\ref{lem:nec} uses only $|U|=61$, so the proof does not use \eqref{eq:barrier}. Phillips
+\cite{Phillips2026} states that every solution, of any size, has largest prime at least $577$; Theorem~\ref{thm:height}
+concerns $|U|=61$ only. The checks of this computation are listed in Section~\ref{sec:checks}.
+
+\begin{corollary}\label{cor:nearcores}
+Let $M$ be a core of a $61$--prime solution with $S(M)\le2-10^{-8}$. Then no tail $y$ exists.
+\end{corollary}
+\begin{proof}
+By (M), $1/y>2-S(M)\ge10^{-8}$, so $\max U=y<10^{8}$, against Theorem~\ref{thm:height}.
+\end{proof}
+
+\section{The branches by least omitted prime}\label{sec:branches}
+
+\subsection{The scheme}
+Let $U$ be a $61$--prime solution and let $h$ be the least prime not in $U$. By (P), $h\ge79$. The \emph{branch}
+$h$ consists of the solutions whose least omitted prime is $h$, that is, $U$ contains every prime below $h$ and omits $h$.
+Within a branch, $U=M\cup\{y\}$ with $y=\max U$ and $M$ a core containing every prime below $h$ and omitting $h$.
+For each $h$ in turn we show that the branch is empty, in the following steps. The branching on the least omitted
+prime, the reduction to a core and a tail, and the Jacobi witness are Royce's \cite{Royce2026}.
+
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em]
+\item \emph{Enumeration.} List the cores of the branch with $S(M)>2-10^{-8}$. Those with $S(M)\le2-10^{-8}$
+are excluded by Corollary~\ref{cor:nearcores}. The \emph{near} cores, $2-10^{-8}<S(M)\le2$, have a bounded tail
+$y<1/(2-S(M))$ and are passed to the wheel of step~(iii) with that bound. The cores with $S(M)>2$ go on to step (ii).
+\item \emph{Witnesses below $10^{6}$.} Apply Lemma~\ref{lem:witness} with the Jacobi symbol $(M\mid A)$, with
+the prime factors of $AB$ below $10^{6}$, and with the Jacobi symbol of the cofactor left after removing them.
+\item[\textup{(ii$'$)}] \emph{Witnesses up to $10^{9}$ by batch gcd.} Apply Lemma~\ref{lem:witness} with the
+primes $w\in(10^{6},10^{9}]$ dividing $A$ or $B$.
+\item[\textup{(ii$''$)}] \emph{Root search.} Close the cores for which $A$ or $B$ can be completely factored,
+by Lemma~\ref{lem:root} below.
+\item \emph{Small tails.} For the cores still open, test every $y\le2\times10^{12}$ in the admissible residue
+classes (Lemma~\ref{lem:wheel}).
+\item \emph{Large tails.} For the cores still open and $y>2\times10^{12}$, enumerate the possible sides
+$Z\subset M$ not containing $y$ (Lemma~\ref{lem:mitm}).
+\end{enumerate}
+Steps (ii$'$) and (ii$''$) were added after the branches $149$ and $151$ had been computed without them, and
+step (ii$'$) was not run for $h=157$; the outcome of each step in each branch is in Table~\ref{tab:branches}.
+
+\subsection{The root search}
+
+\begin{lemma}[Root search]\label{lem:root}
+Let $M$ be a core with $S(M)>2$ that contains every prime up to $73$, and let $y>\max M$ be a prime such that
+$M\cup\{y\}$ supports a $61$--prime solution $(a,b)$. Put $s=a+b$ and $t=|a-b|$. Then $0<y<M$, and
+\[
+s^{2}=yA+M,\qquad t^{2}=yB+M,
+\]
+with $A,B$ as in Lemma~\textup{\ref{lem:AB}}. Hence $s$ is a square root of $M$ modulo $A$ with $0<s<A/2+1$, and $t$ is a
+square root of $M$ modulo $B$ with $0<t\le\sqrt{BM+M}$. In particular, once $A$ is completely factored, every tail
+$y$ of $M$ is one of the at most $2^{\omega(A)}$ numbers $(s^{2}-M)/A$ with $s$ as stated; once $B$ is completely
+factored, $y$ is one of the numbers $(t^{2}-M)/B$ with $t=r+kB\le\sqrt{BM+M}$, $r$ a square root of $M$ modulo $B$ and
+$k\ge0$.
+\end{lemma}
+\begin{proof}
+The two equations are \eqref{eq:twosquares}. By Lemma~\ref{lem:AB}, $A>4M$, $B>0$, and $A,B$ are odd and coprime to
+$M$. Name the members so that $y\mid a$, and write $a=gy$, $b=h$ with $gh=M$. Then $b'=a$ reads $h'=gy$, so
+\[
+y=\frac{h'}{g}=\frac{h\,\sigma(h)}{g}=\frac{M\,\sigma(h)}{g^{2}} .
+\]
+Here $g\ge2$, since $g=1$ would give $b=a'=1$, and $\sigma(h)=\sigma(b)<S(U)\le T_{61}<2.01$. Hence $y<2.01M/4<M$.
+Then $t^{2}=yB+M<BM+M$, and $s^{2}=yA+M<AM+M<A^{2}/4+A/4<(A/2+1)^{2}$, using $A>4M$. As $0<s<A/2+1\le A$, the integer $s$ is determined by its residue modulo $A$, which is a square root of $M$; since $A$ is odd and
+coprime to $M$, there are at most $2^{\omega(A)}$ such residues, obtained from the roots modulo the prime powers dividing
+$A$ by Hensel lifting and the Chinese remainder theorem. Each gives at most one $y=(s^{2}-M)/A$. Likewise $t\equiv r\pmod B$
+for a square root $r$ of $M$ modulo $B$, and $t\le\sqrt{BM+M}$.
+\end{proof}
+
+\begin{remark}
+The point of Lemma~\ref{lem:root} is that once one of $A$, $B$ is factored, a core is decided for \emph{every} tail,
+without enumerating the $2^{60}$ splits of $M$ into two sides. Whether a complete factorisation is found within a
+reasonable time depends on the core; the computation below uses only trial division and a primality proof of the
+cofactor, so the outcome is deterministic. The bound $y<M$, which is all that is used about the size of the tail,
+comes from $g\ge2$.
+\end{remark}
+
+\subsection{Small and large tails}
+
+\begin{lemma}[Residue conditions on the tail]\label{lem:wheel}
+Let $M$ be as in Lemma~\textup{\ref{lem:AB}} and let $y$ be a tail of $M$. Then $yA+M\equiv1\pmod8$, which fixes the
+class $y_8$ of $y$ modulo $8$, and for every odd $p\in M$,
+\[
+(y\mid p)=\bigl((M/p)\mid p\bigr).
+\]
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:AB}, $A$ is odd and $M=2M_1$ with $M_1$ odd; $yA+M=(a+b)^{2}$ is the square of an odd number
+because $ab$ is even and $\gcd(a,b)=1$, so it is $\equiv1\pmod8$, and $A$ is invertible modulo $8$. The second
+statement is (L) at $\ell=p$, with $N/p=(M/p)\,y$.
+\end{proof}
+
+\begin{lemma}[Conditions on the side without the tail]\label{lem:mitm}
+Let $M$ be a core with $S(M)>2$ and $y$ a tail, and let $Z\subset M$ be the set of primes of the member not
+divisible by $y$; put $x=S(Z)$. Then
+\[
+x\Bigl(S(M)-x+\frac1y\Bigr)=1,
+\]
+so that $x$ is a root of $X^{2}-(S(M)+1/y)X+1$. Moreover, for every odd $p\in M$, with $c=\prod(Z\setminus\{p\})$ and
+$g=\prod(M\setminus Z)$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item if $p\notin Z$, then $\sum_{q\in Z}q^{-1}\equiv0\pmod p$;
+\item if $p\in Z$, then $c\,g'+g^{2}\equiv0\pmod p$.
+\end{enumerate}
+Neither condition involves $y$.
+\end{lemma}
+\begin{proof}
+Let $b=\prod Z$ and $a=gy$. Then $\sigma(b)=x$, $\sigma(a)=S(M)-x+1/y$, and $\sigma(a)\sigma(b)=1$.
+(a) If $p\notin Z$ then $p\mid a=b'=b\sum_{q\in Z}1/q$, and $b$ is invertible modulo $p$.
+(b) If $p\in Z$, write $b=pc$. From $b'=c+pc'=a$ we get $gy\equiv c\pmod p$, and from $a'=g'y+g=b\equiv0\pmod p$ we get
+$g'y\equiv-g$. Multiplying the second by $g$ and substituting the first, $g'c\equiv-g^{2}\pmod p$.
+\end{proof}
+
+As $y$ ranges over $(Y_0,\infty)$ the relevant root ranges over two short intervals,
+\[
+x\in\bigl(r_-(S+1/Y_0),\,r_-(S)\bigr)\quad\text{or}\quad x\in\bigl(r_+(S),\,r_+(S+1/Y_0)\bigr),\qquad S=S(M),
+\]
+where $r_\pm(\tau)=\bigl(\tau\pm\sqrt{\tau^{2}-4}\bigr)/2$; these are the \emph{windows} of $M$. For
+$Y_0=2\times10^{12}$ they are narrow, and the subsets $Z$ of $M$ with $S(Z)$ in a window can be enumerated by a
+meet--in--the--middle join on subset sums. This is the large--tail step.
+
+\subsection{The computation}\label{ssec:computation}
+
+The programs are in \texttt{code/level61c/} of the repository \cite{Bonfioli2026}: shared sources in
+\texttt{branchtools/}, and one folder \texttt{branch}$h$\texttt{/} per branch with its configuration, logs and
+completion check. We describe each step as implemented.
+
+\emph{(i) Enumeration.} For each $h$ the cores containing every prime below $h$ and omitting $h$ with
+$S(M)>2-10^{-8}$ are listed by \texttt{nearh.rs}, a depth--first search over the primes above $h$ in fixed point with
+certified rounding; the cores with $S(M)>2$ are listed again by an independent program, \texttt{wit.rs}, and the two
+counts agree. Every core is certified to lie on its side of $2$ (none is ambiguous). For $79\le h\le103$ there is no
+core with $S(M)>2-10^{-8}$ (and, by \texttt{wit.rs}, none with $S(M)>2$). The largest prime in a core with $S(M)>2$
+is $283$, $293$, $337$, $503$, $577$, $719$, $773$, $1399$, $2161$, $4421$ for $h=107$, $109$, $113$, $127$, $131$,
+$137$, $139$, $151$, $157$, $163$ respectively, and $12619$ for $h=167$; every $59$--set of each of these branches has mass below
+$2-1/12634$ (the largest such mass, for $h=167$, is $2-1/12633.65\ldots$), so no family of Section~\ref{sec:modfour} lies in them.
+
+\emph{Near cores.} The near cores (column ``near'' of Table~\ref{tab:branches}) have $y<9.02\times10^{8}$ for $h=149$,
+$y<1.207\times10^{9}$ for $h=151$, and $y<1.580\times10^{8}$, $3.872\times10^{8}$, $5.768\times10^{8}$,
+$3.433\times10^{9}$, $1.367\times10^{9}$, $2.020\times10^{9}$ for $h=131,137,139,157,163,167$. The wheel of step (iii), run on these cores
+beyond these bounds ($10^{9}$ for $h=149$, $1.3\times10^{9}$ for $h=151$), leaves no candidate; the numbers of
+candidates passing the primes up to $43$ are $21{,}550$, $61{,}828$, $702$, $1{,}756$, $2{,}529$, $166{,}480$,
+$138{,}696$ and $222{,}468$ for $h=149,151,131,137,139,157,163,167$.
+
+\emph{(ii) Witnesses below $10^{6}$} (\texttt{wit\_deep.gp}). For each core with $S(M)>2$, the Jacobi symbol
+$(M\mid A)$ is computed; if it is $+1$, $A$ and $B$ are divided by the primes below $10^{6}$, each prime factor $w$
+is tested for $(M\mid w)=-1$, and so is the Jacobi symbol of each remaining cofactor. In each branch the list of
+cores left was obtained by two routes, with identical results.
+
+\emph{(ii$'$) Batch gcd} (\texttt{bgh.gp}). For a batch of $3000$ cores, the product of the primes in each interval
+of length $10^{7}$ in $(10^{6},10^{9}]$ is reduced modulo the product of the $6000$ numbers $A$, $B$ of the batch and
+then modulo each of them; a gcd then gives the primes of the interval dividing that number (cf.\ \cite{Bernstein2005}).
+The first such prime $w$ with $(M\mid w)=-1$ is recorded with the core and the sign. A separate script,
+\texttt{bg\_chk.gp}, re--checks every certificate from the definitions: $w$ is prime (by trial division),
+$w\mid F(M)\pm2M$ with the recorded sign, $M^{(w-1)/2}\equiv-1\pmod w$; and the certified and the open cores
+together are exactly the input.
+
+\emph{(ii$''$) Root search} (\texttt{rs.gp}). For each core left, $A$ and $B$ are divided by the primes below
+$10^{6}$. If the cofactor of $A$ is $1$ or a prime (proved prime as described below), all
+square roots of $M$ modulo $A$ are formed by Hensel lifting and the Chinese remainder theorem, and for each root
+$s\le\sqrt{AM+M}$ the integer $y=(s^{2}-M)/A$ is tested: is $yB+M$ a square? The same is done from $B$, with the lifts
+$t=r+kB\le\sqrt{BM+M}$. This is done only when there are at most $2\times10^{6}$ candidates. By
+Lemma~\ref{lem:root}, a core is closed for every tail when the factorisation of $A$ or of $B$ is complete and proved
+and no candidate gives two squares. Every other outcome (incomplete factorisation, too many candidates, an error)
+leaves the core open. No timed factoring is used, so the step is deterministic. Each certificate (the factorisation
+and the number of candidates) is re--checked by \texttt{rs\_verify.gp}, which shares no code with the search: it
+verifies that the factors are prime and multiply back, forms the roots by its own Hensel and Chinese--remainder
+steps, and repeats the test of every candidate in $(0,M]$.
+
+\emph{Primality certificates} (\texttt{branchtools/primecert/}). In every root--search certificate the factors are
+primes below $10^{6}$ and exactly one prime cofactor of $91$ to $118$ digits; over $h=127,\dots,167$ there are
+$71{,}332$ such cofactors. Each carries a primality certificate: a chain of elliptic--curve steps
+\cite{AtkinMorain1993} down to a prime below $2^{64}$, whose primality, and that of every factor of at least $2^{32}$
+met on the way, is proved by Lucas steps \cite{Pratt1975}; numbers below $2^{32}$ are proved prime by trial division
+by the primes below $2^{16}$. A Lucas step for $n$ gives the complete factorisation $n-1=\prod r_i^{e_i}$ and a base
+$g$ with $g^{n-1}\equiv1$ and $g^{(n-1)/r_i}\not\equiv1\pmod n$ for every $i$; the $r_i$ are proved in turn. An
+elliptic step from $N$ to $q$ gives $t$, $s$, a curve $Y^{2}=X^{3}+aX+b$ and a point $P$; it is accepted when
+$\gcd(N,6)=1$, $\gcd(4a^{3}+27b^{2},N)=1$, $N+1-t=sq$ with $q>(\lfloor N^{1/4}\rfloor+2)^{2}$, $[s]P\ne O$ and
+$[q][s]P=O$, the point arithmetic being done with affine formulas modulo $N$ in which every inversion must be of a
+unit. If $q$ is prime, then so is $N$: for a prime $\ell\mid N$ with $\ell\le\sqrt N$ the same computation is valid
+modulo $\ell$, so $P$ has order $q$ on the curve over $\FF_\ell$ and $q\le(\sqrt\ell+1)^{2}\le(N^{1/4}+1)^{2}$, a
+contradiction. The certificates were generated with PARI/GP's \texttt{primecert} \cite{PARI}; that program is not
+trusted. They are checked by \texttt{pc\_lib.gp}, which uses only integer and modular arithmetic and calls no
+primality, factoring or modular square--root routine of PARI/GP; \texttt{rs\_verify\_cert.gp} repeats the check of
+\texttt{rs\_verify.gp} with primality taken only from \texttt{pc\_lib.gp}, with its own Euler criterion and
+Tonelli--Shanks step, and trial--divides the $60$ primes of every core. All $71{,}332$ cofactors are proved, and every
+root--search certificate of the branches $127$ to $167$ passes, with no problem reported.
+
+\emph{(iii) Small tails} (\texttt{wheel.rs}, \texttt{wheel\_fast.rs}). For each open core, every $y\le2\times10^{12}$
+with $y\equiv y_8\pmod8$ and with the Legendre symbols of Lemma~\ref{lem:wheel} at the primes up to $43$ is generated,
+and the conditions at the other odd primes of $M$ are tested. The reference program \texttt{wheel.rs} generates the
+candidates by a Chinese--remainder join on the primes up to $43$; \texttt{wheel\_fast.rs} uses a bit sieve over the
+$142{,}560$ admissible classes modulo $8\cdot3\cdot5\cdots23$, with one periodic row of Legendre symbols per prime from
+$29$ to $73$, and produces the same candidates and counters. No candidate passes all of them in any branch.
+
+\emph{(iv) Large tails} (\texttt{mitm.rs}, \texttt{mitm\_fast.rs}). For $y>2\times10^{12}$ the subsets $Z\subset M$
+with $S(Z)$ in a window are enumerated by a meet--in--the--middle join. Reciprocals are $\lfloor2^{62}/p\rfloor$;
+a sum of at most $60$ terms is within $60$ units below its true value, the windows are widened by $64$ units and their
+endpoints computed with integer square roots, so that no floating point enters a decision. Cores sharing their first
+$k$ primes share the subset sums of these primes (the lower halves), which are generated once for all of them: this is
+what makes a branch of $10^{5}$ cores feasible. A pair whose sum lies in a window and passes a fast filter (the
+conditions of Lemma~\ref{lem:mitm} at the primes from $3$ to $31$ and a parity class) is re--identified exactly,
+tested against the exact window, and then against the conditions of Lemma~\ref{lem:mitm} at every prime of $M$. No pair passes all of these in any branch. The fast program keeps the windows,
+the queries and the exact test of the reference program and changes only the order of enumeration and the join:
+half--sums are bucketed by position, each carries its residues at the primes $5$ to $31$ in one machine word, and
+half--sums near a bucket boundary are entered in both buckets, so that every pair within the window width is met. Both
+programs print, per block, the numbers of half--sums and queries, of pairs in a window, of pairs past the filter and
+past the exact window, and a hash; these lines are what the cross--checks of Section~\ref{sec:checks} compare.
+
+\emph{Completion checks.} For each branch a script (\texttt{verify.sh}; \texttt{verify\_full.sh} for $h=157$)
+confirms the chain of counts from the enumeration to the open cores, that the open cores are exactly those passed to
+steps (iii) and (iv), and that every wheel group and every block finished with no survivor. The root--search and
+batch--gcd certificates are re--checked by \texttt{verify\_rs.sh} and \texttt{bg\_chk.gp}.
+
+\subsection{Results}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{r|rrrrrr}
+\toprule
+$h$ & $S(M)>2$ & near & left after (ii) & after (ii$'$) & after (ii$''$) & blocks in (iv)\\
+\midrule
+$107$ & $1$ & $0$ & $0$ & --- & --- & ---\\
+$109$ & $4$ & $0$ & $0$ & --- & --- & ---\\
+$113$ & $50$ & $0$ & $4$ & $3$ & $3$ & $63$\\
+$127$ & $3{,}758$ & $0$ & $558$ & $376$ & $293$ & $84$\\
+$131$ & $8{,}977$ & $1$ & $1{,}382$ & $918$ & $714$ & $90$\\
+$137$ & $27{,}819$ & $1$ & $4{,}015$ & $2{,}662$ & $2{,}129$ & $92$\\
+$139$ & $39{,}113$ & $1$ & $6{,}272$ & $4{,}166$ & $3{,}272$ & $92$\\
+$149$ & $172{,}723$ & $5$ & $27{,}151$ & not run & not run & $98+71$\\
+$151$ & $224{,}391$ & $11$ & $37{,}594$ & not run & not run & $98+69$\\
+$157$ & $464{,}338$ & $11$ & $74{,}768$ & not run & $61{,}251$ & $102+64+54$\\
+$163$ & $892{,}890$ & $23$ & $153{,}339$ & $102{,}054$ & $79{,}466$ & $106+65+73$\\
+$167$ & $1{,}335{,}106$ & $25$ & $230{,}850$ & $153{,}637$ & $120{,}124$ & $105+74$\\
+\bottomrule
+\end{tabular}
+\caption{The branches $107\le h\le167$. ``$S(M)>2$'': cores of the branch with $S(M)>2$; ``near'': cores with
+$2-10^{-8}<S(M)\le2$; the next three columns count the cores with $S(M)>2$ still open after each step; the last
+column gives the number of blocks of each pass of step (iv). For $h=107,109$ nothing is left after step (ii).}
+\label{tab:branches}
+\end{table}
+
+\begin{proposition}\label{prop:branches}
+Let $h\in\{107,109,113,127,131,137,139,149,151,157,163,167\}$. No $61$--prime solution contains every prime below $h$
+and omits $h$.
+\end{proposition}
+\begin{proof}[Proof \textup{(computer--assisted)}]
+We follow the steps of Subsection~\ref{ssec:computation}; the counts are in Table~\ref{tab:branches}.
+
+\emph{Step (i).} The cores with $S(M)\le2-10^{-8}$ are excluded by Corollary~\ref{cor:nearcores}, and the near cores
+by the wheel runs listed above.
+
+\emph{Step (ii).} The Jacobi symbol disposes of $1$, $4$, $40$, $2{,}393$, $5{,}613$, $17{,}920$, $23{,}825$,
+$282{,}775$, $519{,}392$, $773{,}229$ cores and a prime factor of $AB$ below $10^{6}$ of a further $0$, $0$, $6$, $807$, $1{,}982$,
+$5{,}884$, $9{,}016$, $106{,}795$, $220{,}159$, $331{,}027$, for $h=107,109,113,127,131,137,139,157,163,167$. For $h=149$ the Jacobi symbol
+disposes of $107{,}085$ cores and prime or cofactor witnesses of $38{,}487$; for $h=151$ the numbers are $132{,}954$
+and $53{,}843$. For $h=107$ and $109$ nothing is left.
+
+\emph{Step (ii$'$)} disposes of $1$, $182$, $464$, $1{,}353$, $2{,}106$, $51{,}285$ and $77{,}213$ cores for $h=113$, $127$, $131$, $137$, $139$,
+$163$, $167$, about a third of the input in each of the larger branches. It was not run for
+$h=149,151,157$.
+
+\emph{Step (ii$''$)} closes $0$, $83$, $204$, $533$, $894$, $13{,}517$, $22{,}588$ and $33{,}513$ cores for
+$h=113$, $127$, $131$, $137$, $139$, $157$, $163$, $167$ ($45$, $105$, $277$, $467$, $6{,}955$, $11{,}754$, $17{,}447$ of them from $A$ for
+$h=127,131,137,139,157,163,167$, the others from $B$), having tested $11{,}213$, $34{,}203$, $99{,}406$, $122{,}922$,
+$1{,}997{,}325$, $3{,}222{,}358$ and $4{,}815{,}734$ candidate tails for $h=127,131,137,139,157,163,167$. None gives two squares. It was
+not run for $h=149,151$.
+
+\emph{Step (iii).} On the cores still open, the wheel to $y\le2\times10^{12}$ gives $2.60\times10^{7}$,
+$2.53\times10^{9}$, $6.18\times10^{9}$, $1.84\times10^{10}$, $2.83\times10^{10}$, $2.35\times10^{11}$,
+$3.25\times10^{11}$, $5.30\times10^{11}$, $6.87\times10^{11}$ and $1.04\times10^{12}$ candidates passing the primes up to $43$, for
+$h=113,127,131,137,139,149,151,157,163,167$; none passes all the conditions of Lemma~\ref{lem:wheel}.
+
+\emph{Step (iv).} For $h\le139$ every open core contains the first $39$ primes of the branch and there is one pass.
+For $h=149$, $27{,}149$ cores share their first $39$ primes and form the main pass; the other two (sharing their first
+$36$) a second pass. For $h=151$, $37{,}592$ cores form the main pass and two a second. For $h=157$ ($163$), $61{,}239$
+($79{,}443$) open cores contain the first $39$ primes, $11$ ($12$) the first $38$ and $1$ ($11$) the first $37$; these
+form three passes. For $h=167$, $120{,}102$ open cores contain the first $39$ primes and the other $22$ the first
+$38$: two passes. The numbers of pairs falling in a window are $2.87\times10^{7}$, $3.51\times10^{9}$,
+$8.07\times10^{9}$, $2.46\times10^{10}$, $3.53\times10^{10}$, $2.85\times10^{11}$, $3.84\times10^{11}$,
+$6.25\times10^{11}$, $7.80\times10^{11}$ and $1.19\times10^{12}$ for $h=113,127,131,137,139,149,151,157,163,167$, of which
+$7.6\times10^{4}$, $9.28\times10^{6}$, $2.14\times10^{7}$, $6.52\times10^{7}$, $9.36\times10^{7}$,
+$7.6\times10^{8}$, $1.02\times10^{9}$, $1.67\times10^{9}$, $2.08\times10^{9}$ and $3.17\times10^{9}$ survive the fast filter and the
+exact window test. No pair satisfies all the conditions of Lemma~\ref{lem:mitm}.
+
+Every core of each branch is thus excluded: those with $S(M)\le2$ in step (i), those with $S(M)>2$ by a witness in
+steps (ii) or (ii$'$), by Lemma~\ref{lem:root} in step (ii$''$), or, for every tail, by steps (iii) and (iv). The
+completion checks of each branch confirm that every block and wheel group finished.
+\end{proof}
+
+\begin{corollary}\label{cor:main}
+Every $61$--prime solution contains every prime up to $167$. This is Theorem~\textup{\ref{thm:main}}.
+\end{corollary}
+\begin{proof}[Proof \textup{(computer--assisted)}]
+Let $h$ be the least prime not in $U$ and suppose $h\le167$. By (P), $h\ge79$. If $79\le h\le103$, no core containing
+every prime below $h$ and omitting $h$ has $S(M)>2-10^{-8}$ (\texttt{nearh.rs}; \texttt{wit.rs} confirms that none has
+$S(M)>2$), so Corollary~\ref{cor:nearcores} applies. The primes $107\le h\le167$ are Proposition~\ref{prop:branches}.
+\end{proof}
+
+Level $61$ is not closed: the branches with least omitted prime above $167$ are not treated. Their number of cores
+grows quickly (it almost doubles from $157$ to $163$ and grows by half from $163$ to $167$), and so does the work of steps (iii) and (iv).
+
+\section{Two tails on opposite sides}\label{sec:cf}
+
+Let $(a,b)$ be a $61$--prime solution, $u,v$ the two largest primes of $U$, and $W=U\setminus\{u,v\}$ with $S(W)>2$, so
+that $W$ is a family in the sense of Section~\ref{sec:modfour}. Write $F=F(W)$, $A=F+2W$, $B=F-2W$, $s=a+b$, $t=a-b$.
+
+\begin{proposition}\label{prop:cf}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $s^{2}+Au^{2}=(u+v)(Au+W)$, $\ t^{2}+Bu^{2}=(u+v)(Bu+W)$, and $(Au+W)(Av+W)=As^{2}+W^{2}$.
+\item If $u$ and $v$ lie on opposite sides, say $a=gu$ and $b=hv$ with $gh=W$, then $D=gh-g'h'$ is positive,
+\[
+u=\frac{h^{2}+gh'}{D},\qquad v=\frac{g^{2}+g'h}{D},\qquad (u+v)D=(g+h)^{2}+B=(g-h)^{2}+A .
+\]
+\item \textup{(Computer--assisted.)} If $u$ and $v$ lie on opposite sides, then $\max(u,v)\le12.67\,W/\Delta_0$, where
+$\Delta_0=\sqrt{S(W)^{2}-4}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) With $N=Wuv$ we have $N'=Fuv+W(u+v)$, so by (Q), $s^{2}=Auv+W(u+v)$ and $t^{2}=Buv+W(u+v)$. Adding $Au^{2}$,
+resp.\ $Bu^{2}$, gives the first two identities, and $(Au+W)(Av+W)=A\bigl(Auv+W(u+v)\bigr)+W^{2}$ gives the third.
+
+(b) The equations $a'=b$, $b'=a$ read $g'u+g=hv$ and $h'v+h=gu$, a linear system in $(u,v)$ with determinant
+$gh-g'h'=D$; its solution is the one stated, and $D>0$ because $u>0$ and $h^{2}+gh'>0$. Then
+$(u+v)D=g^{2}+h^{2}+g'h+gh'=g^{2}+h^{2}+F$, and $A-2W=B+2W=F$ with $W=gh$.
+
+(c) Exchanging the names of the sides if necessary, let $h\le g$, so that $h^{2}\le W$. Here $h\ge2$, since $h=1$
+would give $b=v$ and $a=b'=1$. Put $x=\sigma(g)$ and $y=\sigma(h)=h'/h$, so that $x+y=S(W)$. Since $a'=b$,
+$\sigma(a)=b/a=hv/(gu)$ and $\sigma(b)=gu/(hv)$; and $\sigma(a)=x+1/u$, $\sigma(b)=y+1/v$. Expanding
+$\sigma(a)\sigma(b)=1$,
+\[
+xy=1-\theta,\qquad \theta=\frac{\sigma(a)}{v}+\frac{\sigma(b)}{u}-\frac1{uv}=\frac{h}{gu}+\frac{g}{hv}-\frac1{uv}>0,
+\]
+the last because one of $\sigma(a),\sigma(b)$ is at least $1$. Let $r_-<r_+$ be the roots of $Y^{2}-S(W)Y+1$; they
+differ by $\Delta_0$. As $(y-r_-)(y-r_+)=y^{2}-(x+y)y+1=\theta>0$, the number $y$ lies outside $[r_-,r_+]$, and
+$|y-r|\le\theta/\Delta_0$ for the nearer root $r$. Now $h^{2}\cdot g/(hv)=W/v$ and
+$h^{2}\cdot h/(gu)=h^{2}\sigma(a)/v\le2.01\,W/v$, because $\sigma(a)<S(U)\le T_{61}<2.01$. Hence
+$2h^{2}\theta<6.02\,W/v$. Suppose $v>6.3\,W/\Delta_0$. Then $2h^{2}\theta<\Delta_0$, so $|h'/h-r|<1/(2h^{2})$, and
+$h'/h$ is in lowest terms by rigidity. By Legendre's theorem \cite[Thm.~184]{HardyWright}, $h'/h$ is a convergent
+$p/q$ of $r$, with $q=h$ a divisor of $W$, $1<q\le\sqrt W$ and $p=q'$. By Proposition~\ref{prop:twotail}, $W$ is one
+of the $31{,}441$ families not excluded by the law modulo $4$. For each of them and each of the two roots, all
+convergents with $q\le\sqrt W$ were computed: $276{,}375$ have $q\mid W$, and $1{,}087$ of these have $q>1$ and $p=q'$.
+For each of the latter the split $h=q$, $g=W/q$ was tested by (b): in no case are $u$ and $v$ both integers. So
+$v\le6.3\,W/\Delta_0$. Finally $\sigma(b)=gu/(hv)$ gives $u=\sigma(b)\,hv/g<2.01\,v$, since $h\le g$, so
+$\max(u,v)<2.01\cdot6.3\,W/\Delta_0<12.67\,W/\Delta_0$.
+\end{proof}
+
+Theorem~\ref{thm:cf} is part (c). The computation in (c) was done twice: with floating--point continued fractions at
+$320$ digits (\texttt{e4.gp}), and with the exact integer expansion of the quadratic irrationals
+$(F\pm\sqrt{F^{2}-4W^{2}})/(2W)$, with no floating point (\texttt{e4b.gp}); the three counts ($276{,}375$, $1{,}087$, and
+$0$ integral splits) agree. A planted convergent is found as a control.
+
+\emph{Scope.} Over the $31{,}441$ families the bound of (c) lies between $10^{115.0}$ and $10^{118.2}$. It concerns only
+extreme tails, far beyond any search, and it does not treat two tails on the same side; we record it as a bound, not as
+a step towards closing level $61$. The third identity of (a) shows that every prime $\ell\nmid A$ dividing $Au+W$ has
+$(-A\mid\ell)=+1$. For the core $W\cup\{u\}$ one has $F(M)+2M=Au+W$, so this is the witness condition of
+Lemma~\ref{lem:witness} seen from the two--tail side. We found no use of (a) and (b) beyond such witnesses and part (c).
+Forcing the last two primes by a linear system, as in (b), appears earlier in Bado \cite{Bado2026} and Qiao
+\cite{Qiao2026}.
+
+\section{Checks and limits}\label{sec:checks}
+
+The results above are computer--assisted. They rest on large computations, most of them done by one implementation,
+with sampled cross--checks; they are not formalised, and they have not been refereed. We list what was checked and
+what was not.
+
+\paragraph{Theorem~\ref{thm:height}.} For all primes at most $313$ and at most $331$ ($54{,}200$ and $1{,}200{,}421$
+supports, of which $0$ and $2$ pass (L) at the primes up to $73$) the hash join, a direct double loop and an
+independent PARI/GP recount in exact rationals agree. The bit vectors agree with Euler's criterion on $3{,}000$
+supports, and three implementations of the join agree on shards at $10^{5}$ and $10^{7}$. An independent
+reimplementation of the enumeration by omitted primes reproduced the counts at $X\le337$ and on one shard at $10^{5}$,
+and the necessary conditions were re--derived independently. The $10^{8}$ run itself used one implementation; it was repeated
+once with the same binary and the counts of both shards are identical, which tests reproducibility, not independence.
+
+\paragraph{The branches $149$ and $151$.} The large--tail search was tested against brute force over $2^{30}$ subsets on
+synthetic cores (identical hit sets); its filter tables against $700{,}000$ direct evaluations and against PARI/GP from
+the definitions ($11{,}700$ conditions), with no mismatch; and $300$ of $300$ planted pairs, including with the filter
+active, were found. The windows were recomputed independently in PARI/GP at $90$ digits for all $27{,}151$ cores of
+the branch $149$, and all cover the true windows. An earlier version of the join lost pairs with an empty middle
+part; this was found in review, fixed, covered by the planted test, and its outputs were discarded. The candidate lists
+of the wheel agree with a direct loop and with PARI/GP. The witness tables of the branch $149$ were recomputed in full by
+a second program. For $h=151$ the programs are those of $h=149$ with the branch prime changed, and these tests were not
+all repeated.
+
+\paragraph{The branches $107$ to $139$, $157$, $163$ and $167$.} Independent readings of the programs, scripts and logs found no defect in the branches $107$ to $157$, and the
+completion checks of $107$ to $139$ were run again in that reading. The branch $163$ was computed afterwards with the same
+scripts and was read separately after its run, with no defect found; its batch--gcd and root--search certificate checks
+were re--run (the latter on all $52$ chunks). The branch $167$ was computed after that with the same pipeline (prime
+tables raised to $16000$, two rebuilt binaries gated against finished results of $h=139$, $157$ and $163$, and
+scripts that only change the order in which the same units run); it passes its completion check and its batch--gcd
+and root--search certificate checks, and has not yet had a separate reading. The following limits remain.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The tails of the cores closed in steps (ii$'$) and (ii$''$) are not searched by the wheel or the
+meet--in--the--middle: for those cores the proof is the certificate. The primality of the large cofactors in step
+(ii$''$) rests on the certificates of Subsection~\ref{ssec:computation} and on the checker \texttt{pc\_lib.gp}, not on
+a primality routine of PARI/GP. The checker was tested on tampered certificates (a changed digit, a removed step or
+block, a changed cofactor, a composite number: all rejected), and its point arithmetic against PARI/GP's on $300$ random
+curves (development tests; their files are not among the shipped logs). What remains trusted is the integer arithmetic of the GP interpreter (multiplication, division with remainder,
+gcd, modular inverse and powering, integer square roots), its reading of the data files, and, in the root--search
+check, its exact square test; the generator ran in the same interpreter but shares no primality code with the checker.
+No checker in a second language was written.
+\item \texttt{mitm\_fast.rs} and \texttt{wheel\_fast.rs} were compared with the reference programs \texttt{mitm.rs} and
+\texttt{wheel.rs} on samples only: before use, on $15$ blocks ($7$ of them with the final source) and two wheel groups of
+the branches $151$ and $157$, with identical lines; then, in each branch from $113$ to $139$ and in the branches $163$ and $167$, on
+two blocks (the one with most queries and one from the middle of the main pass) and on the wheel group with most cores,
+again with identical lines. For $h=157$ the wheel and $55$ blocks of the main pass were run with the reference programs
+and the other $165$ blocks with \texttt{mitm\_fast.rs}, after one block computed by both gave identical lines; three
+more blocks were then repeated with \texttt{mitm.rs}; there was no wheel cross--check, the wheel having been run with
+\texttt{wheel.rs}. For $h=163$ the prime table of both programs was raised from $3000$ to $6000$ (the largest prime in an
+open core is $4397$); the reference binary of its cross--checks is the $6000$ build too, and the rebuilt fast binary
+reproduced a block of $h=139$ and the plan of $h=157$, which use only primes below $3000$. For $h=167$ the tables were
+raised to $16000$ (the largest prime in a core is $12619$) in both programs and in \texttt{nearh.rs}; the rebuilt fast
+binary reproduced a block of $h=139$, two blocks of $h=163$ and the plans of $h=157$ and $163$, and the rebuilt
+\texttt{nearh} the enumeration of $h=163$. Outside these samples the large
+runs rest on one implementation. Planted pairs ($1{,}340$ of $1{,}340$ found, with and without the filter and across a
+bucket boundary) were run on the branch $157$ only.
+\item The enumeration, the Jacobi symbols and the witnesses below $10^{6}$ are verified through their logs and through
+the agreement of two programs, not by a third computation.
+\item The root search was tested against brute force on $5{,}689$ small instances ($0$ mismatches) and on $3{,}000$
+planted double squares (none missed). Run on the $37{,}594$ cores of the branch $151$ left after witnesses, it closes
+$6{,}933$ of them and finds no double square, in agreement with Proposition~\ref{prop:branches}. An earlier version left
+open the cores with no candidate at all; this was conservative, was found by the brute--force test, and was corrected.
+\item The cores with $S(M)\le2-10^{-8}$ rest on Theorem~\ref{thm:height}, whose $10^{8}$ run used one implementation.
+\end{enumerate}
+
+\paragraph{Theorem~\ref{thm:cf}.} The computer part was done twice, as described in Section~\ref{sec:cf}. An independent
+reading of an earlier write--up of the proofs of Proposition~\ref{prop:cf} and of Lemma~\ref{lem:root} found no defect;
+that reading did not rerun the computation.
+
+\paragraph{In general.} The independent readings, re--derivations and reimplementations mentioned in this section
+were carried out with AI assistance (see the acknowledgments), not by a second human author. There is no test on a true solution, because none is known; every test of completeness uses
+planted or synthetic instances. The checks above test the programs against each other and against definitions; they
+do not replace an independent implementation of the large runs.
+
+\section{Related work}\label{sec:related}
+
+Several repositories made public around 1 December 2026 bear on level $61$; none had been refereed when we consulted them,
+and we have not run any of their programs.
+
+\emph{Royce} \cite{Royce2026} states that at level $61$ every prime up to $139$ lies in $P\cup Q$, from his own branch
+computation. His statement came first. The method of Section~\ref{sec:branches} (branching on the least omitted prime,
+reduction to a core and a tail, the Jacobi witness) is his. Our computation obtains the same statement later,
+independently, without using his, and extends it to the primes up to $167$; we have not checked his tail searches.
+Our enumeration agrees with his counts $1$, $4$, $50$, $27{,}819$, $39{,}113$ of cores with $S(M)>2$ at $h=107$, $109$,
+$113$, $137$, $139$ (we did not compare the counts at $127$ and $131$), and with his first two steps at $h=139$
+($23{,}825$ cores killed by a Jacobi symbol, $6{,}272$ left after prime witnesses). The hash join of
+Section~\ref{sec:height}, the batch--gcd witnesses, the root search (Lemma~\ref{lem:root}), the exact additive conditions
+of Lemma~\ref{lem:mitm} with shared half--sums, and the numbers in this paper are ours.
+
+\emph{Qiao} \cite{Qiao2026} gives a Lean~4 development of $|P\cup Q|\ge61$, credits the computer--assisted proof of
+that bound in \cite{Bonfioli2026}, and treats the level--$60$ single--tail families by a different argument. The same
+repository states, in Lean, that a member with at most three primes forces $|P\cup Q|\ge208$ and that at $|P\cup Q|=61$
+each member has at least five primes; these side bounds precede the corresponding statements of \cite{Bonfioli2026}.
+It also states that at level $61$ each side has at least $11$ primes and that the split $12+49$ is impossible; we have
+not checked these statements and use none of them.
+
+\emph{Phillips} \cite{Phillips2026} reads (L) on a whole support as a linear system over $\FF_2$, as does Royce;
+Section~\ref{sec:height} uses this reading. He also states that every solution has largest prime at least $577$, and,
+like Royce, that an all--odd solution needs at least $1414$ primes.
+
+\emph{Bado} \cite{Bado2026} obtained the cross--matching form of rigidity independently. In private communication he
+proposed the reduction at level $61$ that fixes the core of the side of the largest prime, forces the small primes onto
+the other side, and recovers the two largest primes from the remaining ones by a linear system; the family of excluded
+cores in \cite[Prop.~5.33]{Bonfioli2026} is built on it, and Proposition~\ref{prop:cf}(b) is a form of the same linear
+system.
+
+The present paper uses no statement of other authors.
+
+\section{Data and code availability}\label{sec:data}
+
+The source of this paper, of \cite{Bonfioli2026}, and every program, log and certificate behind the numbers above are
+public: in the repository \url{https://github.com/ElVec1o/erdos307}, except three certificate archives, which are files
+of its release (see below). All are archived on Zenodo under the concept DOI \texttt{10.5281/zenodo.20684626};
+version 1.78.1 adds the branch $167$ and the primality certificates to version 1.78.0
+(DOI \texttt{10.5281/zenodo.25084301}). The relevant directories are:
+\begin{itemize}[leftmargin=1.4em]\raggedright
+\item \texttt{code/level61b/}: the height bound (\texttt{l61v3.rs} and its logs, including
+\texttt{search\_1e8\_rerun\_s*of2.log}); the programs of the branch $149$ (\texttt{mitm.rs}, \texttt{wheel.rs}),
+the near--core logs and \texttt{wit149\_deep\_survivors.txt.gz};
+\item \texttt{code/level61c/branch151/}: the branch $151$, with \texttt{wit151\_deep\_survivors.txt.gz} and a
+completion check;
+\item \texttt{code/level61c/branchtools/}: the shared sources of the branches $107$ to $167$ (\texttt{nearh.rs},
+\texttt{wit.rs}, \texttt{wit\_deep.gp}, \texttt{bgh.gp}, \texttt{bg\_chk.gp}, \texttt{rs.gp}, \texttt{rs\_verify.gp},
+\texttt{wheel.rs}, \texttt{wheel\_fast.rs}, \texttt{mitm.rs}, \texttt{mitm\_fast.rs}) and the validation logs for
+$79\le h\le103$; and \texttt{primecert/}: the generator \texttt{gen.gp} of the primality certificates of step (ii$''$), the
+checker \texttt{pc\_lib.gp} with \texttt{rs\_verify\_cert.gp} and \texttt{verify\_rs\_cert.sh}, the logs, and the SHA--256
+sums of the certificate archives (the archives \texttt{branch}$h$\texttt{/primecert.tar.gz}; those of $h=127,\dots,139$ are in the repository, those of $h=157,163,167$, $104$
+MB in all, are files of the release and of the Zenodo record);
+\item \texttt{code/level61c/branch}$h$\texttt{/} for $h=107,\dots,139$, $157$, $163$, $167$: per--branch configuration, run data
+(\texttt{data.tar.gz}, with checksums in \texttt{DATA\_SHA256SUMS}), the cross--check logs, and the completion checks
+\texttt{verify.sh} (which prints \texttt{COMPLETE}) and \texttt{verify\_rs.sh};
+\item \texttt{code/level61c/modfour/}: \texttt{e5.gp} and \texttt{families\_t4.txt.gz} (Proposition~\ref{prop:twotail});
+\item \texttt{code/level61c/cfbound/}: \texttt{e4.gp}, \texttt{e4b.gp}, their logs and \texttt{fam\_alive.txt}
+(Proposition~\ref{prop:cf}(c)).
+\end{itemize}
+The programs are in Rust and PARI/GP \cite{PARI}. To re--check a branch, unpack its \texttt{data.tar.gz} and run its
+\texttt{verify.sh}; the binaries are built from the sources with \texttt{rustc -C opt-level=3}. To re--check the primality of the
+root--search cofactors of a branch, unpack also its \texttt{primecert.tar.gz} and run
+\texttt{branchtools/primecert/verify\_rs\_cert.sh} on the branch folder.
+
+\paragraph{Acknowledgments.}
+This work was carried out by the author with substantial assistance from Anthropic's Claude. The
+AI assistant contributed to the derivations, the exact and heuristic computations, the Lean~4
+formalisation, and the drafting of this note; it was also used to stress-test and attempt to
+refute each claim. The research directions and the prompts that produced the results came from the author, who is
+responsible for the contents. I.~O.~Bado pointed out, in a private communication of October 2026, two
+errors in version~1.76.2 of \cite{Bonfioli2026}; both are corrected there, and the author thanks him. The author also
+thanks the contributors to the MathOverflow thread \cite{MO320838}; in particular R.~Israel and J.~Rosen, whose
+observations are credited above.
+
+\bibliographystyle{amsplain}
+\bibliography{level61}
+
+\end{document}

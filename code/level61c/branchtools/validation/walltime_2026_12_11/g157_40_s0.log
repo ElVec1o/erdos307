@@ -1,0 +1,21 @@
+cores in file (h=157) 61251  selected (contain first 39 of SEQ, excl 0) 30620  sources 61573 slots 8378496 max slots/source 512  blocks 102  band_lo 3945153273576554496  build 3.7s
+BLOCK 40 slabs 8192 nL 1173887478 nQ 3551683270 win 6475258098 pre 56491892 exact 26477624 full 0 hash 9bd179e39b087be3 tq 49.9 tl 24.1 tk 104.1 wall 178.1
+DONE blocks [40, 41) of 102  KL 39 LCUT 2000000000000 cores 30620  slabs 8192 nL 1173887478 nQ 3551683270 win 6475258098 pre 56491892 exact 26477624 FULL 0  cpu: tq 49.9 tl 24.1 tk 104.1  wall 181.8s
+      184.60 real       100.52 user         0.96 sys
+           836075520  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               81826  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   1  voluntary context switches
+              143136  involuntary context switches
+       1088137227857  instructions retired
+        329300353791  cycles elapsed
+           823788672  peak memory footprint

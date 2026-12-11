@@ -1,0 +1,12 @@
+gates ok Fri Dec 11 15:43:47 +07 2026
+stage 1: cores with S > 2: 1335106 (two programs); near cores: 25; survivors of wit (B = 10^4): 346397
+stage 2: DONE L 2060246795 cores 25 cand 222468 p1 53064 p2 12850 survivors 0 elapsed 0.1s (skip 0)
+stage 3: GP deep: cores in 1335106  killed: Jacobi 773229, prime factor < 1000000 : 331027, cofactor Jacobi 0  survivors 230850  largest witness used 999983
+stage 4: DONE cores 60000 killed 19927 open 40073 LIMMAX 1000000000 time 3623s
+DONE cores 60000 killed 20065 open 39935 LIMMAX 1000000000 time 3611s
+DONE cores 60000 killed 20122 open 39878 LIMMAX 1000000000 time 3877s
+DONE cores 50850 killed 17099 open 33751 LIMMAX 1000000000 time 3269s
+DONE cores 230850 killed 77213 open 153637 LIMMAX 1000000000 time 14380s (sum of the parts) | certificates: 77213 ok 77213 bad 0  open 153637  input 230850  partition problems 0  BG VERIFIED
+stage 5: root search on 153637: closed 33513 open 120124 RS VERIFIED
+stage 6: mitm passes: main 39 0 105;exc38 38 39 74;  mitm test PASS (both binaries, same BLOCK lines); VT lines 860 conditions 51600 pass 1720 mismatches 0;WIN cores 120124 of 120124 not-covering 0 max slack (units) 537579 window width min 2^24.228860002430225688 max 2^35.02136960612145439;GPWHEEL y8 5 cand 842 sum 86414534930 p1 199 p2 45;wheel core 0 to 2e8: GP = wheel_fast = wheel.rs (y8 cand sum p1 p2): 5 842 86414534930 199 45;
+EARLY DONE H=167: S>2 1335106, near 25, after witnesses<1e6 230850, after batch gcd 153637, open after root search 120124

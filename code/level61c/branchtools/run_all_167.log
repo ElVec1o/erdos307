@@ -1,0 +1,4 @@
+run_all start: 167 Sat Dec 12 00:38:52 +07 2026
+branch 167: lanes started, pids 91898 91899 Sat Dec 12 00:39:01 +07 2026
+branch 167: XCHECK OK | COMPLETE (h = 167: S>2 1335106, near 25, after witnesses < 1e6 230850, after batch gcd 153637, open after root search 120124) | wall 3772 s Sat Dec 12 01:41:53 +07 2026
+run_all end Sat Dec 12 01:41:53 +07 2026

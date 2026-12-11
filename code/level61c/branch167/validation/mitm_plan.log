@@ -1,0 +1,2 @@
+cores in file (h=167) 120124  selected (contain first 39 of SEQ, excl 0) 120102  sources 241427 slots 36128640 max slots/source 1024  blocks 105  band_lo 3936146074321813504  build 4.0s
+cores in file (h=167) 120124  selected (contain first 38 of SEQ, excl 39) 22  sources 44 slots 11776 max slots/source 512  blocks 74  band_lo 4062246863888187392  build 0.5s

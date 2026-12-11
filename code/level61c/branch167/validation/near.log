@@ -1,0 +1,31 @@
+branch h = 167: 38 primes below h, 22 free primes
+largest mass of a 59-set of the branch: 2 - 1/12633 (so no 59-set within 1e-7 of 2: true)
+cores with S > 2 (certified): 1335106   ambiguous: 0   largest prime in such a core: 12619   nodes 1484049
+truncated loops (must be 0): 0
+subcritical cores with 2 - 1e-8 < S < 2: 25
+  ymax 303892897 core tail [263, 277, 281, 347, 409, 463]
+  ymax 221058388 core tail [263, 281, 293, 317, 349, 601]
+  ymax 195553372 core tail [263, 311, 313, 347, 367, 379]
+  ymax 175271901 core tail [269, 271, 277, 349, 419, 457]
+  ymax 126982490 core tail [271, 283, 307, 347, 359, 433]
+  ymax 421240410 core tail [269, 293, 307, 313, 397, 409]
+  ymax 1125906386 core tail [271, 281, 311, 353, 379, 383]
+  ymax 111298724 core tail [271, 283, 307, 311, 373, 461]
+  ymax 120475681 core tail [277, 281, 283, 331, 347, 487]
+  ymax 169740477 core tail [277, 281, 283, 307, 349, 503]
+  ymax 464310656 core tail [277, 281, 283, 331, 389, 397]
+  ymax 196339197 core tail [271, 277, 283, 313, 359, 443]
+  ymax 626514479 core tail [269, 271, 283, 337, 383, 431]
+  ymax 117125908 core tail [277, 283, 307, 313, 367, 397]
+  ymax 206234837 core tail [271, 277, 311, 317, 349, 389]
+  ymax 143729642 core tail [269, 271, 293, 307, 353, 491]
+  ymax 124317806 core tail [269, 271, 293, 331, 359, 431]
+  ymax 125671746 core tail [281, 283, 293, 313, 317, 419]
+  ymax 136333400 core tail [269, 271, 313, 337, 347, 389]
+  ymax 363860580 core tail [281, 283, 293, 311, 347, 359]
+  ymax 510812407 core tail [277, 281, 283, 313, 349, 379]
+  ymax 127251225 core tail [269, 283, 293, 331, 347, 401]
+  ymax 2019848819 core tail [271, 281, 283, 313, 347, 421]
+  ymax 205530123 core tail [277, 281, 283, 293, 337, 383]
+  ymax 121670078 core tail [281, 283, 293, 331, 349, 353]
+largest tail bound over these cores: 2019848819

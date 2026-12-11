@@ -1,8 +1,8 @@
 # Formal coverage of `paper/erdos307.tex`
 
-**99 of 177** labelled results are named by a Lean file in `Erdos307/` (*named*, not necessarily fully proved: an anchor can cover the whole statement, one component, or a statement conditional on explicit hypotheses; see `private/anchor_audit_2026-10.md`) (83 files, **0 `sorry`**).
+**109 of 177** labelled results are named by a Lean file in `Erdos307/` (*named*, not necessarily fully proved: an anchor can cover the whole statement, one component, or a statement conditional on explicit hypotheses; see `private/anchor_audit_2026-10.md`) (89 files, **0 `sorry`**).
 
-`lake env lean Check.lean` probes **478 declarations across all 83 modules**. Everything is on the
+`lake env lean Check.lean` probes **507 declarations across all 89 modules**. Everything is on the
 three standard axioms or fewer, with no exceptions. `dfs_run`, the pruned-search execution that
 closes level 60, was the last site off that footing; it and the `erdos307_sixty` that consumes it are
 now kernel-`decide`, as is the numeral bridge behind `card_ge_59` and `erdos307_barrier_closed`.
@@ -202,8 +202,8 @@ The result *is* a number a program produces.
 | `prop:l61n149` | No 61-prime solution contains every prime up to 139 and omits 149 (computer-assisted) |
 | `prop:l61n151` | No 61-prime solution contains every prime up to 149 and omits 151 (computer-assisted) |
 | `lem:l61root` | Root search: the tail of a core is a square root of M modulo F+2M and modulo F-2M |
-| `prop:l61branches` | No 61-prime solution has least omitted prime 107, 109, 113, 127, 131, 137, 139, 157 or 163 (computer-assisted) |
-| `cor:l61n163` | Every 61-prime solution contains every prime up to 163 (computer-assisted; not conditional on Royce) |
+| `prop:l61branches` | No 61-prime solution has least omitted prime 107, 109, 113, 127, 131, 137, 139, 157, 163 or 167 (computer-assisted) |
+| `cor:l61n167` | Every 61-prime solution contains every prime up to 167 (computer-assisted; formerly `cor:l61n163`, up to 163) |
 | `prop:l61cf` | Two identities; two tails on opposite sides satisfy max(u,v) <= 12.67 W/Delta_0 (computer-assisted) |
 | `prop:l61split1150` | A slice of the split 11+50 has no solution (computer-assisted) |
 | `prop:onemodfour` | A law modulo 4 |
@@ -374,5 +374,14 @@ read-only review (2026-10-18); the released v1.76.0 text lacks it.
 
 ## Not formalised: part of level 61 (added in v1.77.0)
 
-`prop:level61cores` and its lemmas `lem:coreid`, `lem:coreforced`, `lem:coremass`, `lem:corelarge`, `lem:coreforcedr` have no
-Lean file. The proposition is computer-assisted (`code/level61/`).
+`prop:level61cores` has no Lean file; it is computer-assisted (`code/level61/`). Its lemmas `lem:coreid`, `lem:coreforced`, `lem:coremass`, `lem:corelarge`, `lem:coreforcedr` are in `L61Cores.lean` (2026-12-12; `lem:corelarge` without the unneeded hypothesis `C >= A_{k-2}`).
+
+## Added 2026-12-12 (each compiled alone with `lake env lean`, 0 `sorry`, standard axioms, no `native_decide`)
+
+- `L61Nec.lean`: `lem:l61nec` (M), (Q), (L) for every `l` in `U`, (P).
+- `L61Assembly.lean`: the v1.78.0 statement `cor:l61n163` (every prime up to 163; in v1.78.1 the paper replaced it by `cor:l61n167`, which adds the branch 167, so this file is not counted as naming a result of the current paper) assembled from two named hypotheses, `L61Height (10^8)` and `L61Branch h` for the eleven branches (prop:l61height, prop:l61branches, prop:l61n149, prop:l61n151 are hypotheses, not proved); the case `h <= 103` by extremality alone (`small_omission_height`).
+- `OneModFour.lean`: `prop:onemodfour`, and the two-tail consequence of rem:l61modfour at `|U| = 61`.
+- `L61Root.lean`: `lem:l61root` (algebra, `y < M`, and the soundness of a root-search certificate); `prop:l61cf` parts (a), (b) only.
+- `L61Cores.lean`: the five core lemmas.
+- `ThreePrimes.lean`: `prop:three` (209), by a table bound over a certified list of the 207 primes below 1280 (Qiao's device; his Lean result is 208).
+- Not counted: `Draft307/Giant.lean` (`prop:giant` (a), (b)) compiles with 0 `sorry` and standard axioms, but takes about 25 min and 9.7 GB RSS (the 1412-prime certificate for `k = 2`), so it is not in the library pending a lighter certificate.

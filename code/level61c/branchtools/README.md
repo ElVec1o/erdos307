@@ -1,8 +1,8 @@
-# branchtools: shared tools for the level-61 branches 107 ... 163 (v1.78.0; Proposition prop:l61branches of paper/erdos307.tex)
+# branchtools: shared tools for the level-61 branches 107 ... 167 (v1.78.0, v1.78.1; Proposition prop:l61branches of paper/erdos307.tex)
 
-Branch h: "every prime < h is in U, h is not in U", |U| = 61, for h = 107, 109, 113, 127, 131, 137, 139, 157, 163
+Branch h: "every prime < h is in U, h is not in U", |U| = 61, for h = 107, 109, 113, 127, 131, 137, 139, 157, 163, 167
 (149 and 151 are separate propositions: `../../level61b`, `../branch151`). Folders `../branch107` ...
-`../branch139` were created by `./mk.sh H`, `../branch163` by `./mk163.sh`; `../branch157` was the first branch, set up
+`../branch139` were created by `./mk.sh H`, `../branch163` by `./mk163.sh`, `../branch167` by `./mk167.sh`; `../branch157` was the first branch, set up
 by hand (its `README.md`). Each branch folder holds everything needed for that branch; this folder holds the shared
 sources and the runner.
 
@@ -26,8 +26,14 @@ Files here: `mk.sh` (branches 107 ... 139), `mk163.sh` (branch 163, see below), 
 time, two lanes, nice 19; `touch STOP` to stop between units; logs `run_all.log`, `run_all_163.log`), `summary.sh`
 (counts from the logs), `tpl/` (scripts copied into each branch), `validation/near_h79_103.log` (nearh: no core with
 S > 2 - 1e-8 when the least omitted prime is 79 ... 103) and `validation/wit_h74_106.log` (wit: no core with S > 2
-there), `early_all.log` (stages 1-6 of 107 ... 139). `mk167.sh` and `early167.sh` belong to a later branch and are
-not part of v1.78.0.
+there), `early_all.log` (stages 1-6 of 107 ... 139). `mk167.sh` (v1.78.1) creates `../branch167` with prime tables to 16000 in `mitm.rs`, `mitm_fast.rs`, `nearh.rs` and
+`early167.sh` as its `early.sh` (batch gcd in parts of 60,000 cores); log `run_all_167.log`.
+
+v1.78.1 also adds: `primecert/` (primality certificates of the root search and their independent checker
+`pc_lib.gp` + `rs_verify_cert.gp`, run by `verify_rs_cert.sh`; see `../README.md`), and two faster variants that
+were NOT used for any result: `bgh_rt.gp` (remainder tree; same CERT/OPEN as `bgh.gp` on 30,000 cores of 167) and
+`mitm_fast_shard.rs` (`MITM_SHARD`, `MITM_BAND`; shard sums equal two logged blocks of 157); their gate logs are in
+`validation/walltime_2026_12_11/`.
 
 Binaries. `mitm_fast` here is the binary of `../branch157` (prime table to 3000; gated there on block main 46) and is
 the one used in the branches 107 ... 139. `wheel_fast`, `nearh`, `wit` are built here from `wheel_fast.rs` +

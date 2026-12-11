@@ -1,9 +1,9 @@
-# level61c (v1.77.9, v1.78.0)
+# level61c (v1.77.9, v1.78.0, v1.78.1)
 
 Programs and logs behind Proposition "The branch omitting 151", Remark "Two-tail supports and the law modulo 4"
 and Proposition "A slice of the split 11+50" (v1.77.9), and behind Lemma "Root search", Proposition "The branches
-omitting a prime from 107 to 163", the Corollary "every prime up to 163" and Proposition "Two identities, and a bound
-on two tails on opposite sides" (v1.78.0), all in Section "Level 61" of the paper. Rust and PARI/GP.
+omitting a prime from 107 to 167", the Corollary "every prime up to 167" and Proposition "Two identities, and a bound
+on two tails on opposite sides" (v1.78.0; branch 167 and the primality certificates of the root search: v1.78.1), all in Section "Level 61" of the paper. Rust and PARI/GP.
 
 - `branch151/`: the programs of `../level61b` with the branch prime set to 151 (`mitm.rs`, `wheel.rs`, `common.rs`,
   `near151.rs`, `wit_deep.gp`, `chk.gp`), the driver `drive.sh`, the completion check `verify.sh` (prints COMPLETE),
@@ -25,12 +25,36 @@ on two tails on opposite sides" (v1.78.0), all in Section "Level 61" of the pape
   `validation/near_h79_103.log` (nearh: no core with S(M) > 2 - 1e-8 when the least omitted prime is
   79 ... 103) and `wit_h74_106.log` (wit: no core with S(M) > 2 there). See `branchtools/README.md` for the pipeline.
 - `branch107/`, `branch109/`, `branch113/`, `branch127/`, `branch131/`, `branch137/`, `branch139/`, `branch163/`
-  (v1.78.0): one folder per branch, created by `branchtools/mk.sh` (`mk163.sh` for 163). In each, `./verify.sh` must
+  (v1.78.0), `branch167/` (v1.78.1): one folder per branch, created by `branchtools/mk.sh` (`mk163.sh` for 163, `mk167.sh` for 167). In each, `./verify.sh` must
   print COMPLETE and `./verify_rs.sh` RS VERIFIED; `../branchtools/summary.sh H` prints the counts of the paper's table.
-  `validation/xcheck.log` (113 ... 139 and 163): two mitm blocks and one wheel group redone with the reference programs, identical lines.
+  `validation/xcheck.log` (113 ... 139, 163 and 167): two mitm blocks and one wheel group redone with the reference programs, identical lines.
   For 163 the prime table of `mitm.rs` / `mitm_fast.rs` goes to 6000 (largest prime in an open core 4397); the
   reference binary of its xcheck is the 6000 build too; the rebuilt `mitm_fast` reproduced block 42 of 139 and the
   plan line of 157 (primes < 3000 only; `validation/gate_mitm_fast.log`).
+  For 167 the tables go to 16000 in `mitm.rs`, `mitm_fast.rs` and `nearh.rs` (largest prime in a core 12619); the
+  rebuilt `mitm_fast` and `nearh` are gated by `branch167/gate167.sh` (`branch167/validation/gate_*.log`: blocks of 139 and 163, the plan
+  lines of 157 and 163, near.log of 163, all identical). See `branch167/README.md`.
+- `branchtools/primecert/` (v1.78.1): primality certificates for the root search. Every root-search certificate of
+  the branches 127 ... 167 has small factors below 10^6 and one prime cofactor of 91 to 118 digits: 71,332 cofactors
+  in all. `gen.gp` / `gen_all.sh` (UNTRUSTED generator: PARI `primecert`, then Lucas steps) write
+  `branch<h>/primecert/pc_<k>.txt`; `pc_lib.gp` is the independent checker (integer and Mod arithmetic only: no
+  `isprime`, `ispseudoprime`, `primecert`, `factor`, `sqrt(Mod)`, `znprimroot`; affine curve arithmetic with every
+  inversion checked to be of a unit; Lucas steps; trial division below 2^32 with its own sieve; the conditions are in
+  its header); `rs_verify_cert.gp` with `verify_rs_cert.sh BRANCHDIR` redoes the `rs_verify.gp` check with primality
+  from `pc_lib.gp` only (Euler's criterion, own Tonelli-Shanks, core primes trial-divided). `extract.gp`: the census
+  of the certificates. Logs `logs/gen.log` (generator, branches 131 ... 167; 127 in an earlier run, not in this log), `logs/verify_<h>.log` (all RS CERT VERIFIED, problems 0).
+  Archives `branch<h>/primecert.tar.gz`: those of 127, 131, 137, 139 (2.6 MB in all) are in git; those of 157, 163,
+  167 (20, 34, 50 MB; 104.2 MB in all) are release assets of v1.78.1 (GitHub release and Zenodo). SHA-256 of all seven in
+  `PRIMECERT_SHA256SUMS` (run `shasum -a 256 -c branchtools/primecert/PRIMECERT_SHA256SUMS` from this folder).
+  To re-check a branch: `cd branch<h> && tar -xzf data.tar.gz && tar -xzf primecert.tar.gz && cd .. &&
+  branchtools/primecert/verify_rs_cert.sh branch<h>` (prints RS CERT VERIFIED; branch 167 about 25 min on one thread).
+  Trust base: GP's integer arithmetic (multiply, divide, gcd, modular inverse, powering, `sqrtint`), its reading of
+  the files, and the exact `issquare` of the root-search check; the generator runs in the same interpreter but shares
+  no primality code with the checker.
+- `branchtools/bgh_rt.gp`, `branchtools/mitm_fast_shard.rs` (v1.78.1, NOT used for any result): a remainder-tree
+  version of `bgh.gp` (same certificates and open lists on 30,000 cores of 167, `validation/walltime_2026_12_11/bgh_rt_gate.log`)
+  and `mitm_fast.rs` with sharding of a block by core index (shard sums equal the logged blocks main 31 and 40 of 157,
+  `g157_*.log`). Kept for later branches; any use needs the gates and a completion check for the sharded log format.
 - `branch157/` (v1.78.0): the first of these branches, without the batch-gcd step; wheel and 55 main blocks
   (0 ... 53 and 55) by `wheel.rs` / `mitm.rs`, the other 165 blocks by `mitm_fast.rs` after a gate block; main 56, 60
   and exc38 10 redone with `mitm.rs` (`xcheck/`), no wheel cross-check. Completion check
@@ -43,13 +67,15 @@ on two tails on opposite sides" (v1.78.0), all in Section "Level 61" of the pape
 Counts (cores with S(M) > 2 / near cores / left after witnesses below 10^6 / after batch gcd / open after the root
 search): 107: 1 / 0 / 0; 109: 4 / 0 / 0; 113: 50 / 0 / 4 / 3 / 3; 127: 3,758 / 0 / 558 / 376 / 293;
 131: 8,977 / 1 / 1,382 / 918 / 714; 137: 27,819 / 1 / 4,015 / 2,662 / 2,129; 139: 39,113 / 1 / 6,272 / 4,166 / 3,272;
-157: 464,338 / 11 / 74,768 / not run / 61,251; 163: 892,890 / 23 / 153,339 / 102,054 / 79,466.
+157: 464,338 / 11 / 74,768 / not run / 61,251; 163: 892,890 / 23 / 153,339 / 102,054 / 79,466;
+167: 1,335,106 / 25 / 230,850 / 153,637 / 120,124.
 
-Limits: the cores closed by batch gcd or by the root search are covered by their certificates only (PARI `isprime`
-for the root search); `mitm_fast` and `wheel_fast` were compared with the reference programs on samples only; the
+Limits: the cores closed by batch gcd or by the root search are covered by their certificates only (since v1.78.1 the
+primality of the large cofactors of the root search is proved by certificates checked without any PARI primality
+routine, see below; GP's integer arithmetic is trusted); `mitm_fast` and `wheel_fast` were compared with the reference programs on samples only; the
 enumeration and the witnesses below 10^6 are checked through their logs and the agreement of two programs. Branch 163
 was read separately after its run (no defect; batch-gcd and root-search certificate checks rerun, BG VERIFIED and RS
-VERIFIED). Branch 167 is not part of v1.78.0.
+VERIFIED). Branch 167 (v1.78.1) passes `verify.sh`, `bg_chk.gp` and `verify_rs.sh`; it has not yet had a separate reading.
 
 ## Run data of the branch folders
 Each `branch<h>/data.tar.gz` (checksums in `DATA_SHA256SUMS`) holds the raw run data that `verify.sh` reads: the

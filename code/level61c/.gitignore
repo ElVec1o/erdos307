@@ -22,13 +22,18 @@ branch*/vt_lines.txt
 branch*/*.pid
 branch*/*.part
 branch*/STOP
-branch167/
 branchtools/mitm_fast
 branchtools/wheel_fast
 branchtools/nearh
 branchtools/wit
-branchtools/mk167.sh
-branchtools/early167.sh
 branchtools/*.pid
 branchtools/run_all.pid
 branch*/validation/wit
+branch*/validation/*survivors.txt.gz
+# primality certificates (v1.78.1): unpacked folders are not shipped; the archives of 157, 163, 167 (20 + 34 + 50 MB, 104.2 MB in all)
+# are release assets (GitHub release v1.78.1 and Zenodo), checksums in branchtools/primecert/PRIMECERT_SHA256SUMS
+branch[0-9]*/primecert/
+branch157/primecert.tar.gz
+branch163/primecert.tar.gz
+branch167/primecert.tar.gz
+split1150full/

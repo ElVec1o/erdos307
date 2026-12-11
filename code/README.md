@@ -5,7 +5,7 @@ standalone. All *verdicts* use exact integer/rational arithmetic; floating point
 pre-screening, and where a float appears in a printed constant the exact form is given beside it.
 Runtimes are approximate (a laptop).
 
-This table documents the scripts the paper cites by name. `code/` (including the `hunt/` subdirectory, moved there from the repository root so that the layout matches the canonical one) holds 800 tracked files in total;
+This table documents the scripts the paper cites by name. `code/` (including the `hunt/` subdirectory, moved there from the repository root so that the layout matches the canonical one) holds 889 tracked files in total;
 the remainder are supporting Rust and GP sources reachable from those, or superseded working
 scripts, and are not individually documented here.
 
@@ -126,6 +126,6 @@ danger-window maxima `0.548`, `0.484` of the near-miss and Lyapunov sections.
 | `level61/recount.gp` | Direct recount, independent of the Rust search, for `d = 858, 1722, 770`. | counts by largest prime. | seconds |
 | `level61/README.md` | How to reproduce `prop:level61cores`. | — | — |
 
-`level61b/` (v1.77.8): the programs, lists and logs behind the height bound and the branch omitting 149 in Section "Level 61: a height bound, every prime up to 163, and a slice of the split 11+50"; see `level61b/README.md`.
+`level61b/` (v1.77.8): the programs, lists and logs behind the height bound and the branch omitting 149 in Section "Level 61: a height bound, every prime up to 167, and a slice of the split 11+50"; see `level61b/README.md`.
 
-`level61c/` (v1.77.9, v1.78.0): the programs, lists and logs behind the branch omitting 151, the law modulo 4 on two-tail supports and the slice of the split 11+50; and, from v1.78.0, behind the branches with least omitted prime 107, 109, 113, 127, 131, 137, 139, 157 and 163 (`branchtools/`, `branch107/` ... `branch163/`: enumeration, witnesses, batch gcd, root search, wheel, meet-in-the-middle, completion checks) and the bound for two tails on opposite sides (`cfbound/`); see `level61c/README.md`.
+`level61c/` (v1.77.9, v1.78.0, v1.78.1): the programs, lists and logs behind the branch omitting 151, the law modulo 4 on two-tail supports and the slice of the split 11+50; and, from v1.78.0, behind the branches with least omitted prime 107, 109, 113, 127, 131, 137, 139, 157, 163 and (v1.78.1) 167 (`branchtools/`, `branch107/` ... `branch167/`: enumeration, witnesses, batch gcd, root search with primality certificates (`branchtools/primecert/`), wheel, meet-in-the-middle, completion checks) and the bound for two tails on opposite sides (`cfbound/`); see `level61c/README.md`.

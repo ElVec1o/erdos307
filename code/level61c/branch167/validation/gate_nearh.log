@@ -1,0 +1,5 @@
+gate of the rebuilt nearh (candidates below 16000) on h = 163: near.log and near_cores.txt of ../branch163
+lines of the .sup file written: 892890
+near.log: identical
+near_cores.txt: identical
+cores with S > 2 (certified): 892890   ambiguous: 0   largest prime in such a core: 4421   nodes 999034

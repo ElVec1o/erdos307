@@ -1,6 +1,6 @@
 # On the equation n″ = n and Erdős Problem #307
 
-**Version 1.78.0 · 11 December 2026** · Erdős #307 is **open**; this repository holds the paper, its Lean formalization, and every program behind its numbers.
+**Version 1.78.1 · 12 December 2026** · Erdős #307 is **open**; this repository holds the paper, its Lean formalization, and every program behind its numbers.
 
 **Author:** Vico Bonfioli — <vicobonfioli@gmail.com>
 
@@ -153,15 +153,25 @@ the Ufnarovski–Åhlander / Kovič `n″ = n` literature in both directions.
   omitting 151 (so, with Royce's claim, every 61-prime solution would contain every prime up to 151); by the law modulo 4,
   18,520 of the 49,961 two-tail supports admit no completion at any height; and a slice of the split 11+50 (2 in P,
   max P ≥ 10^9, other primes of P ≤ 4095, primes of Q ≤ 2^30) has no solution. Level 61 is not closed. Code: `code/level61c/`.
-- **Every prime up to 163 at level 61** (v1.78.0, computer-assisted, not formalised; `prop:l61branches`, `cor:l61n163`): the
+- **Every prime up to 163 at level 61** (v1.78.0, computer-assisted, not formalised; `prop:l61branches`, `cor:l61n163`, now `cor:l61n167`): the
   branches with least omitted prime 107, 109, 113, 127, 131, 137, 139, 157 and 163 have no solution, by our own runs. With
   the height bound and the branches 149 and 151, every solution with `|P ∪ Q| = 61` contains every prime up to 163. This no
   longer uses J. A. Royce's claim for the primes up to 139, which stays an independent statement that we have not checked.
   New steps: prime witnesses up to 10^9 by batch gcd, and a root search (`lem:l61root`) that closes a core for every tail
   once `F ± 2M` is completely factored; both leave certificates that are re-checked. The faster tail programs were compared
-  with the reference programs on samples only, and the root-search certificates rest on PARI primality proofs. Also
+  with the reference programs on samples only, and the root-search certificates rest on PARI primality proofs (replaced by checked certificates in v1.78.1). Also
   `prop:l61cf`: two identities and the bound `max(u,v) ≤ 12.67·W/Δ₀` for two tails on opposite sides. Level 61 is not
   closed. Code: `code/level61c/`.
+- **Every prime up to 167 at level 61** (v1.78.1, computer-assisted, not formalised; `prop:l61branches`, `cor:l61n167`): the
+  branch with least omitted prime 167 has no solution either (1,335,106 cores with mass above 2; 120,124 left for the
+  tail searches after witnesses, batch gcd and root search), so every solution with `|P ∪ Q| = 61` contains every prime
+  up to 167. The root-search certificates of the branches 127 to 167 no longer rest on PARI's `isprime`: the 71,332 prime
+  cofactors (91 to 118 digits) carry elliptic-curve and Lucas primality certificates, checked by an independent GP
+  program that uses only integer and modular arithmetic (`code/level61c/branchtools/primecert/`, 0 problems); GP's
+  integer arithmetic, its reading of the files and the exact `issquare` of the root-search check remain trusted. Branch 167 has not yet had a separate reading. Level 61 is not closed. The
+  certificate archives of the branches 157, 163, 167 (104.2 MB) are release assets, with SHA-256 in the repository. A
+  self-contained account of the level-61 results (height bound, branches 107 to 167, two tails on opposite sides):
+  `paper/level61/level61.pdf`.
 - **Three independent blocks on the existence route**, no two the same obstruction: the construction
   has zero free slots (`∏Q = a′` exactly); no purely algebraic argument can work (it would refute
   `thm:ff`); and a large family of sequences does not help, since the union stays logarithmically thin.
@@ -203,7 +213,7 @@ LICENSE        licence for the repository
 .gitignore     excludes private/, which never ships
 
 paper/   erdos307-core.pdf       — the paper (34 pp; the results)
-         erdos307-computational.pdf — the computational companion (44 pp; certificate, split sieve, pair sector)
+         erdos307-computational.pdf — the computational companion (45 pp; certificate, split sieve, pair sector)
          erdos307-obstructions.pdf  — the obstructions companion (37 pp; places, potentials, two closures)
          erdos307-analytic.pdf      — the analytic companion (48 pp; density theorem, square sieve)
          erdos307.tex            — the single source both are generated from
@@ -223,7 +233,7 @@ data/certs/   independently checkable ECPP primality certificates: the immune fa
   derived from `erdos307.tex`, never hand-edited, so they cannot drift; `code/check_consistency.sh`
   compares the label sets to enforce that.
 - **Lean:** `cd lean && lake exe cache get && lake build` (Lean / mathlib `v4.30.0`). Then
-  `lake env lean Check.lean` prints the axiom dependencies of 478 declarations across all 83 modules
+  `lake env lean Check.lean` prints the axiom dependencies of 507 declarations across all 89 modules
   — everything there depends only on `propext, Classical.choice, Quot.sound` (no `sorryAx`), with no
   exceptions: there is no `native_decide` in the main library (the separate second tier uses it).
 - **Code:** Rust (`rustc -O -o NAME NAME.rs`) for the heavy computations, PARI/GP (`gp -q -f NAME.gp`)
@@ -294,7 +304,7 @@ against the build by `code/check_consistency.sh` at every push. Summary:
 | `lem:deficit` (algebraic core) | `Erdos307.Deficit` | PROVED ⭐ (four analytic inputs) |
 | `prop:condrate` / `thm:a9` (detector steps) | `Erdos307.CondRate` | PROVED ⭐ (Halász, Siegel–Walfisz) |
 
-`lake env lean Check.lean` probes 478 declarations across 83 modules; all depend only on
+`lake env lean Check.lean` probes 507 declarations across 89 modules; all depend only on
 `propext, Classical.choice, Quot.sound`, with zero `sorry`. Six atoms carry formalization debt (⭐);
 five of the six have their non-analytic core machine-checked, and what remains under all of them is
 four classical theorems (Siegel–Walfisz, Siegel, the zero-free region for Dirichlet `L`-functions,

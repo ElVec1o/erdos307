@@ -78,3 +78,9 @@ import Erdos307.QSieveLemmas
 import Erdos307.SameSide
 import Erdos307.SplitExact
 import Erdos307.Sixtyone
+import Erdos307.L61Nec
+import Erdos307.L61Assembly
+import Erdos307.OneModFour
+import Erdos307.L61Root
+import Erdos307.L61Cores
+import Erdos307.ThreePrimes

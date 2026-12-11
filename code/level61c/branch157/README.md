@@ -5,7 +5,7 @@ omitting 151") with the branch prime changed, plus a root-search step between th
 
 Stages and counts (151 in brackets):
 1. `near157.rs`: 464,338 cores with S(M) > 2 [224,391], all certified, none ambiguous, largest prime 2161; every
-   59-set of the branch has mass <= 2 - 1/2171; 11 cores with 2 - 1e-8 < S < 2, tails y < 3.433e9
+   59-set of the branch has mass < 2 - 1/2172 (exactly 2 - 1/2171.29...); 11 cores with 2 - 1e-8 < S < 2, tails y < 3.433e9
    (`validation/near157.log`, `near_cores.txt`). `validation/wit.rs` (second enumeration) gives 464,338 too.
 2. Near cores: `wheel run near_cores.txt 3.5e9`: 166,480 candidates pass the primes up to 43, none passes all
    (`validation/wheel_near_3.5e9.log`).
