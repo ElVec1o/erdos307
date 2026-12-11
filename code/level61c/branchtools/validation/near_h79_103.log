@@ -1,0 +1,36 @@
+branch h = 79: 21 primes below h, 39 free primes
+largest mass of a 59-set of the branch: 2 - 1/148 (so no 59-set within 1e-7 of 2: true)
+cores with S > 2 (certified): 0   ambiguous: 0   largest prime in such a core: 0   nodes 1
+truncated loops (must be 0): 0
+subcritical cores with 2 - 1e-8 < S < 2: 0
+largest tail bound over these cores: 0
+branch h = 83: 22 primes below h, 38 free primes
+largest mass of a 59-set of the branch: 2 - 1/162 (so no 59-set within 1e-7 of 2: true)
+cores with S > 2 (certified): 0   ambiguous: 0   largest prime in such a core: 0   nodes 1
+truncated loops (must be 0): 0
+subcritical cores with 2 - 1e-8 < S < 2: 0
+largest tail bound over these cores: 0
+branch h = 89: 23 primes below h, 37 free primes
+largest mass of a 59-set of the branch: 2 - 1/187 (so no 59-set within 1e-7 of 2: true)
+cores with S > 2 (certified): 0   ambiguous: 0   largest prime in such a core: 0   nodes 1
+truncated loops (must be 0): 0
+subcritical cores with 2 - 1e-8 < S < 2: 0
+largest tail bound over these cores: 0
+branch h = 97: 24 primes below h, 36 free primes
+largest mass of a 59-set of the branch: 2 - 1/227 (so no 59-set within 1e-7 of 2: true)
+cores with S > 2 (certified): 0   ambiguous: 0   largest prime in such a core: 0   nodes 1
+truncated loops (must be 0): 0
+subcritical cores with 2 - 1e-8 < S < 2: 0
+largest tail bound over these cores: 0
+branch h = 101: 25 primes below h, 35 free primes
+largest mass of a 59-set of the branch: 2 - 1/250 (so no 59-set within 1e-7 of 2: true)
+cores with S > 2 (certified): 0   ambiguous: 0   largest prime in such a core: 0   nodes 1
+truncated loops (must be 0): 0
+subcritical cores with 2 - 1e-8 < S < 2: 0
+largest tail bound over these cores: 0
+branch h = 103: 26 primes below h, 34 free primes
+largest mass of a 59-set of the branch: 2 - 1/263 (so no 59-set within 1e-7 of 2: true)
+cores with S > 2 (certified): 0   ambiguous: 0   largest prime in such a core: 0   nodes 1
+truncated loops (must be 0): 0
+subcritical cores with 2 - 1e-8 < S < 2: 0
+largest tail bound over these cores: 0

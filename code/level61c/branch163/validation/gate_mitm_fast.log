@@ -1,0 +1,8 @@
+gate of the rebuilt mitm_fast (prime table bound 6000) against the production logs made with the binary of branch157:
+branch139 main block 42 (BRANCH_H=139), rebuilt binary:
+BLOCK 42 slabs 8192 nL 1176172515 nQ 453184084 win 1570966590 pre 10891189 exact 4692250 full 0 hash 4da97244187072d6
+branch139/logs/main_042.log:
+BLOCK 42 slabs 8192 nL 1176172515 nQ 453184084 win 1570966590 pre 10891189 exact 4692250 full 0 hash 4da97244187072d6
+plan on branch157/cores.txt (BRANCH_H=157), rebuilt binary, then branch157 plan lines:
+cores in file (h=157) 61251  selected (contain first 39 of SEQ, excl 0) 61239  sources 123279 slots 16766976 max slots/source 512  blocks 102  band_lo 3945153273576554496
+cores in file (h=157) 61251  selected (contain first 39 of SEQ, excl 0) 61239  sources 123279 slots 16766976 max slots/source 512  blocks 102  band_lo 3945153273576554496

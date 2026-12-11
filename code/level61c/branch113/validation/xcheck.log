@@ -1,0 +1,4 @@
+wheel group 8 identical: GROUP 8 cores 1 cand 8649526 p1 2076825 p2 501357 surv 0
+main block 35 identical: BLOCK 35 slabs 8192 nL 1176147190 nQ 539509 win 1287738 pre 7650 exact 2623 full 0 hash 7379e8357482a0aa
+main block 31 identical: BLOCK 31 slabs 8192 nL 1176486965 nQ 504710 win 1205038 pre 7636 exact 3071 full 0 hash e9ef55aff16e7215
+XCHECK OK

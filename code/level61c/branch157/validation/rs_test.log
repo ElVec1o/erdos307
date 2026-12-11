@@ -1,0 +1,4 @@
+(a) brute force: instances 2689  status [["A", 262], ["HIT", 4], ["wit", 2423]]  with a solution 4  mismatches 0
+(b) planted small: 3000  open 0  missed 0
+(d) side 2 forced, brute force: instances 3000 (unperturbed plants 2089)  status [["A", 32], ["B", 220], ["HIT", 2093], ["wit", 655]]  mismatches 0
+(c) planted at real size: 30  open 19  found through side 1: 7  side 2: 4  missed 0

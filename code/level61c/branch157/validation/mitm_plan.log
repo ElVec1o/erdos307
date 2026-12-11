@@ -1,0 +1,6 @@
+cores in file (h=157) 61251  selected (contain first 39 of SEQ, excl 0) 61239  sources 123279 slots 16766976 max slots/source 512  blocks 102  band_lo 3945153273576554496  build 17.1s
+           556433408  maximum resident set size
+cores in file (h=157) 61251  selected (contain first 38 of SEQ, excl 39) 11  sources 22 slots 5632 max slots/source 256  blocks 64  band_lo 4107282860161892352  build 0.7s
+           185548800  maximum resident set size
+cores in file (h=157) 61251  selected (contain first 37 of SEQ, excl 38) 1  sources 2 slots 1024 max slots/source 512  blocks 54  band_lo 4134304457926115328  build 0.3s
+           118308864  maximum resident set size

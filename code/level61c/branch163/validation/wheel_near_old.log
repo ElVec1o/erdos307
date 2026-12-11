@@ -1,0 +1,34 @@
+cores (h=163) loaded: 23   m = 52331045326680120
+GROUP 0 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 0.0s
+GROUP 1 cores 1 cand 5968 p1 1421 p2 334 surv 0 elapsed 0.1s
+GROUP 2 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 0.1s
+GROUP 3 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 0.2s
+GROUP 4 cores 1 cand 6077 p1 1485 p2 342 surv 0 elapsed 0.2s
+GROUP 5 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 0.3s
+GROUP 6 cores 1 cand 6098 p1 1464 p2 368 surv 0 elapsed 0.3s
+GROUP 7 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 0.4s
+GROUP 8 cores 2 cand 11989 p1 2896 p2 656 surv 0 elapsed 0.5s
+GROUP 9 cores 2 cand 12083 p1 2880 p2 711 surv 0 elapsed 0.5s
+GROUP 10 cores 3 cand 18127 p1 4348 p2 1055 surv 0 elapsed 0.6s
+GROUP 11 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 0.7s
+GROUP 12 cores 1 cand 6068 p1 1466 p2 344 surv 0 elapsed 0.7s
+GROUP 13 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 0.8s
+GROUP 14 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 0.8s
+GROUP 15 cores 1 cand 6013 p1 1427 p2 332 surv 0 elapsed 0.8s
+GROUP 16 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 0.9s
+GROUP 17 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 0.9s
+GROUP 18 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 1.0s
+GROUP 19 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 1.0s
+GROUP 20 cores 1 cand 6061 p1 1477 p2 337 surv 0 elapsed 1.1s
+GROUP 21 cores 1 cand 5927 p1 1467 p2 351 surv 0 elapsed 1.1s
+GROUP 22 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 1.2s
+GROUP 23 cores 1 cand 6103 p1 1438 p2 359 surv 0 elapsed 1.2s
+GROUP 24 cores 1 cand 6028 p1 1456 p2 318 surv 0 elapsed 1.3s
+GROUP 25 cores 1 cand 6008 p1 1405 p2 350 surv 0 elapsed 1.3s
+GROUP 26 cores 2 cand 12103 p1 2911 p2 727 surv 0 elapsed 1.4s
+GROUP 27 cores 2 cand 12014 p1 2896 p2 717 surv 0 elapsed 1.5s
+GROUP 28 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 1.5s
+GROUP 29 cores 1 cand 6060 p1 1439 p2 336 surv 0 elapsed 1.5s
+GROUP 30 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 1.6s
+GROUP 31 cores 1 cand 5969 p1 1418 p2 334 surv 0 elapsed 1.6s
+DONE L 1393332344 cores 23 cand 138696 p1 33294 p2 7971 survivors 0 elapsed 1.6s (skip 0)

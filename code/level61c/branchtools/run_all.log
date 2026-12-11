@@ -1,0 +1,17 @@
+run_all start: 113 Fri Dec 11 02:23:31 +07 2026
+branch 113: lanes started, pids 73527 73528 Fri Dec 11 02:23:32 +07 2026
+branch 113: XCHECK OK | COMPLETE (h = 113: S>2 50, near 0, after witnesses < 1e6 4, after batch gcd 3, open after root search 3) | wall 482 s Fri Dec 11 02:31:34 +07 2026
+run_all end Fri Dec 11 02:31:34 +07 2026
+run_all start: 107 109 113 127 131 137 139 Fri Dec 11 02:47:22 +07 2026
+branch 107: already COMPLETE (h = 107: S>2 1, near 0, after witnesses < 1e6 0, after batch gcd 0, open after root search 0)
+branch 109: already COMPLETE (h = 109: S>2 4, near 0, after witnesses < 1e6 0, after batch gcd 0, open after root search 0)
+branch 113: already COMPLETE (h = 113: S>2 50, near 0, after witnesses < 1e6 4, after batch gcd 3, open after root search 3)
+branch 127: lanes started, pids 18681 18682 Fri Dec 11 02:47:28 +07 2026
+branch 127: XCHECK OK | COMPLETE (h = 127: S>2 3758, near 0, after witnesses < 1e6 558, after batch gcd 376, open after root search 293) | wall 875 s Fri Dec 11 03:02:03 +07 2026
+branch 131: lanes started, pids 49909 49910 Fri Dec 11 03:02:04 +07 2026
+branch 131: XCHECK OK | COMPLETE (h = 131: S>2 8977, near 1, after witnesses < 1e6 1382, after batch gcd 918, open after root search 714) | wall 863 s Fri Dec 11 03:16:27 +07 2026
+branch 137: lanes started, pids 83118 83119 Fri Dec 11 03:16:29 +07 2026
+branch 137: XCHECK OK | COMPLETE (h = 137: S>2 27819, near 1, after witnesses < 1e6 4015, after batch gcd 2662, open after root search 2129) | wall 1350 s Fri Dec 11 03:38:59 +07 2026
+branch 139: lanes started, pids 47535 47536 Fri Dec 11 03:39:01 +07 2026
+branch 139: XCHECK OK | COMPLETE (h = 139: S>2 39113, near 1, after witnesses < 1e6 6272, after batch gcd 4166, open after root search 3272) | wall 1414 s Fri Dec 11 04:02:35 +07 2026
+run_all end Fri Dec 11 04:02:35 +07 2026

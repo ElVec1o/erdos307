@@ -1,7 +1,9 @@
-# level61c (v1.77.9)
+# level61c (v1.77.9, v1.78.0)
 
 Programs and logs behind Proposition "The branch omitting 151", Remark "Two-tail supports and the law modulo 4"
-and Proposition "A slice of the split 11+50" (Section "Level 61" of the paper). Rust and PARI/GP.
+and Proposition "A slice of the split 11+50" (v1.77.9), and behind Lemma "Root search", Proposition "The branches
+omitting a prime from 107 to 163", the Corollary "every prime up to 163" and Proposition "Two identities, and a bound
+on two tails on opposite sides" (v1.78.0), all in Section "Level 61" of the paper. Rust and PARI/GP.
 
 - `branch151/`: the programs of `../level61b` with the branch prime set to 151 (`mitm.rs`, `wheel.rs`, `common.rs`,
   `near151.rs`, `wit_deep.gp`, `chk.gp`), the driver `drive.sh`, the completion check `verify.sh` (prints COMPLETE),
@@ -12,3 +14,46 @@ and Proposition "A slice of the split 11+50" (Section "Level 61" of the paper). 
   are not included; `run1150.sh` regenerates them in about two core-hours.
 - `modfour/`: `e5.gp` lists the 49,961 two-tail families with the number of primes 3 mod 4 in W, modulo 4;
   `families_t4.txt.gz` is its output (18,520 marked DEAD).
+- `branchtools/` (v1.78.0): shared sources and scripts for the branches "every prime < h in U, h not in U": `nearh.rs`
+  (enumeration of the cores with S(M) > 2 and of the cores with 2 - 1e-8 < S(M) < 2) and `wit.rs` (second enumeration
+  of the cores with S(M) > 2), `wit_deep.gp`
+  (Jacobi symbol and prime witnesses below 10^6), `bgh.gp` (prime witnesses in (10^6, 10^9] by batch gcd) and its
+  independent check `bg_chk.gp`, `rs.gp` / `rs_run.gp` (root search) and its independent check `rs_verify.gp`,
+  `wheel_fast.rs` and `mitm_fast.rs` (tails up to and beyond 2e12) with the reference programs `wheel.rs`, `mitm.rs`,
+  `mk.sh` / `mk163.sh` (create a branch folder), `run_all.sh` (runner), `summary.sh` (counts from the logs), `tpl/`
+  (per-branch scripts: `early.sh`, `lane.sh`, `xcheck.sh`, `verify.sh`, `verify_rs.sh`), and
+  `validation/near_h79_103.log` (nearh: no core with S(M) > 2 - 1e-8 when the least omitted prime is
+  79 ... 103) and `wit_h74_106.log` (wit: no core with S(M) > 2 there). See `branchtools/README.md` for the pipeline.
+- `branch107/`, `branch109/`, `branch113/`, `branch127/`, `branch131/`, `branch137/`, `branch139/`, `branch163/`
+  (v1.78.0): one folder per branch, created by `branchtools/mk.sh` (`mk163.sh` for 163). In each, `./verify.sh` must
+  print COMPLETE and `./verify_rs.sh` RS VERIFIED; `../branchtools/summary.sh H` prints the counts of the paper's table.
+  `validation/xcheck.log` (113 ... 139 and 163): two mitm blocks and one wheel group redone with the reference programs, identical lines.
+  For 163 the prime table of `mitm.rs` / `mitm_fast.rs` goes to 6000 (largest prime in an open core 4397); the
+  reference binary of its xcheck is the 6000 build too; the rebuilt `mitm_fast` reproduced block 42 of 139 and the
+  plan line of 157 (primes < 3000 only; `validation/gate_mitm_fast.log`).
+- `branch157/` (v1.78.0): the first of these branches, without the batch-gcd step; wheel and 55 main blocks
+  (0 ... 53 and 55) by `wheel.rs` / `mitm.rs`, the other 165 blocks by `mitm_fast.rs` after a gate block; main 56, 60
+  and exc38 10 redone with `mitm.rs` (`xcheck/`), no wheel cross-check. Completion check
+  `./verify_full.sh` (prints COMPLETE); root-search tests in `validation/rs_test.gp`, `rs_test.log`,
+  `rs_on_151_survivors.log`.
+- `cfbound/` (v1.78.0): `e4.gp` (continued fractions at 320 digits) and `e4b.gp` (exact integer continued fractions)
+  with their logs and the list `fam_alive.txt` of the 31,441 families marked alive in `modfour/families_t4.txt.gz`: the computer part of the bound
+  max(u,v) <= 12.67 W/Delta_0 (part CF2 of `e4.gp` is not used in the paper). See `cfbound/README.md`.
+
+Counts (cores with S(M) > 2 / near cores / left after witnesses below 10^6 / after batch gcd / open after the root
+search): 107: 1 / 0 / 0; 109: 4 / 0 / 0; 113: 50 / 0 / 4 / 3 / 3; 127: 3,758 / 0 / 558 / 376 / 293;
+131: 8,977 / 1 / 1,382 / 918 / 714; 137: 27,819 / 1 / 4,015 / 2,662 / 2,129; 139: 39,113 / 1 / 6,272 / 4,166 / 3,272;
+157: 464,338 / 11 / 74,768 / not run / 61,251; 163: 892,890 / 23 / 153,339 / 102,054 / 79,466.
+
+Limits: the cores closed by batch gcd or by the root search are covered by their certificates only (PARI `isprime`
+for the root search); `mitm_fast` and `wheel_fast` were compared with the reference programs on samples only; the
+enumeration and the witnesses below 10^6 are checked through their logs and the agreement of two programs. Branch 163
+was read separately after its run (no defect; batch-gcd and root-search certificate checks rerun, BG VERIFIED and RS
+VERIFIED). Branch 167 is not part of v1.78.0.
+
+## Run data of the branch folders
+Each `branch<h>/data.tar.gz` (checksums in `DATA_SHA256SUMS`) holds the raw run data that `verify.sh` reads: the
+core lists (`near_cores.txt.sup`, `near_cores.txt`, `cores.txt`), the survivor lists, the root-search chunks and
+certificates (`rs/`), the batch-gcd certificates (`bg/`), the wheel and mitm logs (`logs/`) and the cross-check logs.
+To re-check a branch: `cd branch<h> && tar -xzf data.tar.gz && ./verify.sh` (branch 157: `./verify_full.sh`).
+The binaries are not shipped; build them from the `.rs` sources with `rustc -C opt-level=3 -C target-cpu=native`.

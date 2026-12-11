@@ -1,0 +1,4 @@
+wheel group 18 identical: GROUP 18 cores 16 cand 138398333 p1 33221897 p2 8029698 surv 0
+main block 41 identical: BLOCK 41 slabs 8192 nL 1176458895 nQ 44167761 win 185340981 pre 1189779 exact 470945 full 0 hash df452a646d6123b2
+main block 42 identical: BLOCK 42 slabs 8192 nL 1176453985 nQ 44088816 win 184115342 pre 1161487 exact 444798 full 0 hash ff4f79f366fc476a
+XCHECK OK

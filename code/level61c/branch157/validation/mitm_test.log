@@ -1,0 +1,57 @@
+test: 3 cores, 1542 sources, 115136 slots, 52 blocks
+BLOCK 0 slabs 3 nL 0 nQ 514 win 0 pre 0 exact 0 full 0 hash 0000000000000000 tq 0.0 tl 0.0 tk 0.0 wall 0.0
+BLOCK 1 slabs 0 nL 0 nQ 0 win 0 pre 0 exact 0 full 0 hash 0000000000000000 tq 0.0 tl 0.0 tk 0.0 wall 0.0
+BLOCK 2 slabs 2 nL 1 nQ 514 win 1 pre 1 exact 1 full 0 hash 5c30446888546a84 tq 0.0 tl 0.0 tk 0.0 wall 0.0
+BLOCK 3 slabs 2 nL 0 nQ 514 win 0 pre 0 exact 0 full 0 hash 0000000000000000 tq 0.0 tl 0.0 tk 0.0 wall 0.1
+BLOCK 4 slabs 4 nL 3 nQ 1028 win 0 pre 0 exact 0 full 0 hash 0000000000000000 tq 0.0 tl 0.0 tk 0.0 wall 0.1
+BLOCK 5 slabs 7 nL 3 nQ 1542 win 0 pre 0 exact 0 full 0 hash 0000000000000000 tq 0.0 tl 0.0 tk 0.0 wall 0.1
+BLOCK 6 slabs 18 nL 5 nQ 3598 win 0 pre 0 exact 0 full 0 hash 0000000000000000 tq 0.0 tl 0.0 tk 0.0 wall 0.2
+BLOCK 7 slabs 16 nL 4 nQ 3341 win 0 pre 0 exact 0 full 0 hash 0000000000000000 tq 0.1 tl 0.0 tk 0.0 wall 0.3
+BLOCK 8 slabs 11 nL 1 nQ 2827 win 0 pre 0 exact 0 full 0 hash 0000000000000000 tq 0.1 tl 0.0 tk 0.0 wall 0.4
+BLOCK 9 slabs 36 nL 9 nQ 7710 win 0 pre 0 exact 0 full 0 hash 0000000000000000 tq 0.2 tl 0.0 tk 0.0 wall 0.6
+BLOCK 10 slabs 46 nL 14 nQ 9252 win 0 pre 0 exact 0 full 0 hash 0000000000000000 tq 0.2 tl 0.0 tk 0.0 wall 0.8
+BLOCK 11 slabs 55 nL 17 nQ 11308 win 1 pre 1 exact 1 full 0 hash 26295a01cd23376a tq 0.2 tl 0.0 tk 0.0 wall 1.0
+BLOCK 12 slabs 61 nL 19 nQ 12593 win 1 pre 1 exact 1 full 0 hash 2eba7f10045d5f98 tq 0.1 tl 0.0 tk 0.0 wall 1.2
+BLOCK 13 slabs 103 nL 20 nQ 20817 win 0 pre 0 exact 0 full 0 hash 0000000000000000 tq 0.2 tl 0.1 tk 0.0 wall 1.4
+BLOCK 14 slabs 94 nL 22 nQ 19789 win 0 pre 0 exact 0 full 0 hash 0000000000000000 tq 0.2 tl 0.1 tk 0.0 wall 1.6
+BLOCK 15 slabs 116 nL 22 nQ 24415 win 1 pre 0 exact 0 full 0 hash 0000000000000000 tq 0.2 tl 0.1 tk 0.0 wall 1.9
+BLOCK 16 slabs 176 nL 40 nQ 35209 win 2 pre 0 exact 0 full 0 hash 0000000000000000 tq 0.2 tl 0.1 tk 0.0 wall 2.2
+BLOCK 17 slabs 174 nL 35 nQ 37779 win 2 pre 1 exact 1 full 0 hash 9b29dfadd03553ce tq 0.2 tl 0.1 tk 0.0 wall 2.5
+BLOCK 18 slabs 194 nL 43 nQ 40092 win 3 pre 1 exact 1 full 0 hash 0febb88dc5fd3271 tq 0.2 tl 0.1 tk 0.0 wall 2.8
+BLOCK 19 slabs 212 nL 54 nQ 45746 win 4 pre 1 exact 1 full 0 hash 26b129b022f02f18 tq 0.2 tl 0.1 tk 0.0 wall 3.1
+BLOCK 20 slabs 274 nL 66 nQ 58853 win 4 pre 2 exact 2 full 0 hash a2a5d7c4b1bae257 tq 0.2 tl 0.2 tk 0.0 wall 3.5
+BLOCK 21 slabs 265 nL 68 nQ 56283 win 2 pre 0 exact 0 full 0 hash 0000000000000000 tq 0.2 tl 0.1 tk 0.0 wall 3.8
+BLOCK 22 slabs 298 nL 90 nQ 62708 win 3 pre 1 exact 1 full 0 hash 02c32051df7bda38 tq 0.2 tl 0.2 tk 0.0 wall 4.2
+BLOCK 23 slabs 327 nL 75 nQ 69133 win 2 pre 0 exact 0 full 0 hash 0000000000000000 tq 0.2 tl 0.2 tk 0.0 wall 4.6
+BLOCK 24 slabs 338 nL 89 nQ 71703 win 3 pre 2 exact 2 full 0 hash c96c499b32e9629c tq 0.2 tl 0.2 tk 0.0 wall 5.0
+BLOCK 25 slabs 345 nL 90 nQ 70675 win 5 pre 3 exact 3 full 0 hash 0cf25f2f68593f86 tq 0.2 tl 0.2 tk 0.0 wall 5.4
+BLOCK 26 slabs 371 nL 71 nQ 77871 win 3 pre 1 exact 1 full 0 hash 7848dc96dff2fa63 tq 0.1 tl 0.2 tk 0.0 wall 5.7
+BLOCK 27 slabs 363 nL 75 nQ 78642 win 2 pre 1 exact 1 full 0 hash 50d430f16c9c2f64 tq 0.2 tl 0.2 tk 0.0 wall 6.1
+BLOCK 28 slabs 360 nL 98 nQ 74273 win 1 pre 0 exact 0 full 0 hash 0000000000000000 tq 0.2 tl 0.2 tk 0.0 wall 6.6
+BLOCK 29 slabs 351 nL 94 nQ 74273 win 2 pre 0 exact 0 full 0 hash 0000000000000000 tq 0.2 tl 0.2 tk 0.0 wall 6.9
+BLOCK 30 slabs 336 nL 100 nQ 70418 win 2 pre 1 exact 1 full 0 hash 45f5a9aea9c375fd tq 0.2 tl 0.2 tk 0.0 wall 7.3
+BLOCK 31 slabs 349 nL 97 nQ 72731 win 6 pre 3 exact 3 full 0 hash 1b7233c02d571f43 tq 0.2 tl 0.2 tk 0.0 wall 7.7
+BLOCK 32 slabs 297 nL 82 nQ 62965 win 0 pre 0 exact 0 full 0 hash 0000000000000000 tq 0.2 tl 0.2 tk 0.0 wall 8.1
+BLOCK 33 slabs 285 nL 51 nQ 59881 win 3 pre 2 exact 2 full 0 hash d88179d9a0e850e9 tq 0.1 tl 0.2 tk 0.0 wall 8.4
+BLOCK 34 slabs 271 nL 70 nQ 55769 win 1 pre 0 exact 0 full 0 hash 0000000000000000 tq 0.2 tl 0.1 tk 0.0 wall 8.7
+BLOCK 35 slabs 224 nL 58 nQ 48059 win 0 pre 0 exact 0 full 0 hash 0000000000000000 tq 0.2 tl 0.1 tk 0.0 wall 9.0
+BLOCK 36 slabs 210 nL 65 nQ 43690 win 2 pre 0 exact 0 full 0 hash 0000000000000000 tq 0.2 tl 0.1 tk 0.0 wall 9.3
+BLOCK 37 slabs 182 nL 49 nQ 38293 win 1 pre 0 exact 0 full 0 hash 0000000000000000 tq 0.2 tl 0.1 tk 0.0 wall 9.6
+BLOCK 38 slabs 174 nL 50 nQ 34952 win 0 pre 0 exact 0 full 0 hash 0000000000000000 tq 0.2 tl 0.1 tk 0.0 wall 9.9
+BLOCK 39 slabs 121 nL 28 nQ 25186 win 1 pre 1 exact 1 full 0 hash 9423e75b13b3dced tq 0.2 tl 0.1 tk 0.0 wall 10.1
+BLOCK 40 slabs 107 nL 28 nQ 21588 win 2 pre 1 exact 1 full 0 hash c36c342c2c1bc46e tq 0.2 tl 0.1 tk 0.0 wall 10.3
+BLOCK 41 slabs 98 nL 23 nQ 21074 win 0 pre 0 exact 0 full 0 hash 0000000000000000 tq 0.2 tl 0.1 tk 0.0 wall 10.5
+BLOCK 42 slabs 65 nL 19 nQ 13107 win 0 pre 0 exact 0 full 0 hash 0000000000000000 tq 0.2 tl 0.0 tk 0.0 wall 10.8
+BLOCK 43 slabs 52 nL 15 nQ 10794 win 0 pre 0 exact 0 full 0 hash 0000000000000000 tq 0.2 tl 0.0 tk 0.0 wall 11.0
+BLOCK 44 slabs 52 nL 15 nQ 9766 win 0 pre 0 exact 0 full 0 hash 0000000000000000 tq 0.2 tl 0.0 tk 0.0 wall 11.3
+BLOCK 45 slabs 27 nL 10 nQ 5911 win 0 pre 0 exact 0 full 0 hash 0000000000000000 tq 0.2 tl 0.0 tk 0.0 wall 11.5
+BLOCK 46 slabs 14 nL 11 nQ 3084 win 1 pre 0 exact 0 full 0 hash 0000000000000000 tq 0.2 tl 0.0 tk 0.0 wall 11.7
+BLOCK 47 slabs 20 nL 11 nQ 4112 win 0 pre 0 exact 0 full 0 hash 0000000000000000 tq 0.2 tl 0.0 tk 0.0 wall 11.9
+BLOCK 48 slabs 16 nL 1 nQ 3084 win 0 pre 0 exact 0 full 0 hash 0000000000000000 tq 0.2 tl 0.0 tk 0.0 wall 12.0
+BLOCK 49 slabs 0 nL 0 nQ 0 win 0 pre 0 exact 0 full 0 hash 0000000000000000 tq 0.2 tl 0.0 tk 0.0 wall 12.2
+BLOCK 50 slabs 0 nL 0 nQ 0 win 0 pre 0 exact 0 full 0 hash 0000000000000000 tq 0.2 tl 0.0 tk 0.0 wall 12.4
+BLOCK 51 slabs 8 nL 1 nQ 1542 win 0 pre 0 exact 0 full 0 hash 0000000000000000 tq 0.1 tl 0.0 tk 0.0 wall 12.5
+JOIN  win 61 pre 24 exact 24 full 0 hash 7afd126fead9de77
+BRUTE exact 24 (all-window 24 + prefiltered 0) full 0 hash 7afd126fead9de77
+TEST PASS
+PFTEST samples 500000 prefilter-pass 190 parity-ok 145651 mismatches 0  PASS

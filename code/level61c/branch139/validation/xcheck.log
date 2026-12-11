@@ -1,0 +1,4 @@
+wheel group 27 identical: GROUP 27 cores 134 cand 1159091231 p1 278274313 p2 67267600 surv 0
+main block 51 identical: BLOCK 51 slabs 8192 nL 1175781740 nQ 459837520 win 1392832732 pre 8253453 exact 2642520 full 0 hash f905d22c662a457f
+main block 46 identical: BLOCK 46 slabs 8192 nL 1176444117 nQ 439309770 win 1725131078 pre 10914748 exact 4210651 full 0 hash 053829fc89cb684f
+XCHECK OK

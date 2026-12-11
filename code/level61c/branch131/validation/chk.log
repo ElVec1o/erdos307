@@ -1,0 +1,4 @@
+VT lines 10 conditions 600 pass 24 mismatches 0
+WIN cores 714 of 714 not-covering 0 max slack (units) 33647 window width min 2^24.682456940230771228 max 2^30.986555923853645594
+GPWHEEL y8 1 cand 855 sum 84555460935 p1 206 p2 52
+wheel core 0 to 2e8: GP = wheel_fast = wheel.rs (y8 cand sum p1 p2): 1 855 84555460935 206 52

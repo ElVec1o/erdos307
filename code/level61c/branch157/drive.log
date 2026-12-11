@@ -1,0 +1,46 @@
+rs 000 done 13:52
+rs 001 done 13:52
+rs 002 done 13:53
+rs 003 done 13:53
+rs 004 done 13:53
+rs 005 done 13:53
+rs 006 done 13:53
+rs 007 done 13:53
+rs 008 done 13:54
+rs 009 done 13:54
+rs 010 done 13:54
+rs 011 done 13:54
+rs 012 done 13:54
+rs 013 done 13:54
+rs 014 done 13:55
+rs 015 done 13:55
+rs 016 done 13:55
+rs 017 done 13:55
+rs 018 done 13:55
+rs 019 done 13:55
+rs 020 done 13:56
+rs 021 done 13:56
+rs 022 done 13:56
+rs 023 done 13:56
+rs 024 done 13:56
+rs 025 done 13:56
+rs 026 done 13:57
+rs 027 done 13:57
+rs 028 done 13:57
+rs 029 done 13:57
+rs 030 done 13:57
+rs 031 done 13:57
+rs 032 done 13:58
+rs 033 done 13:58
+rs 034 done 13:58
+rs 035 done 13:58
+rs 036 done 13:58
+rs 037 done 13:58
+RSDONE closed 13517 open 61251 of 74768 Thu Dec 10 13:58:50 +07 2026
+wheel 0 done 14:53
+wheel 1 done 15:02
+stopped by STOP file Thu Dec 10 15:02:29 +07 2026
+switched to two lanes Thu Dec 10 15:02:36 +07 2026
+GATE OK main 46 identical: BLOCK 46 slabs 8192 nL 1175936462 nQ 8082772606 win 25202472738 pre 180866129 exact 79780654 full 0 hash 3e69a077c6c14d48 Fri Dec 11 00:16:54 +07 2026
+resumed with ./lane_fast.sh Fri Dec 11 00:16:54 +07 2026
+ALLDONE (two lanes: lane.sh to main 53, lane_fast.sh after GATE OK; see lane0.log lane1.log) Fri Dec 11 01:18:11 +07 2026

@@ -1,0 +1,7 @@
+branch h = 139: 33 primes below h, 27 free primes
+largest mass of a 59-set of the branch: 2 - 1/777 (so no 59-set within 1e-7 of 2: true)
+cores with S > 2 (certified): 39113   ambiguous: 0   largest prime in such a core: 773   nodes 46944
+truncated loops (must be 0): 0
+subcritical cores with 2 - 1e-8 < S < 2: 1
+  ymax 576706397 core tail [271, 277, 283, 293, 307, 313]
+largest tail bound over these cores: 576706397

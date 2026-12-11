@@ -1,0 +1,16 @@
+largest mass of a 59-set of the branch: 2 - 1/2171 (so no 59-set within 1e-7 of 2: true)
+cores with S > 2 (certified): 464338   ambiguous: 0   largest prime in such a core: 2161   nodes 525541
+truncated loops (must be 0): 0
+subcritical cores with 2 - 1e-8 < S < 2: 11
+  ymax 3071567617 core tail [269, 281, 307, 313, 353, 439]
+  ymax 299762195 core tail [269, 271, 277, 293, 347, 619]
+  ymax 3432998395 core tail [269, 277, 281, 311, 313, 613]
+  ymax 111502474 core tail [281, 283, 293, 311, 373, 379]
+  ymax 102826266 core tail [271, 281, 283, 353, 367, 373]
+  ymax 135302342 core tail [281, 283, 293, 313, 331, 359]
+  ymax 100216467 core tail [277, 283, 293, 307, 317, 409]
+  ymax 2310351809 core tail [269, 281, 283, 293, 331, 463]
+  ymax 168807349 core tail [271, 283, 293, 311, 317, 389]
+  ymax 129873235 core tail [269, 281, 283, 293, 311, 499]
+  ymax 149628526 core tail [271, 283, 307, 317, 331, 359]
+largest tail bound over these cores: 3432998395

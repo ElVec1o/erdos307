@@ -1,0 +1,3 @@
+lists of survivors: wit_deep.gp on all 464,338 cores (A) and on the 112,071 survivors of wit.rs (B), sorted:
+bceb65ac50662799fb30e991b9e42e33c59d28db02f68f7fdcfec49e293b2f0f  A
+bceb65ac50662799fb30e991b9e42e33c59d28db02f68f7fdcfec49e293b2f0f  B

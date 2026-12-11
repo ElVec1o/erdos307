@@ -1,0 +1,4 @@
+GP deep: cores in 892890  killed: Jacobi 519392, prime factor < 1000000 : 220159, cofactor Jacobi 0  survivors 153339  largest witness used 999883
+GP deep: cores in 229983  killed: Jacobi 0, prime factor < 1000000 : 76644, cofactor Jacobi 0  survivors 153339  largest witness used 999883
+sorted survivor list, both routes: 8c44aea99013eebfb4c5f287261206adca70ef5af2aa1a4a6c07cc7b0b5bc68a  -
+(the two lines above are sums over the chunks of 50,000 cores: validation/wit_deep_chunks_A.log, _B.log)

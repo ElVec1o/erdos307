@@ -1,0 +1,1 @@
+check core 0 y8 1 lim 200000000 : sieve 874 (sum 85520242538)  direct 874 (sum 85520242538)  equal true  | chain: p1 209 p2 44 surv 0 | direct p1 209 p2 44 surv 0  counters equal true

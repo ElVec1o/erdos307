@@ -1,0 +1,1 @@
+check core 0 y8 1 lim 200000000 : join 855 (sum 84555460935)  direct 855 (sum 84555460935)  equal true  | chain: p1 206 p2 52 surv 0

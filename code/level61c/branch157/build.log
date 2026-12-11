@@ -1,0 +1,15 @@
+fdfbee685864bf6bf680a59e41a875603690dbb4c210e9466e00fab2a3dfd34d  mitm
+8f0075593f0af99299b787ddf6e81f0036511dd05056e0bb01d176a9773a728d  mitm.rs
+4b38314b01db2638d0a6548f03434e47c9f9a7c6eefc497b9b2a8e344db04106  wheel
+1becf8ba8d56cc2aee9e3511a9689ee674cd425bf6e049130ac0938609746871  wheel.rs
+97164fbe3198caac152396df6b15cd069d25c41d46f6eb5450e7c412500b77e0  common.rs
+cf8828dabaf1e32bb60ff291b39c4cf8952d553d45b6261dced7613b7167565f  cores.txt
+631a6b7fda7602ddabf77781afaac74d34bf7ab350712c33038b6773953162a8  near_cores.txt
+b10a1b12efdaf537c0354765483db6cd4537645f9c4e12abff409e87fde2797b  wit157_deep_survivors.txt
+f3cfd78e9898c6ec029dcb44d3d4db698df18176b7ef360387d555ce48acab6f  rs_run.gp
+built Thu Dec 10 14:09:43 +07 2026 with: rustc -C opt-level=3 -C target-cpu=native {wheel,mitm}.rs ; rustc 1.96.0 (ac68faa20 2026-05-25) ; gp 2.19.1
+a478698efb35ae24c428fec44edb4517c284a474062a3c3b63f04f4023c082b3  rs.gp
+(rs.gp: comment lines 4-5 reworded after the root-search phase; code unchanged)
+2026-12-11: header comments edited for release (line 1 of rs.gp and of mitm_fast.rs); binaries unchanged. New sha256:
+a478698efb35ae24c428fec44edb4517c284a474062a3c3b63f04f4023c082b3  rs.gp   (was aea74169e7ef646de2f8b14706c61ab860336d92d977bd77b7f2261863e930e1)
+2d6044f631c9be685574812c7905d3d267f5996e357de3fe16894d9bc528ba7c  mitm_fast.rs   (was 0b598ff873baf4392f27cb2f075f86bd281804dcdb4cbed41ffe66eb1b38415b)

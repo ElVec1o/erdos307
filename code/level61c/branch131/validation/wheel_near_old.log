@@ -1,0 +1,34 @@
+cores (h=131) loaded: 1   m = 52331045326680120
+GROUP 0 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 0.0s
+GROUP 1 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 0.1s
+GROUP 2 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 0.1s
+GROUP 3 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 0.1s
+GROUP 4 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 0.2s
+GROUP 5 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 0.2s
+GROUP 6 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 0.3s
+GROUP 7 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 0.3s
+GROUP 8 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 0.4s
+GROUP 9 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 0.4s
+GROUP 10 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 0.4s
+GROUP 11 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 0.5s
+GROUP 12 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 0.5s
+GROUP 13 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 0.5s
+GROUP 14 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 0.6s
+GROUP 15 cores 1 cand 702 p1 153 p2 27 surv 0 elapsed 0.6s
+GROUP 16 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 0.7s
+GROUP 17 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 0.7s
+GROUP 18 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 0.7s
+GROUP 19 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 0.8s
+GROUP 20 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 0.8s
+GROUP 21 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 0.8s
+GROUP 22 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 0.9s
+GROUP 23 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 0.9s
+GROUP 24 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 0.9s
+GROUP 25 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 1.0s
+GROUP 26 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 1.0s
+GROUP 27 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 1.0s
+GROUP 28 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 1.1s
+GROUP 29 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 1.1s
+GROUP 30 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 1.1s
+GROUP 31 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 1.2s
+DONE L 161124325 cores 1 cand 702 p1 153 p2 27 survivors 0 elapsed 1.2s (skip 0)

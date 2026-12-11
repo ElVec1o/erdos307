@@ -1,0 +1,1 @@
+check core 0 y8 3 lim 200000000 : join 883 (sum 87902878337)  direct 883 (sum 87902878337)  equal true  | chain: p1 208 p2 47 surv 0

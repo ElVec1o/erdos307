@@ -1,0 +1,9 @@
+stage 1: cores with S > 2: 892890 (two programs); near cores: 23; survivors of wit (B = 10^4): 229983
+stage 2: DONE L 1393332344 cores 23 cand 138696 p1 33294 p2 7971 survivors 0 elapsed 0.1s (skip 0)
+stage 3: GP deep: cores in 892890  killed: Jacobi 519392, prime factor < 1000000 : 220159, cofactor Jacobi 0  survivors 153339  largest witness used 999883
+stage 4: DONE cores 78000 killed 26045 open 51955 LIMMAX 1000000000 time 4676s
+DONE cores 75339 killed 25240 open 50099 LIMMAX 1000000000 time 4508s
+DONE cores 153339 killed 51285 open 102054 LIMMAX 1000000000 time 9184s (sum of the two halves) | certificates: 51285 ok 51285 bad 0  open 102054  input 153339  partition problems 0  BG VERIFIED
+stage 5: root search on 102054: closed 22588 open 79466 RS VERIFIED
+stage 6: mitm passes: main 39 0 106;exc38 38 39 65;exc37 37 38 73;  mitm test PASS (both binaries, same BLOCK lines); VT lines 570 conditions 34200 pass 1159 mismatches 0;WIN cores 79466 of 79466 not-covering 0 max slack (units) 368495 window width min 2^24.201725577349716818 max 2^34.45514066690607424;GPWHEEL y8 1 cand 874 sum 85520242538 p1 209 p2 44;wheel core 0 to 2e8: GP = wheel_fast = wheel.rs (y8 cand sum p1 p2): 1 874 85520242538 209 44;
+EARLY DONE H=163: S>2 892890, near 23, after witnesses<1e6 153339, after batch gcd 102054, open after root search 79466

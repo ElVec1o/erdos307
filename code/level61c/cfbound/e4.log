@@ -1,0 +1,6 @@
+CF1: families 31441  convergents with q | W (q<=sqrt W), total 276375, max per root 14  hits (p = q') 1087
+CF1: resulting bound max(u,v) <= 13.5 W/Delta0 ranges over families from 10^115.10320258360802963 to 10^118.21422718589000427
+CF2: (family, tooth) pairs 900  q range up to 10^28.574245529818635046..10^28.769805690937945554  convergents with q | W 9051  hits 36
+  HIT CONTROL (planted, expected) q=10281390
+candidate splits tested exactly by Cramer: integral 0
+control: planted convergent found = 1

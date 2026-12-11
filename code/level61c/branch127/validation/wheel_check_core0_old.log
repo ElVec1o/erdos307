@@ -1,0 +1,1 @@
+check core 0 y8 1 lim 200000000 : join 872 (sum 87233281520)  direct 872 (sum 87233281520)  equal true  | chain: p1 215 p2 51 surv 0

@@ -1,0 +1,5 @@
+tables: 664579 primes <= 10000000, 1228 witness primes <= 10000, t=0.6s
+WIT h in [131,131] B=10000 : W-leaves=1412 ambiguous=0 t=2s
+  h ; supercritical cores ; killed by Jacobi (J) ; killed by small witness (W) ; by both ; survivors ; two-tail W
+  h= 131      8977      5613      3439      2144      2069      0
+  total       8977      5613      3439      2144      2069

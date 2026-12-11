@@ -1,0 +1,93 @@
+5038f2bd69669059587a44f857f3a8a747050cadaa4827cc41c2e0326ecdcee9  mitm
+55da00ca514f5d94670dac70935689a893334da34848415ea41ae9f137f702f2  mitm.rs
+1586aecb671f8f724e716b7925a1f9c09c9a7f79db2eef97582402d31d52ee89  wheel
+fca18e3aa63345d6503495a23f6b99496ab271a2a9af952534270fae638e0253  wheel.rs
+b0d38a6cd977689cbc7601f5fe876510db8fbcadc01c0642869d13adea7bacb8  common.rs
+b412306aeddb9756b7bd04de192b5608b66fd99fc63dabbefc77d2aae5bb9534  mitm_fast
+0dec25017eb507a3d6bb6addc6d636fa9b2edb4e85483f6f25d0cef4e53970d4  mitm_fast.rs
+ea4d6e68a76a2cf2042daa483bc46246ef27a8411e5e2411b1e72aeed1e606de  wheel_fast
+7f5b8887ecf788c230288bb098f67ee62b95666106d2e661e33abd5923b5bb02  wheel_fast.rs
+09a46163f6e13cebaba34d5727695f29e3fa662891507be33401daa49d9583a6  nearh
+002b30c25bee93e7a40212c9ce803b4646ead3462aa0f79833fc11a118ad5212  nearh.rs
+3f4e0b5e18930e593d7c53787505d7d6def17ac6d42ca2cda1f224faa78eaee9  wit
+bda52197e045dd587c894f31a310b952f688b6450e6770ba47f9b9dbe117f32e  wit.rs
+2c5061393d07e482891472cfb54169f1f2064c21442959225545c13e9004ac01  bg_chk.gp
+d357dcb05b5bf9caad7c84ce9094c62dc120e6bc8a078d37c1759fbd40d320f1  bgh.gp
+a82bed3c173edfc86d276eda9584f9e5d3934ac71d8576e497d5b58135d97c4d  chkh.gp
+a478698efb35ae24c428fec44edb4517c284a474062a3c3b63f04f4023c082b3  rs.gp
+f3cfd78e9898c6ec029dcb44d3d4db698df18176b7ef360387d555ce48acab6f  rs_run.gp
+f5b527977b71253d8db206f1106868ee930fec32dc2b732c6c9f02f14ed39a64  rs_verify.gp
+e128ae4f9e81a76db0663051161ceade9fa3b48dc74a591544fa512506ea288a  wit_check.gp
+e97781855f5e7c2312fb2e08c5ff82c26ba2b3055e7700470f6e93fcc69ec223  wit_deep.gp
+1d7e3b955f415a75ef9dab240088414a95b6c51f47afb15c1e23a3cd04a930c7  early.sh
+573632dc5457607cd2d051d5bdc6dcea2d718ff0f498c0c48ba520a923d44e60  lane.sh
+42957297f00fab0130573562654232691f3c301a3211231ddf00e2d3704bd807  verify.sh
+6c6438715f40db2f828945905c5e00aa11a68c79f1db3956d61768be0b42e91c  verify_rs.sh
+7ee53256249100e61e162b2b52b9f0d9321c97bf5ce82b4ef64ebb1d3b148d2e  xcheck.sh
+built Fri Dec 11 05:35:11 +07 2026 with: rustc -C opt-level=3 -C target-cpu=native ; rustc 1.96.0 (ac68faa20 2026-05-25) ; gp 2.19.1
+mitm_fast: REBUILT here from ../branchtools/mitm_fast.rs with the prime table bound 3000 -> 6000; wheel_fast, nearh, wit: built in ../branchtools
+diff from ../branchtools (mitm_fast.rs):
+122c122
+<         let ps: Vec<u64> = (2..3000u64).filter(|&n| (2..n).take_while(|d| d * d <= n).all(|d| n % d != 0)).collect();
+---
+>         let ps: Vec<u64> = (2..6000u64).filter(|&n| (2..n).take_while(|d| d * d <= n).all(|d| n % d != 0)).collect();
+124,125c124,125
+<         let mut pst = vec![0u64; 3000];
+<         let mut idx = vec![u16::MAX; 3000];
+---
+>         let mut pst = vec![0u64; 6000];
+>         let mut idx = vec![u16::MAX; 6000];
+350c350
+<     for n in 2..3000u64 {
+---
+>     for n in 2..6000u64 {
+diff from ../branch157 (mitm.rs, wheel.rs, common.rs):
+2,3c2,3
+< // Core = 60 primes M (U minus its largest prime y), branch "157 not in U": lines of the survivor file
+< // that contain 151 and do not contain 157.
+---
+> // Core = 60 primes M (U minus its largest prime y), branch "163 not in U": lines of the survivor file
+> // that contain 157 and do not contain 163.
+90c90
+< /// Reads the cores of the branch h = 157 (60 primes, contain 151, do not contain 157).
+---
+> /// Reads the cores of the branch h = 163 (60 primes, contain 157, do not contain 163).
+100c100
+<         if pr.len() == 60 && pr.contains(&151) && !pr.contains(&157) {
+---
+>         if pr.len() == 60 && pr.contains(&157) && !pr.contains(&163) {
+1c1
+< // mitm.rs : large-tail search (y > LCUT) for ALL cores of the branch "157 not in U" in ONE shared join.
+---
+> // mitm.rs : large-tail search (y > LCUT) for ALL cores of the branch "163 not in U" in ONE shared join.
+88c88
+<         let ps: Vec<u64> = (2..3000u64).filter(|&n| (2..n).take_while(|d| d * d <= n).all(|d| n % d != 0)).collect();
+---
+>         let ps: Vec<u64> = (2..6000u64).filter(|&n| (2..n).take_while(|d| d * d <= n).all(|d| n % d != 0)).collect();
+90,91c90,91
+<         let mut pst = vec![0u64; 3000];
+<         let mut idx = vec![u16::MAX; 3000];
+---
+>         let mut pst = vec![0u64; 6000];
+>         let mut idx = vec![u16::MAX; 6000];
+280,281c280,281
+<     for n in 2..3000u64 {
+<         if n != 157 && (2..n).take_while(|d| d * d <= n).all(|d| n % d != 0) {
+---
+>     for n in 2..6000u64 {
+>         if n != 163 && (2..n).take_while(|d| d * d <= n).all(|d| n % d != 0) {
+1122c1122
+<                 "cores in file (h=157) {}  selected (contain first {} of SEQ, excl {}) {}  sources {} slots {} max slots/source {}  blocks {}  band_lo {}  build {:.1}s",
+---
+>                 "cores in file (h=163) {}  selected (contain first {} of SEQ, excl {}) {}  sources {} slots {} max slots/source {}  blocks {}  band_lo {}  build {:.1}s",
+1c1
+< // wheel.rs : small-tail search for the branch "157 not in U" at |U| = 61.
+---
+> // wheel.rs : small-tail search for the branch "163 not in U" at |U| = 61.
+182c182
+<     eprintln!("cores (h=157) loaded: {}   m = {}", cores.len(), w.m);
+---
+>     eprintln!("cores (h=163) loaded: {}   m = {}", cores.len(), w.m);
+2026-12-11: header comments edited for release (line 1 of rs.gp and of mitm_fast.rs); binaries unchanged. New sha256:
+a478698efb35ae24c428fec44edb4517c284a474062a3c3b63f04f4023c082b3  rs.gp   (was aea74169e7ef646de2f8b14706c61ab860336d92d977bd77b7f2261863e930e1)
+0dec25017eb507a3d6bb6addc6d636fa9b2edb4e85483f6f25d0cef4e53970d4  mitm_fast.rs   (was 0a41f9c6f1c340469d96e9cf253c9cc6de27346868371bd715f8d187d5bf4880)
