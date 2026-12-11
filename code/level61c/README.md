@@ -44,7 +44,7 @@ on two tails on opposite sides" (v1.78.0; branch 167 and the primality certifica
   from `pc_lib.gp` only (Euler's criterion, own Tonelli-Shanks, core primes trial-divided). `extract.gp`: the census
   of the certificates. Logs `logs/gen.log` (generator, branches 131 ... 167; 127 in an earlier run, not in this log), `logs/verify_<h>.log` (all RS CERT VERIFIED, problems 0).
   Archives `branch<h>/primecert.tar.gz`: those of 127, 131, 137, 139 (2.6 MB in all) are in git; those of 157, 163,
-  167 (20, 34, 50 MB; 104.2 MB in all) are release assets of v1.78.1 (GitHub release and Zenodo). SHA-256 of all seven in
+  167 (20, 34, 50 MB; 104.2 MB in all) are assets of the GitHub release v1.78.1, named `branch<h>_primecert.tar.gz` (rename to `branch<h>/primecert.tar.gz`; the Zenodo record of v1.78.1 holds the source tree only). SHA-256 of all seven in
   `PRIMECERT_SHA256SUMS` (run `shasum -a 256 -c branchtools/primecert/PRIMECERT_SHA256SUMS` from this folder).
   To re-check a branch: `cd branch<h> && tar -xzf data.tar.gz && tar -xzf primecert.tar.gz && cd .. &&
   branchtools/primecert/verify_rs_cert.sh branch<h>` (prints RS CERT VERIFIED; branch 167 about 25 min on one thread).

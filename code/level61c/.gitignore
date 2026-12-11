@@ -31,7 +31,7 @@ branchtools/run_all.pid
 branch*/validation/wit
 branch*/validation/*survivors.txt.gz
 # primality certificates (v1.78.1): unpacked folders are not shipped; the archives of 157, 163, 167 (20 + 34 + 50 MB, 104.2 MB in all)
-# are release assets (GitHub release v1.78.1 and Zenodo), checksums in branchtools/primecert/PRIMECERT_SHA256SUMS
+# are assets of the GitHub release v1.78.1 (branch<h>_primecert.tar.gz), checksums in branchtools/primecert/PRIMECERT_SHA256SUMS
 branch[0-9]*/primecert/
 branch157/primecert.tar.gz
 branch163/primecert.tar.gz

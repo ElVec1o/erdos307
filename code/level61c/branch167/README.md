@@ -13,6 +13,6 @@ Differences from branch163:
   `validation/xcheck.sh.orig_2026_12_11`).  `run_all.sh 167` then found every unit done (`../branchtools/run_all_167.log`).
 - Root-search certificates: primality of the 33,513 large primes by explicit certificates, checked by
   `../branchtools/primecert/verify_rs_cert.sh` (`../branchtools/primecert/logs/verify_167.log`: RS CERT VERIFIED, 77 chunks).
-  The certificate archive `primecert.tar.gz` (50 MB) is a release asset (GitHub release v1.78.1, Zenodo), not in git;
+  The certificate archive `primecert.tar.gz` (50 MB) is an asset of the GitHub release v1.78.1 (`branch167_primecert.tar.gz`; not in the Zenodo record, which holds the source tree only), not in git;
   SHA-256 in `../branchtools/primecert/PRIMECERT_SHA256SUMS`.
 Counts: `../branchtools/summary.sh 167`.  Completion: `tar -xzf data.tar.gz && ./verify.sh` (must print COMPLETE), `./verify_rs.sh`.
