@@ -747,8 +747,9 @@ The present paper uses no statement of other authors.
 
 The source of this paper, of \cite{Bonfioli2026}, and every program, log and certificate behind the numbers above are
 public: in the repository \url{https://github.com/ElVec1o/erdos307}, except three certificate archives, which are files
-of its release (see below). All are archived on Zenodo under the concept DOI \texttt{10.5281/zenodo.20684626};
-version 1.78.1 adds the branch $167$ and the primality certificates to version 1.78.0
+of its release (see below). The repository is archived on Zenodo under the concept DOI \texttt{10.5281/zenodo.20684626}
+(the archive holds the repository, not the release files);
+version 1.78.1 (DOI \texttt{10.5281/zenodo.25105023}) adds the branch $167$ and the primality certificates to version 1.78.0
 (DOI \texttt{10.5281/zenodo.25084301}). The relevant directories are:
 \begin{itemize}[leftmargin=1.4em]\raggedright
 \item \texttt{code/level61b/}: the height bound (\texttt{l61v3.rs} and its logs, including
@@ -762,7 +763,7 @@ completion check;
 $79\le h\le103$; and \texttt{primecert/}: the generator \texttt{gen.gp} of the primality certificates of step (ii$''$), the
 checker \texttt{pc\_lib.gp} with \texttt{rs\_verify\_cert.gp} and \texttt{verify\_rs\_cert.sh}, the logs, and the SHA--256
 sums of the certificate archives (the archives \texttt{branch}$h$\texttt{/primecert.tar.gz}; those of $h=127,\dots,139$ are in the repository, those of $h=157,163,167$, $104$
-MB in all, are files of the release and of the Zenodo record);
+MB in all, are files of the GitHub release v1.78.1 only, not of the Zenodo record; their SHA--256 sums are in the repository);
 \item \texttt{code/level61c/branch}$h$\texttt{/} for $h=107,\dots,139$, $157$, $163$, $167$: per--branch configuration, run data
 (\texttt{data.tar.gz}, with checksums in \texttt{DATA\_SHA256SUMS}), the cross--check logs, and the completion checks
 \texttt{verify.sh} (which prints \texttt{COMPLETE}) and \texttt{verify\_rs.sh};
