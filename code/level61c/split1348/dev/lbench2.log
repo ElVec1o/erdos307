@@ -1,0 +1,4 @@
+LBENCH s2=2.274e-3 fam=1 C1: nint=2 cand=4639755 work=82136019 narrow=0 kill0=0 garner_big=4639755 pass=0 exact=0 dpos=0 C2: cand=936058 work=33246476 casc=0 surv=0 h=b737894622b3b850 t=7.94s
+LBENCH s2=4.381e-4 fam=1 C1: nint=2 cand=10569699 work=81758856 narrow=0 kill0=0 garner_big=10569699 pass=0 exact=0 dpos=0 C2: cand=2018305 work=32928158 casc=0 surv=0 h=0ef25bdd236ce0b8 t=14.49s
+LBENCH s2=2.228e-4 fam=1 C1: nint=2 cand=15154301 work=81756088 narrow=0 kill0=0 garner_big=15154301 pass=0 exact=0 dpos=0 C2: cand=2803629 work=32823153 casc=0 surv=0 h=e7d6f73830778632 t=19.74s
+MEMGUARD peak_kb=132096 killed=0 rc=0 cmd=cf1/target/release/cf1 lbench 3

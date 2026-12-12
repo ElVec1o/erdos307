@@ -1,0 +1,2 @@
+slicecmp first=7 m=7: new kept=7985 hash=239c8cf45d941454 leaves=34124 t=0.0s | old kept=7985 hash=239c8cf45d941454 t=0.0s OK
+MEMGUARD peak_kb=2480 killed=0 rc=0 cmd=./target/release/sides k9 slicecmp 7 l1

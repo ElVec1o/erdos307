@@ -51,9 +51,10 @@ the search space and not the solution set. At level $61$, the first open one,
 $\prod(P\cup Q)<10^{567}$. No fixed--shape family of any growth rate can produce a solution, which
 closes the Th\=abit--Euler programme that is the classical technique for problems of this kind.
 
-For the coprime relaxation recorded with the problem we show that the solutions containing the
-element $1$ are exactly the primary pseudoperfect numbers, so that case is equivalent to Erd\H{o}s
-Problem~\#313; the $1$--free case needs $1414$ members and carries an obstruction \#313 does not.
+For the coprime relaxation recorded with the problem we show that the two--member solutions
+containing the element $1$ whose other side consists of primes are exactly the primary pseudoperfect
+numbers, so that case is equivalent to Erd\H{o}s Problem~\#313 (without the restriction to primes,
+Sylvester's sequence gives infinitely many); the $1$--free case needs $1414$ members and carries an obstruction \#313 does not.
 
 Much of this is formalised in Lean~4. The main library, which contains the barrier as far as
 $|P\cup Q|\ge60$, uses only the three standard axioms and no evaluation outside the kernel. The step
@@ -95,7 +96,11 @@ means: a mass bound on the free tail in the pair sector, and in the single--tail
 enumeration and a tail sieve, one for each of two ranges of the tail. It is computer--assisted and
 only partly formalised: the split enumeration is not in Lean. A part of level~$61$ is excluded as well: no
 solution of that size has its \emph{core} (the primes on the side of its largest prime, that prime
-excepted, multiplied together) in either of two explicit families; this too is computer--assisted, is not formalised, and does not close level~$61$. A heuristic model and a breeder form for
+excepted, multiplied together) in either of two explicit families; this too is computer--assisted, is not formalised, and does not close level~$61$.
+By further computations of our own, every solution with $|P\cup Q|=61$ contains every prime up to $167$, and neither
+of its members has exactly $k$ primes for $5\le k\le13$ (the case $k=6$ by hand), so each member has between $14$
+and $47$ primes.
+A heuristic model and a breeder form for
 certificate search are included.
 \end{abstract}"""
 

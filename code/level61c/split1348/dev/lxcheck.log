@@ -1,0 +1,5 @@
+LXCHECK fam=0 regime=0 find: cand=4884 inwin=4884 h=c4193f4416c80155 | f64: cand=4893 inwin=4884 h=c4193f4416c80155 agree=true
+LXCHECK fam=0 regime=1 find: cand=1028 inwin=1028 h=9f823e117e56182a | f64: cand=1029 inwin=1028 h=9f823e117e56182a agree=true
+LXCHECK fam=1 regime=0 find: cand=8891 inwin=8891 h=9767828887b23cab | f64: cand=8899 inwin=8891 h=9767828887b23cab agree=true
+./memguard.sh: line 12: 24394 Killed: 9               nice -n 19 "$@"
+MEMGUARD peak_kb=1644592 killed=1 rc=137 cmd=cf1/target/release/cf1 lxcheck 4 1000000000

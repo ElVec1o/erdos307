@@ -1,0 +1,3 @@
+WEAKCMP weak_all=false fam=8518 special=0 strong=8518 weak=0 unres=0 steps=822451 generic=42590 fallback=0 conv=805415 flagged=0 stages=[0, 0, 0, 0, 0, 0, 0, 0] surv=0 min_margin=15.6445 max_lnM=58.8144 min_S-2=2.712056e-8 h=0000000000000000 t=0.09s
+WEAKCMP weak_all=true fam=8518 special=0 strong=8518 weak=0 unres=0 steps=822451 generic=42590 fallback=0 conv=805415 flagged=805415 stages=[542470, 250030, 12915, 0, 0, 0, 0, 0] surv=0 min_margin=15.6445 max_lnM=58.8144 min_S-2=2.712056e-8 h=2bcba8a1b9c56f94 t=0.21s
+MEMGUARD peak_kb=8176 killed=0 rc=0 cmd=./cf1_bin weakcmp 499

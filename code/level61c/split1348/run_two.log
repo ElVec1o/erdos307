@@ -1,0 +1,5 @@
+run_two start Sat Dec 12 07:00:34 +07 2026
+run_two end Sat Dec 12 21:41:10 +07 2026
+Part CF: u=148503 pairs=2852033824 (recount 2852033824); strong=1838393638 weak=1013640186 conv=299927022530 flagged=108021438914 min_margin=0.0000
+Part L : families=31481 (fam2 31481); C1 cand=356641306859 narrow=0 crt_pass=0 exact=0  C2 cand=65098462099 cascade_pass=0
+COMPLETE

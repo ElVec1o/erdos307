@@ -1,0 +1,13 @@
+default(parisizemax, 2*10^9);
+read("k9_check.gp");
+W=famline("prod/fam2_k9.txt",0); t=getabstime(); print("II fam=0 cnt=",chk2(W)," ms=",getabstime()-t);
+  ***   Warning: increasing stack size to 512000000.
+II fam=0 cnt=3 ms=158517
+III fam=0 cnt=2 ms=13099
+MEMGUARD peak_kb=653120 killed=0 rc=0 cmd=gp -q logs/k9/g3.gp
+
+real	3m22.603s
+user	2m53.352s
+sys	0m7.661s
+
+[exited with code 0]

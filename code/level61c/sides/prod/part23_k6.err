@@ -1,0 +1,19 @@
+        2.40 real         0.89 user         1.10 sys
+           101416960  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                6445  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 917  voluntary context switches
+                7044  involuntary context switches
+         29288648410  instructions retired
+          6909897860  cycles elapsed
+           100467144  peak memory footprint
+MEMGUARD peak_kb=99856 killed=0 rc=0 cmd=/usr/bin/time -l ./target/release/sides part23 6 prod/fam2_k6.txt prod/fam3_k6.txt prod/part23_k6.out

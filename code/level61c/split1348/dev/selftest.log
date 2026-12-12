@@ -1,0 +1,9 @@
+sample: 2000 families (every 997-th)
+CFCHECK ok: 2000 families x 2 roots, 1600000 partial quotients identical (fast: generic 10000 fallback 0)
+PLANTED ok: 10000 planted (W, A) flagged exactly once (tried 20742, skipped 10742 with S'<=2 or premise false; fallback steps 1786)
+BRUTE ok: 2308656 subsets A of small analogues checked; 530 satisfy Legendre's hypothesis, all listed as convergents by the engine
+MEMGUARD peak_kb=4256 killed=0 rc=0 cmd=cf1/target/release/cf1 selftest 997
+
+real	0m6.278s
+user	0m5.600s
+sys	0m0.239s

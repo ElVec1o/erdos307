@@ -1,0 +1,4 @@
+stab segs=199844 list=112146
+setup t=0.2s
+probe p12 shard=0/128 leaves=188492794 kept=13468580 noinv=8425532 fsurv=0 uq=203676 win=22725 sub=246 look=0 p1pass=0 casc=0 surv=0 t=6.2s
+MEMGUARD peak_kb=78672 killed=0 rc=0 cmd=./target/release/sides k9 probe p12 128 0

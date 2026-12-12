@@ -1,6 +1,6 @@
 # On the equation n″ = n and Erdős Problem #307
 
-**Version 1.78.1 · 12 December 2026** · Erdős #307 is **open**; this repository holds the paper, its Lean formalization, and every program behind its numbers.
+**Version 1.78.2 · 12 December 2026** · Erdős #307 is **open**; this repository holds the paper, its Lean formalization, and every program behind its numbers.
 
 **Author:** Vico Bonfioli — <vicobonfioli@gmail.com>
 
@@ -78,8 +78,8 @@ the Ufnarovski–Åhlander / Kovič `n″ = n` literature in both directions.
   machine-checked in Lean 4** (`erdos307_sixty`: the search's completeness is proved, not assumed;
   the enumeration's `dfs_run` step runs under the kernel's own `decide`, with no `native_decide`).
   The product
-  bounds `Π₆₀ > 2.46 × 10¹¹⁵` and `min(∏P,∏Q) > 3.5053 × 10⁵⁷` are proved in the paper, not in Lean:
-  `erdos307_sixty` proves `|P ∪ Q| ≥ 60` only. The coprime variant with `1 ∉ P∪Q` inherits the
+  bounds `Π₆₀ > 2.46 × 10¹¹⁵` and `min(∏P,∏Q) > 3.5053 × 10⁵⁷` are also in Lean (`erdos307_close59_sharp`,
+  `lean/Erdos307/BarrierSharp.lean`, from `erdos307_sixty`). The coprime variant with `1 ∉ P∪Q` inherits the
   `≥ 60` bound (Cor. coprime60).
 - **Part of level 61 (computer-assisted, not formalised; `prop:level61cores`).** At `|P ∪ Q| = 61`, write the side
   of the largest prime `q` as `a = q·d`. No solution has `d` (> 1) squarefree with all primes ≤ 61 and at most 10 of
@@ -111,7 +111,7 @@ the Ufnarovski–Åhlander / Kovič `n″ = n` literature in both directions.
   that kills cycles of *every* length (`thm:halflyap`, Lean-verified, no `native_decide`). Above mass
   2 the criterion is **false**: no real `λ` makes `log σ(n) < λ(σ(n) − σ(n'))` hold throughout. The
   witness is `n₀` = the product of the 68 primes in `[7,373]` other than `307, 317, 359`, for which
-  `n₀' = 2·3·5·C` with `C` a 141-digit prime (ECPP certificate), so `σ(n₀') = 31/30 > σ(n₀) > 1` and
+  `n₀' = 2·3·5·C` with `C` a 141-digit prime (ECPP certificate), so `σ(n₀') = 31/30 + 1/C > σ(n₀) > 1` and
   both sides of the inequality have the wrong sign (`thm:lyapfalse`, Lean-verified). The hypothesis
   `σ(n·n') < 2` is therefore not an artefact of the method but exactly sharp. Consequently
   `n₀'' > n₀`: the ratio `r = σ(n)σ(n')`, whose value `1` *is* a solution, takes values on both sides
@@ -172,6 +172,56 @@ the Ufnarovski–Åhlander / Kovič `n″ = n` literature in both directions.
   certificate archives of the branches 157, 163, 167 (104.2 MB) are release assets, with SHA-256 in the repository. A
   self-contained account of the level-61 results (height bound, branches 107 to 167, two tails on opposite sides):
   `paper/level61/level61.pdf`.
+- **The sizes of the two members at level 61** (v1.78.2; `lem:l61local`, `prop:l61sides`, `cor:l61sizes`): no solution
+  with `|P ∪ Q| = 61` has a member with exactly k primes for 5 ≤ k ≤ 13. With our earlier bounds for two, three and four
+  primes, each member has between 14 and 47 primes. The case of six primes is by hand and in Lean
+  (`lean/Erdos307/L61Sides.lean`, with `lem:l61local` in the form of L61Sides.lean: part (c) at |U|=61, (b) as divisibility,
+  and the local law `S(P) ≡ q (mod q²)` for `q ∈ Q`); the others are computer-assisted,
+  by our own runs, and not formalised: `code/level61c/sides/` (5, 7, 8, 9, 10), `code/level61c/split1150full/` (11; this
+  supersedes the slice `prop:l61split1150` of v1.77.9), `code/level61c/split1249/` (12) and `code/level61c/split1348/` (13). The cases 5, 7, 8, 9, 10,
+  12 and 13 use `cor:l61n167`; 11 does not; 11, 12 and 13 also use the law modulo 4 (`prop:onemodfour`). Cases (II)/(III) of each program, and the search (i) for 11, rest on one
+  implementation, and 12 was not independently re-implemented (its item counts for two or more primes above 167 rest
+  on one derivation); some exact stages were reached only by planted tests; the listed counts are those of the filters
+  (supersets of the exact lists). For 9, the pruning of the search is checked on reduced ranges and one full slice
+  only, cases (II)/(III) were not re-implemented in full, one window table uses floating point with an assumed error
+  bound, and one set reached the exact test of case (I), killed by a compositeness witness. Y. Qiao's
+  Lean development states that each member has at least five primes (earlier than ours, which are separate proofs), and
+  his notes that each member has at least 11 primes and that the split 12+49 is impossible; we have not checked these
+  statements and do not use them (his size bound for 11 primes and his remark that at most two primes exceed 3000 agree with
+  our independent re-derivations in steps F2/F3, with credit). The lower bound 14 per side rests on our own
+  computer-assisted runs only (his notes state at least 11).
+  The case 13 (split 13+48): if z = max P is the only prime above 3000 (Z_13 = 19,594,951 ≤ z, and in fact
+  z ≥ 1.457·10³⁸ ≈ e^87.87), x = S(P \ {z}) satisfies x(S(W) − x) = 1 − D(A)²/D(W), so by Legendre's theorem it is a
+  convergent of a root of Y² − S(W)Y + 1 with a large next partial quotient; all 416,435,613 sets W were treated
+  (3.94·10¹⁰ convergents, 52,261 flagged, all excluded exactly). With a second prime u > 3000: u ≤ 2·10⁶ by the same
+  continued fractions on W ∪ {u} (148,503 primes u, 2,852,033,824 pairs, 0 survivors, 0 unresolved); u > 2·10⁶ over the
+  31,481 supports of 59 primes left by the law modulo 4, by window listing with exact congruences for u (u in Q:
+  356,641,306,859 candidates) or at the primes of P (u in P: 65,098,462,099 candidates), 0 passes. Computer-assisted:
+  exhaustive Rust programs in exact integer arithmetic, using `cor:l61n167` and the mod-4 law. Floating point is used
+  only for the bound M_W (margin 10⁻⁶ in the logarithm) and to choose padded listing windows. The window lister was
+  cross-checked against an independent lister on a few families at smaller windows only (agreement at up to about
+  2.4·10⁵ candidates, against about 10⁷ per family in production), the accepting side of the congruences for u in P
+  was never exercised, and no end-to-end planted instance exists for u > 2·10⁶. One implementation, read once
+  independently (no defect), not re-implemented. Level 61 is not closed.
+- **Corrections** (v1.78.2, found by the Lean formalization): four auxiliary statements printed up to v1.78.1 were false
+  or did not follow, and now read as Lean proves them. `prop:levelstructure`: with mass `≥ c` the conclusions are
+  `1/p > T_{n+1} − c ⟹ p ∈ U` and `max U ≤ 1/(c − T_{n−1})` (the strict forms need mass `> c`; counterexamples
+  `c = 1/3`, `U = {3}` and `c = 5/6`, `U = {2,3}`). `prop:massladder`: the second bound `(k−j+1)/(2−T_{j−1})` holds
+  only for `j ≤ 59`. `prop:divrelax`: for nonempty `P`, `Q`, `|P ∪ Q| ≥ 59` (not 60). `thm:rhobarrier`: `ρ < 1` for
+  `n ≤ 2.09·10⁵⁶` (not `n < 10^56.5`). No other result uses the removed parts; the barrier, level 60, the level-61
+  results and the table of `prop:levelstructure` are unchanged. A second round found more: `cor:cost`: the bound
+  `√(Π_{n(r)}/T_{n(r)})` holds for `a`, and for `a′` only times `σ(a)` (`a = 21`, `a′ = 10` violated the printed
+  `min(a, a′)` form); `cor:threethirteen`: the two-member solutions `({1, β−1}, B)` of the coprime relaxation are the
+  primary pseudoperfect numbers only when `B` consists of primes (`B = {2,3,7,43,1807}` solves the relaxation, and
+  Sylvester's recursion gives infinitely many such solutions unconditionally), so Erdős #313 is equivalent to the
+  infinitude of these solutions with `B` prime, not of all of them; `prop:tailbound`: `q` is either root of its
+  quadratic, so only the upper bound (which is what is used) is claimed; `thm:lyapfalse`: `σ(n₀′) = 31/30 + 1/C`, not
+  `31/30` exactly; `prop:lvl60factor`: at most `2^ω(A_S)` square roots; `cor:secondbarrier`: the line member must be squarefree (`N = 16` has `N′ = 2N`). A third round: `cor:growthscale`: the bound
+  `log₂X ≥ √(n(2g) log₂g)` holds for even `L` (and for rate `≥ g` at every step); for general `L`, `2g` becomes
+  `g·L/⌈L/2⌉` (`L = 1`, `210 → 247` violated the old form); `prop:coprimesieve`: `B` must consist of integers `≥ 2`
+  (`A = {2,3}`, `B = {1,5}` violated it); `cor:splitexact`: "the identity holds iff `D ∣ N`" needs `∂(β) = qα`, which the
+  proof used; `prop:split`: the bound `59` is attained by the mass relaxation, not by a two-cycle. None of these changes
+  another result.
 - **Three independent blocks on the existence route**, no two the same obstruction: the construction
   has zero free slots (`∏Q = a′` exactly); no purely algebraic argument can work (it would refute
   `thm:ff`); and a large family of sequences does not help, since the union stays logarithmically thin.
@@ -212,9 +262,9 @@ CITATION.cff   citation metadata; its version field is the released version
 LICENSE        licence for the repository
 .gitignore     excludes private/, which never ships
 
-paper/   erdos307-core.pdf       — the paper (34 pp; the results)
-         erdos307-computational.pdf — the computational companion (45 pp; certificate, split sieve, pair sector)
-         erdos307-obstructions.pdf  — the obstructions companion (37 pp; places, potentials, two closures)
+paper/   erdos307-core.pdf       — the paper (35 pp; the results)
+         erdos307-computational.pdf — the computational companion (51 pp; certificate, split sieve, pair sector)
+         erdos307-obstructions.pdf  — the obstructions companion (38 pp; places, potentials, two closures)
          erdos307-analytic.pdf      — the analytic companion (48 pp; density theorem, square sieve)
          erdos307.tex            — the single source both are generated from
 lean/    Lean 4 (mathlib v4.30.0) formalization of the rigidity and barrier results (core: `lean/Erdos307`; tier V2: `lean/Erdos307/Computational`, `lean/QNative`)
@@ -233,9 +283,11 @@ data/certs/   independently checkable ECPP primality certificates: the immune fa
   derived from `erdos307.tex`, never hand-edited, so they cannot drift; `code/check_consistency.sh`
   compares the label sets to enforce that.
 - **Lean:** `cd lean && lake exe cache get && lake build` (Lean / mathlib `v4.30.0`). Then
-  `lake env lean Check.lean` prints the axiom dependencies of 507 declarations across all 89 modules
-  — everything there depends only on `propext, Classical.choice, Quot.sound` (no `sorryAx`), with no
+  `lake env lean Check.lean` prints the axiom dependencies of 964 declarations across 139 of the 140 modules (the 140th, `KillData`, is
+  generated data with no theorems, imported only by the second tier); run 2026-12-12 — everything there depends only on `propext, Classical.choice, Quot.sound` (no `sorryAx`), with no
   exceptions: there is no `native_decide` in the main library (the separate second tier uses it).
+  Coverage (`lean/COVERAGE.md`): 137 of 180 labelled results are *named* by a Lean file; under the strict rule (Lean proves
+  what the paper states, no unproved hypothesis) 85 of 180 are fully formalised; the others are listed there with the missing piece.
 - **Code:** Rust (`rustc -O -o NAME NAME.rs`) for the heavy computations, PARI/GP (`gp -q -f NAME.gp`)
   for primality and class-group work, and a few legacy Python 3 scripts (`sympy`, `numpy`).
 ### Repository provenance
@@ -304,7 +356,8 @@ against the build by `code/check_consistency.sh` at every push. Summary:
 | `lem:deficit` (algebraic core) | `Erdos307.Deficit` | PROVED ⭐ (four analytic inputs) |
 | `prop:condrate` / `thm:a9` (detector steps) | `Erdos307.CondRate` | PROVED ⭐ (Halász, Siegel–Walfisz) |
 
-`lake env lean Check.lean` probes 507 declarations across 89 modules; all depend only on
+`lake env lean Check.lean` probes 964 declarations across 139 of the 140 modules (all but the data module `KillData`;
+run 2026-12-12); all depend only on
 `propext, Classical.choice, Quot.sound`, with zero `sorry`. Six atoms carry formalization debt (⭐);
 five of the six have their non-analytic core machine-checked, and what remains under all of them is
 four classical theorems (Siegel–Walfisz, Siegel, the zero-free region for Dirichlet `L`-functions,

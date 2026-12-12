@@ -1,0 +1,1 @@
+MEMGUARD peak_kb=2368 killed=0 rc=0 cmd=cf1/target/release/cf1 dumpsample 997 300

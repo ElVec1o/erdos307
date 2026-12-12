@@ -56,15 +56,28 @@ stated=$(grep -o '\*\*[0-9]* of [0-9]*\*\*' lean/COVERAGE.md | head -1 | grep -o
 stated_tot=$(grep -o '\*\*[0-9]* of [0-9]*\*\*' lean/COVERAGE.md | head -1 | grep -o '[0-9]*' | tail -1)
 chk "coverage covered" "$cov" "$stated"
 chk "coverage total" "$tot" "$stated_tot"
+# Strict count (2026-12-12): COVERAGE.md also states "Fully formalised (strict): N of M", the named count minus the
+# labels in its "Partial or conditional" table. The gate checks only that arithmetic, not the verdicts themselves.
+npart=$(awk '/^## Partial or conditional/{f=1;next} /^## /{f=0} f && /^\| `[a-z]+:[a-z0-9]+`/' lean/COVERAGE.md | wc -l | tr -d ' ')
+strict=$(grep -oE 'Fully formalised \(strict\): [0-9]+ of [0-9]+' lean/COVERAGE.md | head -1 | grep -oE '[0-9]+' | paste -sd, -)
+chk "coverage strict" "$((cov - npart)),$tot" "$strict"
+# (2026-12-12, calibration) the subtraction is only right if every row of that table is a distinct, named label:
+# a duplicated row or a row for an unnamed label would make the strict count too small.
+plabels=$(awk '/^## Partial or conditional/{f=1;next} /^## /{f=0} f && /^\| `[a-z]+:[a-z0-9]+`/' lean/COVERAGE.md | grep -oE '^\| `[a-z]+:[a-z0-9]+`' | grep -oE '[a-z]+:[a-z0-9]+')
+chk "coverage partial rows distinct" "0" "$(printf '%s\n' "$plabels" | sort | uniq -d | wc -l | tr -d ' ')"
+unnamed=0; for l in $plabels; do grep -q "\`$l\`" lean/Erdos307/*.lean || unnamed=$((unnamed+1)); done
+chk "coverage partial rows named" "0" "$unnamed"
+chk "README strict count" "$((cov - npart)),$tot" "$(grep -oE '[0-9]+ of [0-9]+ are fully formalised' README.md | head -1 | grep -oE '[0-9]+' | paste -sd, -)"
 
 # README and COVERAGE.md each carry their own copy of the declaration/module counts. Both drifted
 # once (README sat at 159/30 while the build was at 304/36), so both are recomputed here.
 mods=$(ls lean/Erdos307/*.lean | wc -l | tr -d ' ')
 decls=$(grep -c '^#print axioms' lean/Check.lean | tr -d ' ')
 chk "Check.lean declarations" "$decls" "$(grep -oE '[0-9]+ declarations' README.md | grep -oE '[0-9]+' | sort -u | paste -sd, -)"
-chk "README module count"     "$mods"  "$(grep -oE 'across all [0-9]+ modules' README.md | grep -oE '[0-9]+' | sort -u | paste -sd, -)"
+probed=$(grep -c '^import Erdos307\.' lean/Check.lean | tr -d ' ')
+chk "README probed modules"   "$probed,$mods" "$(grep -oE 'across [0-9]+ of the [0-9]+ modules' README.md | grep -oE '[0-9]+' | paste -sd, - | awk -F, '{print $1","$2; if ($3!=$1||$4!=$2) print "MISMATCH"}' | paste -sd' ' -)"
 chk "COVERAGE declarations"   "$decls" "$(grep -oE '\*\*[0-9]+ declarations' lean/COVERAGE.md | grep -oE '[0-9]+')"
-chk "COVERAGE module count"   "$mods"  "$(grep -oE 'across all [0-9]+ modules' lean/COVERAGE.md | grep -oE '[0-9]+')"
+chk "COVERAGE probed modules" "$probed,$mods" "$(grep -oE 'across [0-9]+ of the [0-9]+ modules' lean/COVERAGE.md | grep -oE '[0-9]+' | paste -sd, -)"
 chk "COVERAGE file count"     "$mods"  "$(grep -oE '\([0-9]+ files' lean/COVERAGE.md | grep -oE '[0-9]+')"
 
 # paper/erdos307.pdf is tracked and shipped; it went stale once while the split PDFs were current.
@@ -100,10 +113,26 @@ chk "private/ files tracked" "0" "$leaked"
 # hypotheses proves everything and reports the three standard axioms. One did (see Vacuity.lean).
 # lean/Vacuity.lean instantiates the exposed theorems at concrete models and discharges every
 # hypothesis; if it compiles, those hypotheses are satisfiable.
-if (cd lean && lake env lean Vacuity.lean) >/dev/null 2>&1; then
-  printf "  ok    %-28s %s\n" "non-vacuity witnesses" "compile"
+# Machine rules: other projects run Lean on this machine and have priority. So: no lake process (it could
+# start a build), lean called directly with LEAN_PATH, LEAN_NUM_THREADS=1, nice 19, under the tree memory
+# guard (9 GB, library-wide), and only when no lean process runs (wait up to 30 min, else the check FAILS
+# as "not run" rather than passing unchecked).
+vac_guard=code/level61c/split1249/memguard_lean.sh
+vac_tc=$(sed 's|/|--|; s|:|---|' lean/lean-toolchain)
+vac_lean="$HOME/.elan/toolchains/$vac_tc/bin/lean"
+if [ ! -x "$vac_guard" ] || [ ! -x "$vac_lean" ]; then
+  printf "  FAIL  %-28s %s\n" "non-vacuity witnesses" "not run: $vac_guard or $vac_lean missing"; fail=1
 else
-  printf "  FAIL  %-28s %s\n" "non-vacuity witnesses" "lean/Vacuity.lean does not compile"; fail=1
+  vac_t=0
+  while pgrep -x lean >/dev/null && [ $vac_t -lt 1800 ]; do sleep 10; vac_t=$((vac_t+10)); done
+  if pgrep -x lean >/dev/null; then
+    printf "  FAIL  %-28s %s\n" "non-vacuity witnesses" "not run: another lean process for 30 min"; fail=1
+  elif (cd lean && LEAN_PATH="$(ls -d "$PWD"/.lake/packages/*/.lake/build/lib/lean | tr '\n' ':')$PWD/.lake/build/lib/lean" \
+        LEAN_NUM_THREADS=1 ../"$vac_guard" 9000000 nice -n 19 "$vac_lean" Vacuity.lean) >/dev/null 2>&1; then
+    printf "  ok    %-28s %s\n" "non-vacuity witnesses" "compile"
+  else
+    printf "  FAIL  %-28s %s\n" "non-vacuity witnesses" "lean/Vacuity.lean does not compile (or memory guard kill)"; fail=1
+  fi
 fi
 
 # --- V4 Rule 11: README contract checks -------------------------------------------------

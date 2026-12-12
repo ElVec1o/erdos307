@@ -1,0 +1,8 @@
+SINGLECMP weak_all=false two: fam=3000 special=0 strong=2991 weak=9 unres=0 steps=317962 generic=15000 fallback=0 conv=311962 flagged=973 stages=[657, 304, 12, 0, 0, 0, 0, 0] surv=0 min_margin=0.0218 max_lnM=64.3050 min_S-2=8.507863e-7 h=beda6a79a8dbc1fa
+SINGLECMP weak_all=false one: fam=3000 special=0 strong=2991 weak=9 unres=0 steps=157501 generic=6000 fallback=0 conv=311962 flagged=973 stages=[657, 304, 12, 0, 0, 0, 0, 0] surv=0 min_margin=0.0218 max_lnM=64.3050 min_S-2=8.507863e-7 h=beda6a79a8dbc1fa
+  agree=true
+SINGLECMP weak_all=true two: fam=3000 special=0 strong=2988 weak=12 unres=0 steps=319514 generic=15000 fallback=0 conv=313514 flagged=313514 stages=[211060, 98095, 4359, 0, 0, 0, 0, 0] surv=0 min_margin=0.0482 max_lnM=64.3286 min_S-2=1.064680e-6 h=37ae2138a0adeef8
+SINGLECMP weak_all=true one: fam=3000 special=0 strong=2988 weak=12 unres=0 steps=158276 generic=6000 fallback=0 conv=313514 flagged=313514 stages=[211060, 98095, 4359, 0, 0, 0, 0, 0] surv=0 min_margin=0.0482 max_lnM=64.3286 min_S-2=1.064680e-6 h=37ae2138a0adeef8
+  agree=true
+SINGLECMP time two=0.16s one=0.14s mismatches=0
+MEMGUARD peak_kb=77616 killed=0 rc=0 cmd=cf1/target/release/cf1 singlecmp 3000 1000000

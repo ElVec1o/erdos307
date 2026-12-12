@@ -1,0 +1,5 @@
+inputs: families, plan, recount checked
+case A: items=534537499 rejected(w=0 mod q)=199885756 passes=0 kchk=40951 min ln(M/zmax)=20.983
+case B: families=31442 cand=647486 inwin=647486
+case C: families=83550 cand=1394536167 cascade_pass=0
+COMPLETE

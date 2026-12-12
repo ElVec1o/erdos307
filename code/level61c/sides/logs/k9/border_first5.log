@@ -1,0 +1,45 @@
+# 2026-12-12, v1.78.2 staging: boundary check of the k = 9 slice first odd prime 5, m = 7 (the slice of slicecmp_5_l1.log).
+# Scratch build (not shipped): this crate plus the function below in k9test.rs and a 'border' arm in main.rs; run as
+# TOPJ=1 memguard.sh 2000000 sides k9 border 5 (old enum_sets + classify, no cut). margin_rel = (cu*xh - xl^2 - E^2)/E^2,
+# i.e. C*x - x^2 - 1 with outward-rounded fixed point (E = 2^60); printed when |margin_rel| < 1e-10. kept = one || uq.
+# Result: the same kept count 53,972,510; the only sets within 3e-11 of the boundary are the first two lines below
+# (+1.416e-11 kept, -8.488e-12 rejected). The audit's f64 counts (53,972,509 strict / 53,972,511 relaxed by 1e-11) differ
+# from 53,972,510 by these two boundary sets; the fixed-point test (error < 1e-16) decides both, and keeps a superset.
+BORDER one A=[2, 5, 7, 11, 29, 107, 881, 1777] kept=false margin_rel=-8.488e-12 xh-xl=7 cu=2306347831032695003 xl=1129047505636914038
+BORDER one A=[2, 5, 7, 17, 19, 151, 443, 2633] kept=true margin_rel=1.416e-11 xh-xl=7 cu=2307430783198400347 xl=1110922763622429303
+BORDER one A=[2, 5, 7, 11, 37, 211, 743, 1019] kept=true margin_rel=3.325e-11 xh-xl=7 cu=2307073513617311253 xl=1115866430562067719
+BORDER uq A=[2, 5, 7, 11, 103, 167, 227, 347] kept=true margin_rel=-3.723e-11 xh-xl=7 cu=2308097097332947497 xl=1103057795153992131
+BORDER one A=[2, 5, 7, 11, 17, 191, 1361, 1901] kept=true margin_rel=6.237e-11 xh-xl=7 cu=2305843972979267323 xl=1151867916578463633
+BORDER one A=[2, 5, 7, 13, 107, 173, 353, 443] kept=true margin_rel=7.070e-11 xh-xl=7 cu=2310258976063747032 xl=1083742246581594980
+BORDER one A=[2, 5, 7, 11, 23, 181, 1039, 1823] kept=true margin_rel=7.255e-11 xh-xl=7 cu=2306132454087521176 xl=1134798001416084918
+BORDER one A=[2, 5, 7, 11, 151, 269, 277, 2083] kept=true margin_rel=8.305e-11 xh-xl=7 cu=2309106040242878333 xl=1093196028863450422
+BORDER one A=[2, 5, 7, 11, 101, 251, 337, 1289] kept=false margin_rel=-8.855e-11 xh-xl=7 cu=2308705940884300474 xl=1096883111373190944
+border first=5 kept=53972510
+MEMGUARD peak_kb=2176 killed=0 rc=0 cmd=./target/release/sides k9 border 5
+# --- scratch function ---
+// scratch only: list sets near the keep boundary in the slice first=F, m=7 (old enum + classify)
+pub fn border(first: u64) {
+    let c = ctx(9);
+    let fj = c.pool.iter().position(|&p| p == first).unwrap();
+    assert_eq!(std::env::var("TOPJ").ok().map(|s| s.parse::<usize>().unwrap()), Some(fj));
+    let thr: i128 = ((E * E) as f64 * 1e-10) as i128;
+    let mut n = 0u64;
+    enum_sets(&c, 7, &mut |a: &[u64], xl, xh| {
+        let lf = classify(&c, a, xl, xh, false);
+        if lf.one || lf.uq { n += 1; }
+        let (mut f21, mut s21, mut f20, mut s20) = (0usize, 0u128, 0usize, 0u128);
+        for &p in a {
+            if p > 167 && p > *c.t21.last().unwrap() { f21 += 1; s21 += ru(p); }
+            if p > 167 && p > *c.t20.last().unwrap() { f20 += 1; s20 += ru(p); }
+        }
+        let mut ms = vec![];
+        if f21 <= 21 { let cu = c.t167u + c.st21u - c.sm21[f21] + s21 + c.ex_one; ms.push(("one", (cu * xh) as i128 - (xl * xl + E * E) as i128, cu)); }
+        if f20 <= 20 { let cu = c.t167u + c.st20u - c.sm20[f20] + s20 + c.ex_uq; ms.push(("uq", (cu * xh) as i128 - (xl * xl + E * E) as i128, cu)); }
+        for (nm, m, cu) in ms {
+            if m.abs() < thr {
+                println!("BORDER {} A={:?} kept={} margin_rel={:.3e} xh-xl={} cu={} xl={}", nm, a, lf.one || lf.uq, m as f64 / (E * E) as f64, xh - xl, cu, xl);
+            }
+        }
+    });
+    println!("border first={} kept={}", first, n);
+}

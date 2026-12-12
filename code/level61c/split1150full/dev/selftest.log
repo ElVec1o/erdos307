@@ -1,0 +1,4 @@
+T1 ok: find() = brute force on 3000 random instances (370536 subsets listed)
+T2 ok: pipeline = brute force (exact rationals) on 1500 small analogues (148603 window members; windows with 0/1/2 intervals: [1357, 109, 34])
+T3 ok: int_ii returns the planted (u, z) on 20000 integral instances; T4 ok: int_iii on 20000 planted instances (20000 perturbed copies rejected or changed)
+exit=0

@@ -1,0 +1,6 @@
+XCHECK families 300  convergents (q <= M) 29182  even q | W 471  with omega=12 and p=q' 0  mismatches 0
+MEMGUARD peak_kb=640 killed=0 rc=0 cmd=gp -q xcheck.gp
+
+real	0m0.527s
+user	0m0.065s
+sys	0m0.021s

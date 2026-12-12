@@ -31,7 +31,7 @@
        on products of prime--reciprocal sums}
 \author{Vico Bonfioli\thanks{\texttt{vicobonfioli@gmail.com}.
   See the acknowledgments for a candid note on the use of AI assistance in this work.}}
-\date{Version 1.78.1\quad 12 December 2026}
+\date{Version 1.78.2\quad 12 December 2026}
 
 \externaldocument[A-]{erdos307-computational}
 \externaldocument[B-]{erdos307-obstructions}
@@ -64,9 +64,10 @@ the search space and not the solution set. At level $61$, the first open one,
 $\prod(P\cup Q)<10^{567}$. No fixed--shape family of any growth rate can produce a solution, which
 closes the Th\=abit--Euler programme that is the classical technique for problems of this kind.
 
-For the coprime relaxation recorded with the problem we show that the solutions containing the
-element $1$ are exactly the primary pseudoperfect numbers, so that case is equivalent to Erd\H{o}s
-Problem~\#313; the $1$--free case needs $1414$ members and carries an obstruction \#313 does not.
+For the coprime relaxation recorded with the problem we show that the two--member solutions
+containing the element $1$ whose other side consists of primes are exactly the primary pseudoperfect
+numbers, so that case is equivalent to Erd\H{o}s Problem~\#313 (without the restriction to primes,
+Sylvester's sequence gives infinitely many); the $1$--free case needs $1414$ members and carries an obstruction \#313 does not.
 
 Much of this is formalised in Lean~4. The main library, which contains the barrier as far as
 $|P\cup Q|\ge60$, uses only the three standard axioms and no evaluation outside the kernel. The step
@@ -462,12 +463,12 @@ there are integers $m,c$ with $mc=4D$ and
 so that $q=2(N\pm k)/m^2$ with $k^2=AB+Dm^2$ and $m\mid 4D$. Moreover $m$ is \emph{even}, say
 $m=2\alpha$ with $\alpha\mid D$ and $\beta=D/\alpha$, and then $q$ is a root of
 \[ \alpha^2q^2-Nq+(\beta^2-D)=0, \qquad\text{so}\qquad
-   q=\frac{N+\sqrt{N^2-4D^2+4\alpha^2D}}{2\alpha^2}, \]
-a quantity strictly decreasing in $\alpha$. Hence the maximum is at $\alpha=1$ and
-\[ q\ \le\ \tfrac12\Bigl(N+\sqrt{N^{2}-4D^{2}+4D}\Bigr)\ =\ tD+O(1),
+   q=\frac{N\pm\sqrt{N^2-4D^2+4\alpha^2D}}{2\alpha^2}\ \le\ \frac{N+\sqrt{N^2-4D^2+4\alpha^2D}}{2\alpha^2}, \]
+the right side being strictly decreasing in $\alpha$. Hence the bound is largest at $\alpha=1$ and
+\[ q\ \le\ \tfrac12\Bigl(N+\sqrt{N^{2}-4D^{2}+4D}\Bigr)\ =\ tD+\varepsilon,\quad 0\le\varepsilon\le\frac1{\sqrt{\sigma^2-4}},
    \qquad t=\tfrac12\bigl(\sigma+\sqrt{\sigma^{2}-4}\bigr),\ \ \sigma=\sigma(S)=N/D. \]
 The largest admissible tail is therefore the base times the very ratio $b/a$ that the mass forces.
-At level $59$ this is $9.207\times10^{112}=1.0497\,D$, a factor $7.63$ below $4N$.
+For $S$ the first $59$ primes this is $9.207\times10^{112}=1.0497\,D$, a factor $7.63$ below $4N$.
 \end{proposition}
 
 \begin{proof}
@@ -486,10 +487,15 @@ Finally $m^2\ge4$ and $c^2\ge0$ give $4Nq=q^2m^2+c^2-4D\ge 4q^2-4D$, that is $Nq
 $q\ge N+1$ then $q^2-Nq-D\ge q-D>0$ because $D<N<q$, a contradiction, so $q\le N$. (Using only
 $m\ge1$ here gives $q\le4N$; the parity removes the factor four.) For the sharp form, $m=2\alpha$ and
 $c=2\beta$ with $\alpha\beta=D$ turn $q^2m^2-4Nq+c^2-4D=0$ into $\alpha^2q^2-Nq+\beta^2-D=0$, whose
-larger root is $\bigl(N+g(u)\bigr)/(2u)$ with $u=\alpha^2$ and $g(u)^2=N^2-4D^2+4uD$. Its derivative
+roots are $\bigl(N\pm g(u)\bigr)/(2u)$ with $u=\alpha^2$ and $g(u)^2=N^2-4D^2+4uD$; so $q$ is at most the
+larger root $\bigl(N+g(u)\bigr)/(2u)$. The argument does not say which root $q$ is: at $\alpha=1$ one has
+$x=q+D$ and $y=|q-D|$, both roots satisfy both square conditions whenever they are integers, and both
+are positive, their product being $D^2-D$. Up to version 1.78.1 the statement read
+$q=\bigl(N+\sqrt{N^2-4D^2+4\alpha^2D}\bigr)/(2\alpha^2)$; only the upper bound is used. The derivative of the larger root
 in $u$ has the sign of $2uD-g(N+g)$, and $4uD=g^2-N^2+4D^2$ turns that into
-$-\bigl((g+N)^2-4D^2\bigr)/2$, negative since $N>2D$. So the root decreases in $\alpha$ and is
-largest at $\alpha=1$.
+$-\bigl((g+N)^2-4D^2\bigr)/2$, negative since $N>2D$. So the larger root decreases in $\alpha$ and is
+largest at $\alpha=1$. Finally $tD=\tfrac12\bigl(N+\sqrt{N^2-4D^2}\bigr)$, and with $X=N^2-4D^2=D^2(\sigma^2-4)$,
+$\varepsilon=\tfrac12\bigl(\sqrt{X+4D}-\sqrt X\bigr)=2D/\bigl(\sqrt{X+4D}+\sqrt X\bigr)\in\bigl[0,D/\sqrt X\bigr]$.
 \end{proof}
 
 \begin{proposition}[The level--by--level programme terminates at $60$]\label{prop:levelbarrier}
@@ -576,19 +582,23 @@ $N\ge2D$.
 \begin{proposition}[The mass ladder: the $59$ smallest elements are bounded at every level]\label{prop:massladder}
 Let $U$ be a set of $k$ primes with $\sum_{p\in U}1/p\ge2$, written $u_1<\dots<u_k$. Then for every
 $j$ with $\sum_{i<j}1/u_i<2$,
-\[ u_j\;\le\;\frac{k-j+1}{\,2-\sum_{i<j}1/u_i\,}\;\le\;\frac{k-j+1}{2-T_{j-1}} . \]
+\[ u_j\;\le\;\frac{k-j+1}{\,2-\sum_{i<j}1/u_i\,}, \]
+and when $T_{j-1}<2$, that is for $j\le59$, this is at most $(k-j+1)/(2-T_{j-1})$.
 The hypothesis holds for all $j\le59$, since $T_{58}=1.99874\ldots<2$. In particular, at every level
 $k\ge59$,
 \[ u_{59}\;\le\;\frac{k-58}{2-T_{58}}\;=\;793.67\ldots\times(k-58), \]
 so $u_1,\dots,u_{59}$ are bounded by a quantity linear in $k$; only $u_{60},\dots,u_k$ escape the
 mass, and those are covered by Corollary~\ref{cor:maxbound}. $0$ \texttt{sorry}
-\textup{(\texttt{Erdos307.mass\_ladder\_step}, \texttt{mass\_ladder\_step'})}.
+\textup{(\texttt{Erdos307.mass\_ladder\_step}, \texttt{mass\_ladder\_step'}; the statement as printed:
+\texttt{massladder}, \texttt{massladder59}, \texttt{massladder\_hyp}, \texttt{lean/Erdos307/MassLevels.lean})}.
 \end{proposition}
 \begin{proof}
 The $k-j+1$ elements $u_j,\dots,u_k$ carry reciprocal mass at least $r_j=2-\sum_{i<j}1/u_i$, and
 each is at least $u_j$, so $r_j\le(k-j+1)/u_j$, which is the first bound. For the second,
-$u_i\ge p_i$ gives $\sum_{i<j}1/u_i\le T_{j-1}$, and $r_j>0$ exactly when $\sum_{i<j}1/u_i<2$,
-which $T_{j-1}\le T_{58}<2$ guarantees for $j\le59$.
+$u_i\ge p_i$ gives $\sum_{i<j}1/u_i\le T_{j-1}$, so $r_j\ge2-T_{j-1}>0$ when $T_{j-1}<2$; and
+$T_{j-1}\le T_{58}<2$ for $j\le59$, which also gives the hypothesis $\sum_{i<j}1/u_i<2$ there. For
+$j\ge60$ the second bound, stated without restriction up to version 1.78.1, is not available: $T_{j-1}\ge T_{59}>2$ makes it negative, while the
+hypothesis can still hold, as for $U=\{p\le271\}\cup\{809,811\}$ at $j=60$.
 \end{proof}
 
 \emph{What this gives at the first open level.} At level $61$ the ladder reads $u_1\le30.5$, $u_{10}\le103.7$, $u_{30}\le201.1$, $u_{58}\le808.0$,
@@ -736,8 +746,8 @@ bounded in Proposition~\textup{\ref{prop:kuniform}}.
 \end{proposition}
 
 \begin{proposition}[The barrier is uniform in the period]\label{prop:kuniform}
-Let $a_1\to a_2\to\dots\to a_k\to a_1$ be a cycle of the arithmetic derivative with $k\ge2$,
-$a_i\neq a_{i+1}$ and every $a_i$ squarefree, and let $U=\bigcup_i\operatorname{supp}(a_i)$. Then
+Let $a_1\to a_2\to\dots\to a_k\to a_1$ be a cycle of the arithmetic derivative with $k\ge2$
+and every $a_i$ squarefree, and let $U=\bigcup_i\operatorname{supp}(a_i)$. Then
 \[ \sum_{p\in U}\frac1p\ \ge\ \frac{k}{\lfloor k/2\rfloor}, \]
 so $|U|\ge m(k)$, the least $n$ with $T_n\ge k/\lfloor k/2\rfloor$, and $\prod_{p\in U}p\ge\Pi_{m(k)}$.
 Since $k/\lfloor k/2\rfloor\ge2$ always, with equality exactly for even $k$,
@@ -745,7 +755,7 @@ Since $k/\lfloor k/2\rfloor\ge2$ always, with equality exactly for even $k$,
 for such a cycle of \emph{every} period.
 \end{proposition}
 \begin{proof}
-Since $a_i$ is squarefree, rigidity gives $\gcd(a_i,a_i')=1$, and $a_{i+1}=a_i'$, so $a_i$ and $a_{i+1}$ are coprime. Hence for
+Since $a_i$ is squarefree, rigidity gives $\gcd(a_i,a_i')=1$, and $a_{i+1}=a_i'$, so $a_i$ and $a_{i+1}$ are coprime \textup{(}in particular $a_i\ne a_{i+1}$, as $a_i>1$: $1'=0$ is not squarefree\textup{)}. Hence for
 each prime $p$ the set $S_p=\{i:p\mid a_i\}$ contains no two cyclically consecutive indices, i.e.\ it
 is an independent set in the cycle graph $C_k$, and therefore $|S_p|\le\lfloor k/2\rfloor$.
 Consequently
@@ -1159,8 +1169,8 @@ obstacle is that testing a candidate appears to require factorising $\beta$, whi
 Corollary~\ref{cor:coprime60} forces is out of reach. It does not.
 
 \begin{proposition}[A necessary condition, computable in small modular arithmetic]\label{prop:coprimesieve}
-Let $A$ be a coprime family with $\alpha=\prod A$, $x=\sum_{a\in A}1/a$ and
-$\beta=\sum_{a\in A}\alpha/a$. If some coprime family $B$ satisfies $\bigl(\sum_A1/a\bigr)
+Let $A$ be a finite set of pairwise coprime positive integers with $\alpha=\prod A$, $x=\sum_{a\in A}1/a$ and
+$\beta=\sum_{a\in A}\alpha/a$. If some finite set $B$ of pairwise coprime integers $\ge2$ satisfies $\bigl(\sum_A1/a\bigr)
 \bigl(\sum_B1/b\bigr)=1$, then
 \[ y_{\max}(\beta)\;:=\;\sum_{p^e\,\|\,\beta}\frac1{p^e}\;\ge\;\frac1x .\]
 Moreover $y_{\max}(\beta)$ is computable without forming or factorising $\beta$: for every prime
@@ -1178,7 +1188,13 @@ reciprocal sum, since $1/(mn)<1/m+1/n$ for $m,n\ge2$ \textup{(}$0$ \texttt{sorry
 \texttt{Erdos307.Coprime.merge\_loses}\textup{)}. Hence the prime--power factorisation is the
 maximiser and $1/x=\sum_B1/b\le y_{\max}(\beta)$. The congruence is
 Lemma~\ref{C-lem:symbolfact} with $r=p^e$, legitimate because $p\nmid\alpha$.
+\textup{(}$0$ \texttt{sorry}: \texttt{Erdos307.CoprimeSieve.coprimesieve\_full}, \texttt{beta\_mod};
+\texttt{lean/Erdos307/CoprimeSieve.lean}.\textup{)}
 \end{proof}
+The condition $1\notin B$ is needed: $A=\{2,3\}$, $B=\{1,5\}$ gives $(\tfrac12+\tfrac13)(1+\tfrac15)=1$ with $\beta=5$ and
+$y_{\max}(5)=1/5<6/5=1/x$; the merging argument fails because the block $1$ is not a merge of prime powers
+\textup{(}\texttt{coprimesieve\_counter}\textup{)}; up to version 1.78.1 the statement allowed any coprime family $B$.
+Every use below has $B$ free of $1$.
 
 The test is therefore free: primes above a trial bound $Z$ contribute below $1/Z$ apiece, so trial
 moduli up to $10^5$ already pin $y_{\max}$ to within $10^{-5}$, using no integer larger than $10^{10}$.
@@ -1276,36 +1292,49 @@ product is $D(B)/\bigl(u(\beta-u)\bigr)$, which is $1$ exactly when $D(B)=u(\bet
 
 The value of $u$ decides everything, and it identifies the known examples.
 
-\emph{$u=1$.} The condition is $D(B)=\beta-1$, which is precisely the \emph{primary pseudoperfect}
-condition, and $A=\{1,\beta-1\}$. This is $(1+\frac15)(\frac12+\frac13)$ from $\beta=6$ and
+\emph{$u=1$.} The condition is $D(B)=\beta-1$, and $A=\{1,\beta-1\}$. When the members of $B$ are primes,
+so that $D(B)/\beta=\sum_{q\mid\beta}1/q$, this is precisely the \emph{primary pseudoperfect}
+condition; the relaxation also admits composite members, and then it is not. This is $(1+\frac15)(\frac12+\frac13)$ from $\beta=6$ and
 $(1+\frac1{1805})(\frac12+\frac13+\frac17+\frac1{43})$ from $\beta=1806$; the Sylvester products
-$2,6,42,1806$ are pseudoperfect because Sylvester's recursion maintains $\beta-D(B)=1$ identically.
+$2,6,42,1806$ are pseudoperfect because Sylvester's recursion maintains $\beta-D(B)=1$ identically and
+their members $2,3,7,43$ are prime. The recursion goes on: it adjoins $1807=13\cdot139$, so
+$B=\{2,3,7,43,1807\}$, $\beta=3263442$ solves the relaxation, but $\beta$ is not primary pseudoperfect,
+and iterating gives infinitely many two--member solutions containing $1$ unconditionally.
 So the whole recorded family of solutions is the case $u=1$, and it contains the member $1$ for the
 structural reason that $u$ \emph{is} that member.
 
-This is an equivalence, not merely a supply of examples, and it links two of Erd\H{o}s's problems.
+For $B$ a set of primes this is an equivalence, not merely a supply of examples, and it links two of
+Erd\H{o}s's problems.
 That a primary pseudoperfect number yields a solution of the relaxation is an observation of Cambie
 on the problem page; Proposition~\ref{prop:twoside} supplies the converse, since it derives
 $D(B)=u(\beta-u)$ as a \emph{criterion}.
 
 \begin{corollary}[\#307's relaxation at $u=1$ is \#313]\label{cor:threethirteen}
-The two--member solutions of the coprime relaxation of \#307 that contain the element $1$ are exactly
-the primary pseudoperfect numbers: $\bigl(\{1,\beta-1\},B\bigr)$ solves the relaxation if and only if
-$\beta=\prod B$ satisfies $\sum_{q\mid\beta}1/q+1/\beta=1$. Consequently Erd\H{o}s Problem \#313,
-the infinitude of primary pseudoperfect numbers \cite{ButskeJajeMayernik}, is equivalent to the
-statement that the relaxation of \#307 has infinitely many two--member solutions containing $1$.
+The two--member solutions of the coprime relaxation of \#307 that contain the element $1$ and whose
+other side consists of primes are exactly the primary pseudoperfect numbers $\beta\ge3$: for a set $B$
+of primes with $\beta=\prod B\ge3$, $\bigl(\{1,\beta-1\},B\bigr)$ solves the relaxation if and only if
+$\sum_{q\mid\beta}1/q+1/\beta=1$, and $\beta-1$ is then coprime to every member of $B$. Consequently
+Erd\H{o}s Problem \#313, the infinitude of primary pseudoperfect numbers \cite{ButskeJajeMayernik}, is
+equivalent to the statement that the relaxation of \#307 has infinitely many two--member solutions
+containing $1$ whose other side consists of primes.
 \end{corollary}
 \begin{proof}
 Proposition~\ref{prop:twoside} at $u=1$ reads $D(B)=\beta-1$, and dividing by $\beta$ gives
-$\sum_{q\mid\beta}1/q=1-1/\beta$, which is the primary pseudoperfect condition. Both directions are
-the same computation.
+$\sum_{b\in B}1/b=1-1/\beta$; as $B$ consists of primes, $\sum_{b\in B}1/b=\sum_{q\mid\beta}1/q$, which gives the
+primary pseudoperfect condition. Both directions are the same computation, and $\gcd(\beta-1,b)=1$
+because $b\mid\beta$. The restriction to primes is needed: the relaxation allows composite members,
+and $B=\{2,3,7,43,1807\}$ with $1807=13\cdot139$ solves it at $u=1$ while
+$\beta=2\cdot3\cdot7\cdot13\cdot43\cdot139$ is not primary pseudoperfect; Sylvester's recursion
+$B\mapsto B\cup\{\beta+1\}$ produces infinitely many such solutions, so without the restriction the
+infinitude holds unconditionally and says nothing about \#313. Up to version 1.78.1 the corollary
+omitted the restriction and stated the equivalence for all two--member solutions containing $1$.
 \end{proof}
 
 The identity $D(B)=u(\beta-u)$ also names the right generalisation. Writing $\partial$ for the
 arithmetic derivative, \cite{PortFillings2026} calls $(R,c)$ a \emph{port} and says a squarefree $B$
-\emph{fills} it when $cB-R\,\partial(B)=1$; the case $R=1$, $c=1$ is \#313. Our condition is
+\emph{fills} it when $cB-R\,\partial(B)=1$; the case $R=1$, $c=1$ is \#313. For $B$ a set of primes, $D(B)=\partial(\beta)$ and our condition is
 $u\beta-\partial(\beta)=u^{2}$, that is, the port $(1,u)$ filled at value $u^{2}$ rather than $1$.
-The $1$--free case of the relaxation is therefore a port--filling problem one step outside the range
+With $B$ a set of primes, the $1$--free case of the relaxation is therefore a port--filling problem one step outside the range
 that \#313 occupies, which is where any machinery developed for \#313 would have to be pushed.
 
 \begin{proposition}[Only the value one sustains itself]\label{prop:portfixed}
@@ -1355,8 +1384,8 @@ factoring $K^{2}x^{2}+x-K$, about $150$ digits, for each candidate prime $x>K$.
 \emph{Why \#313 has a family and the $1$--free case has none.} Proposition~\ref{prop:portfixed} explains the asymmetry between
 Corollary~\ref{cor:threethirteen}'s two sides. At $u=1$ the target value is $1$, which is a fixed
 point of the port step: from $\Delta=1$ the choice $q=B+1$ returns $\Delta=1$, and iterating from
-$B=2$ gives $2,6,42,1806,\dots$, Sylvester's sequence, whose partial products are exactly the known
-primary pseudoperfect numbers. The family costs nothing because the recursion sits still.
+$B=2$ gives $2,6,42,1806,\dots$, the partial products of Sylvester's sequence; the first four are
+primary pseudoperfect, and the fifth, $1806\cdot1807$, is not, since $1807=13\cdot139$. The family costs nothing because the recursion sits still.
 
 At $u\ge2$ the target is $u^{2}$, and by the proposition \emph{no} value other than $1$ is
 self-sustaining, so there is no orbit to sit on: every step must be steered, and the deficit
@@ -1382,26 +1411,32 @@ requires, $c=2$ with $B$ and both primes odd, a sweep of $162{,}110$ states foun
 
 
 \begin{proposition}[The barrier survives relaxing the equations to divisibilities]\label{prop:divrelax}
-Let $P,Q$ be disjoint finite sets of primes and suppose only that
+Let $P,Q$ be disjoint nonempty finite sets of primes and suppose only that
 \[ \textstyle\prod Q\ \bigm|\ D(P)\qquad\text{and}\qquad \prod P\ \bigm|\ D(Q), \]
 in place of the two equalities a two--cycle requires. Then
-$\sigma(P)\sigma(Q)\ge1$, hence $\sigma(P)+\sigma(Q)\ge2$, and therefore $|P\cup Q|\ge60$ and
-$\min(\prod P,\prod Q)\ge2.09\times10^{56}$ as in Theorem~\ref{thm:barrier}. $0$ \texttt{sorry}
-\textup{(\texttt{Erdos307.mass\_from\_divisibility})}.
+$\sigma(P)\sigma(Q)\ge1$, hence $\sigma(P)+\sigma(Q)\ge2$, and therefore $|P\cup Q|\ge59$ and
+$\min(\prod P,\prod Q)\ge\sqrt{\Pi_{59}/T_{59}}>2.09\times10^{56}$ as in Theorem~\ref{thm:barrier}. $0$ \texttt{sorry}
+\textup{(\texttt{Erdos307.mass\_from\_divisibility}; the statement as printed: \texttt{divrelax\_sharp},
+\texttt{lean/Erdos307/EmptyTestSharp.lean})}.
 \end{proposition}
 \begin{proof}
-Divisibility between positive integers gives $\prod Q\le D(P)=\sigma(P)\prod P$ and
+Since $P$ and $Q$ are nonempty, $D(P)$ and $D(Q)$ are positive, and divisibility between positive
+integers gives $\prod Q\le D(P)=\sigma(P)\prod P$ and
 $\prod P\le D(Q)=\sigma(Q)\prod Q$. Multiplying and cancelling the positive quantity
 $\prod P\prod Q$ leaves $1\le\sigma(P)\sigma(Q)$, and the arithmetic--geometric mean inequality
-gives $\sigma(P)+\sigma(Q)\ge2$, which is the only input Theorem~\ref{thm:barrier} consumes.
+gives $\sigma(P)+\sigma(Q)\ge2$, so, with $U=P\cup Q$, $|U|\ge59$ since $\sum_{p\in U}1/p\le T_{|U|}$ and $T_{58}<2$ (Lemma~\ref{lem:59}). Then
+$(\prod P)^2\ge\prod U/\sigma(P)\ge\prod U/T(U)\ge\Pi_{59}/T_{59}$ by the minimisation in the proof of
+Theorem~\ref{thm:barrier}(b), and symmetrically for $\prod Q$. Nonemptiness is needed: for $P=\emptyset$,
+$D(P)=0$ and both divisibilities hold. Up to version 1.78.1 the statement read $|P\cup Q|\ge60$ and omitted nonemptiness; $60$ does not follow: the step from $59$ to $60$ is
+the search of Proposition~\ref{prop:close59}, which uses the equalities.
 \end{proof}
 
 \emph{What the relaxation localises.} The relaxation is worth recording because it is natural to expect the mass condition to be an
-artefact of the \emph{exact} equations, so that weakening them would open room below level $60$. It
+artefact of the \emph{exact} equations, so that weakening them would open room below level $59$. It
 does not: the divisibilities alone already force the mass, because a divisibility between positive
 integers is an inequality, and the two inequalities point in opposite directions. Consequently the
 difficulty in \#307 is not located in the passage from ``$\prod Q$ divides $D(P)$'' to
-``$\prod Q$ equals $D(P)$''; both carry the same barrier.
+``$\prod Q$ equals $D(P)$''; both carry the same mass barrier.
 
 At $|P|=|Q|=2$ the relaxed system has no solutions at all among the primes below $283$
 \textup{(}$2{,}925{,}810$ pairs, $0$ solutions, \texttt{code/relax\_divisibility.gp}\textup{)}, and

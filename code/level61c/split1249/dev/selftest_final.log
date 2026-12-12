@@ -1,0 +1,28 @@
+T1 ok: find() = brute force on 3000 random instances, k up to 12 (494548 subsets listed)
+T2 ok (off2=true): pipeline = brute force (exact rationals) on 1500 small analogues (233020 window members; 0/1/2 intervals: [1371, 98, 31])
+T2 ok (off2=false): pipeline = brute force (exact rationals) on 1500 small analogues (229329 window members; 0/1/2 intervals: [1368, 100, 32])
+T2C ok: run_c lists every exact window member (1251) on 800 small analogues; cascade = congruences from rationals on all subsets (3 pass)
+T3 ok: int_ii returns planted (u,z) on 20000 instances; T4 ok: int_iii on 20000 planted instances
+T5 ok: case-A kernel = brute force over all z < M on 1058 toy instances (658 rejected, 400 with the unique z found)
+T6 ok: 1692 planted z (prefix of zmax, real items j=0..4) passed the threshold and were returned by the CRT (1692 passes)
+T7 ok: factoring stage of the exact test recovers the planted I and u on 2000 synthetic instances
+SELFTEST PASSED
+       14.37 real        12.95 user         0.21 sys
+            25935872  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                2255  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+               65899  involuntary context switches
+        192215078961  instructions retired
+         45351004572  cycles elapsed
+            24936880  peak memory footprint
+MEMGUARD peak_kb=26320 killed=0 rc=0 cmd=/usr/bin/time -l ./s1249_bin selftest

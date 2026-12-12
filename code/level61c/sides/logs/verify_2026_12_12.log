@@ -1,0 +1,28 @@
+# verify.sh (v1.78.2, count-chain version) run 2026-12-12 06:13 on prod/ (read only), under memguard 2 GB, nice 19
+k=5 COMPLETE (0 survivors; counts = logged counts)
+k=6 COMPLETE (0 survivors; counts = logged counts)
+k=7 COMPLETE (0 survivors; counts = logged counts)
+k=8 COMPLETE (0 survivors; counts = logged counts)
+k=9 COMPLETE (0 survivors; 128 + 16 shards once each; counts = logged totals; 1 frac survivor(s), killed by the exact test)
+k=10 COMPLETE (0 survivors; counts = logged counts)
+MEMGUARD peak_kb=4144 killed=0 rc=0
+exit=0
+# negative tests (copies of prod/ in a scratch directory, one defect each; verify.sh must fail, exit 1):
+## k=9: one DONE line set to survivors=1
+k=9 NOT complete: DONE-with-survivors p12-sum-survivors
+exit=1
+## k=9: DONE line of Part III shard 4 removed
+k=9 NOT complete: p3-shards p3-DONE-lines p3-sum-leaves p3-sum-kept p3-sum-lookups p3-sum-p1pass
+exit=1
+## k=7: a SURVIVOR line appended to part23
+k=7 NOT complete: part23-SURVIVOR
+exit=1
+## k=10: the part1 DONE line removed
+k=10 NOT complete: part1-DONE-count part1-no-full-DONE part1-leaves part1-in_list part1-in_shard part1-noinv part1-frac_surv part1-survivors part1-FRACSURV-count
+exit=1
+## k=9: the FRACSURV line changed to an exact-test SURVIVOR
+k=9 NOT complete: FRACSURV-not-killed SURVIVOR
+exit=1
+## k=9: a DONE line of shard 3 duplicated
+k=9 NOT complete: p12-shards p12-DONE-lines p12-sum-leaves p12-sum-kept p12-sum-noinv p12-sum-uq p12-sum-winII p12-sum-subII
+exit=1

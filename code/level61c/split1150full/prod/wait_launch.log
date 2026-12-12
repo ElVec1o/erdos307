@@ -1,0 +1,20 @@
+wait_launch: branch 167 finished, launching Sat Dec 12 01:46:13 +07 2026
+run_all start Sat Dec 12 01:46:13 +07 2026
+FAMILIES eps=2^-30+1/1700384808: 49961 (S(W) > 2: 49961; same sets: true) alive 31441 DEAD 18520 classes t=0..3 [12276, 6466, 12699, 18520] containing all primes <= 167: 49961 t=0.3s
+worker B job fam0 start Sat Dec 12 01:46:14 +07 2026
+worker A job fam1 start Sat Dec 12 01:46:14 +07 2026
+worker A job fam1 end rc=0 Sat Dec 12 03:22:34 +07 2026
+worker A job tail0 start Sat Dec 12 03:22:34 +07 2026
+worker B job fam0 end rc=0 Sat Dec 12 03:22:37 +07 2026
+worker B job tail1 start Sat Dec 12 03:22:37 +07 2026
+worker A job tail0 end rc=0 Sat Dec 12 03:49:48 +07 2026
+worker A job tail4 start Sat Dec 12 03:49:49 +07 2026
+worker B job tail1 end rc=0 Sat Dec 12 03:53:38 +07 2026
+worker B job tail5 start Sat Dec 12 03:53:38 +07 2026
+worker A job tail4 end rc=0 Sat Dec 12 04:14:08 +07 2026
+worker B job tail5 end rc=0 Sat Dec 12 04:18:16 +07 2026
+run_all end Sat Dec 12 04:18:36 +07 2026
+families: ok
+regime (i): CAND lines 399150, CANDCHK complete-core flagged=382766 incomplete-core flagged=16384 rejected: C0-not-a-product-of-tq-primes=382766 C1-X-or-n-test=16384 C1-not-a-product-of-tq-primes=0 z-not-integer=0 N(Q)!=dz=0 SURVIVORS=0
+regimes (ii)/(iii):    31441 families DONE; B cand=29813999 inwin=29813999  C cand=3725880 inwin=3725880
+COMPLETE

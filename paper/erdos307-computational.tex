@@ -30,7 +30,7 @@
 \title{The level--$60$ computation for Erd\H{o}s Problem~\#307:\\ a certificate, a split sieve, and the pair sector}
 \author{Vico Bonfioli\thanks{\texttt{vicobonfioli@gmail.com}.
   See the acknowledgments for a candid note on the use of AI assistance in this work.}}
-\date{Version 1.78.1\quad 12 December 2026}
+\date{Version 1.78.2\quad 12 December 2026}
 
 \externaldocument[K-]{erdos307-core}
 \externaldocument[B-]{erdos307-obstructions}
@@ -58,7 +58,11 @@ means: a mass bound on the free tail in the pair sector, and in the single--tail
 enumeration and a tail sieve, one for each of two ranges of the tail. It is computer--assisted and
 only partly formalised: the split enumeration is not in Lean. A part of level~$61$ is excluded as well: no
 solution of that size has its \emph{core} (the primes on the side of its largest prime, that prime
-excepted, multiplied together) in either of two explicit families; this too is computer--assisted, is not formalised, and does not close level~$61$. A heuristic model and a breeder form for
+excepted, multiplied together) in either of two explicit families; this too is computer--assisted, is not formalised, and does not close level~$61$.
+By further computations of our own, every solution with $|P\cup Q|=61$ contains every prime up to $167$, and neither
+of its members has exactly $k$ primes for $5\le k\le13$ (the case $k=6$ by hand), so each member has between $14$
+and $47$ primes.
+A heuristic model and a breeder form for
 certificate search are included.
 \end{abstract}
 \section{The certificate programme and its anatomy}\label{sec:certificate}
@@ -233,8 +237,9 @@ immune families at level $60$ are empty.
 \end{proposition}
 \begin{proof}
 Write $\sigma=N_S/D_S$, so $A_S=(\sigma+2)D_S$. Proposition~\ref{K-prop:tailbound} bounds
-$q\le tD_S$ with $t=\tfrac12(\sigma+\sqrt{\sigma^2-4})$, whence
-$x^2=A_Sq+D_S\le\bigl((\sigma+2)t+1\bigr)D_S^2$. At level $60$ one has $\sigma>2$ and $\sigma$ close
+$q\le tD_S+\varepsilon$ with $t=\tfrac12(\sigma+\sqrt{\sigma^2-4})$ and $0\le\varepsilon\le1/\sqrt{\sigma^2-4}\le\sqrt{D_S}/2$
+(as $N_S\ge2D_S+1$), whence
+$x^2=A_Sq+D_S\le\bigl((\sigma+2)t+1\bigr)D_S^2+A_S\sqrt{D_S}/2$, the last term being negligible. At level $60$ one has $\sigma>2$ and $\sigma$ close
 to $2$, so $(\sigma+2)t+1<5.202$ and $x<2.281\,D_S<(\sigma+2)D_S=A_S$; over all $49{,}961$ admissible
 bases the ratio $x/A_S$ is at most $0.56982$. Hence $x$ lies in $[0,A_S)$ and, $A_S$ being prime, is one
 of the two roots of $X^2\equiv D_S$. Each root gives one candidate
@@ -289,12 +294,15 @@ $\gcd(\alpha,\partial(\alpha))=1$ by Theorem~\ref{K-thm:structure}.
 
 \begin{corollary}[The single--tail criterion is exact]\label{cor:splitexact}
 Let $M=\{q\}$ with $q\ge3$ a prime not in $S$, and $\alpha^{2}<D$. Then $a=q\alpha$, $b=\beta$ is a two--cycle if and only if
-$\alpha^{2}+\partial(\alpha)\partial(\beta)=D$ and $q=\partial(\beta)/\alpha$. If $|S|$ is odd, $2\in S$ and
-$\Sigma=\sum_{p\in S}1/p<2.01$, the identity holds if and only if $D\mid\alpha^{2}+\partial(\alpha)\partial(\beta)$, that is, if
-and only if $\sum_{p\in S\setminus T}p^{-1}\equiv0\pmod r$ for every $r\in T$ and
-$\alpha^{2}+\partial(\alpha)\,\beta/r\equiv0\pmod r$ for every $r\in S\setminus T$; and every two--cycle has $|T|$ odd.
+$\alpha^{2}+\partial(\alpha)\partial(\beta)=D$ and $q=\partial(\beta)/\alpha$. For every $T\subseteq S$,
+$D\mid\alpha^{2}+\partial(\alpha)\partial(\beta)$ if and only if $\sum_{p\in S\setminus T}p^{-1}\equiv0\pmod r$ for every $r\in T$ and
+$\alpha^{2}+\partial(\alpha)\,\beta/r\equiv0\pmod r$ for every $r\in S\setminus T$. If
+$\Sigma=\sum_{p\in S}1/p<2.01$ and $\partial(\beta)=q\alpha$, the identity holds if and only if
+$D\mid\alpha^{2}+\partial(\alpha)\partial(\beta)$. If $|S|$ is odd and $2\in S$, every two--cycle has $|T|$ odd.
 $0$ \texttt{sorry} for the algebraic core \textup{(\texttt{Erdos307.split\_cycle\_of\_identity},
-\texttt{split\_card\_odd}; \texttt{lean/Erdos307/SplitExact.lean})}.
+\texttt{split\_card\_odd}; \texttt{lean/Erdos307/SplitExact.lean}; the statement as printed:
+\texttt{splitexact\_iff}, \texttt{splitexact\_local}, \texttt{splitexact\_div}, \texttt{splitexact\_parity};
+\texttt{lean/Erdos307/SplitExactFull.lean})}.
 \end{corollary}
 \begin{proof}
 The forward direction is Proposition~\ref{prop:splitsieve}. Conversely, the identity reduced modulo $\alpha$ gives
@@ -302,7 +310,9 @@ $\alpha\mid\partial(\beta)$ as in its proof; with $q=\partial(\beta)/\alpha$ thi
 $\partial(\beta)=q\alpha$ into $\alpha\beta-\alpha^{2}=\partial(\alpha)\partial(\beta)$ and cancelling $\alpha$ gives
 $\beta=\alpha+q\,\partial(\alpha)=\partial(q\alpha)$, which is $\partial(a)=b$. For the divisibility, put
 $N=\alpha^{2}+\partial(\alpha)\partial(\beta)$; then $N/D=\alpha^{2}/D+\sigma(T)\sigma(S\setminus T)<1+\Sigma^{2}/4<2.02$, and
-$N=2D$ would give $\alpha^2/D\ge2-\Sigma^2/4$, hence $q=\sigma(S\setminus T)D/\alpha^{2}\le\Sigma/(2-\Sigma^{2}/4)<3$. The local
+$N=2D$ would give $\alpha^2/D\ge2-\Sigma^2/4$, hence, as $\partial(\beta)=q\alpha$, $q=\sigma(S\setminus T)D/\alpha^{2}\le\Sigma/(2-\Sigma^{2}/4)<3$
+\textup{(}without $\partial(\beta)=q\alpha$ this argument does not exclude $N=2D$, which needs $\Sigma>2$; up to version 1.78.1 the
+equivalence was stated without this hypothesis\textup{)}. The local
 form reduces $N$ modulo each prime of $S$, using $\partial(\beta)\equiv\beta/r\pmod r$ for $r\in S\setminus T$. For the parity:
 if $2\in T$ this is Proposition~\ref{prop:splitsieve}; if $2\notin T$, then $\alpha$ and $q$ are odd and
 $\partial(\alpha)\equiv|T|\pmod2$, so $\beta=\alpha+q\,\partial(\alpha)\equiv1+|T|$ is even only for $|T|$ odd.
@@ -327,7 +337,7 @@ $\alpha^{2}<D$ bounds $|T|$ by $34$, so the sieve reduces the level--$60$ single
 \begin{proposition}[Single--tail families are decided by factoring]\label{prop:lvl60factor}
 Let $S$ be a set of primes containing $2$, with $D_S=\prod S$ squarefree, and let $q$ be a prime
 completing $S$ to a solution support. Then $A_S$ is odd and coprime to $D_S$, and $x=a+b$ satisfies
-$x^2=A_Sq+D_S$ with $0<x<A_S$. Hence $x$ is one of the $2^{\omega(A_S)}$ square roots of $D_S$ modulo
+$x^2=A_Sq+D_S$ with $0<x<A_S$. Hence $x$ is one of the at most $2^{\omega(A_S)}$ square roots of $D_S$ modulo
 $A_S$, each giving a single candidate $q=(x^2-D_S)/A_S$, and the family is decided by one
 factorisation of $A_S$ together with $O(2^{\omega(A_S)})$ primality tests.
 \end{proposition}
@@ -335,8 +345,9 @@ factorisation of $A_S$ together with $O(2^{\omega(A_S)})$ primality tests.
 Since $2\in S$ and $D_S$ is squarefree, exactly one term of $N_S=\sum_{p\in S}D_S/p$ is odd, so $N_S$ is
 odd and $A_S=N_S+2D_S$ is odd. If $p\in S$ divided $A_S$ it would divide $N_S$, but $N_S\equiv D_S/p
 \not\equiv0\pmod p$; as the primes of $D_S$ are exactly $S$, $\gcd(A_S,D_S)=1$. For the bound, write
-$\sigma=N_S/D_S$ and $A_S=(\sigma+2)D_S$. Proposition~\ref{K-prop:tailbound} gives $q\le tD_S$ with
-$t=\tfrac12(\sigma+\sqrt{\sigma^2-4})$, so $x^2\le\bigl((\sigma+2)t+1\bigr)D_S^2$. Across all
+$\sigma=N_S/D_S$ and $A_S=(\sigma+2)D_S$. Proposition~\ref{K-prop:tailbound} gives $q\le tD_S+\varepsilon$ with
+$t=\tfrac12(\sigma+\sqrt{\sigma^2-4})$ and $0\le\varepsilon\le1/\sqrt{\sigma^2-4}\le\sqrt{D_S}/2$ (as $N_S\ge2D_S+1$), so
+$x^2\le\bigl((\sigma+2)t+1\bigr)D_S^2+A_S\sqrt{D_S}/2$, the last term being negligible here. Across all
 $49{,}961$ admissible level--$60$ bases $\sigma\in(2,2.00236]$, whence $(\sigma+2)t+1<5.202$ and
 $x<2.281\,D_S$, while $A_S=(\sigma+2)D_S>4\,D_S$; the ratio $x/A_S$ is at most $0.56982$ over the whole
 set \textup{(\texttt{code/lvl60check.gp})}. Thus $x<A_S$. When instead $\sigma\le2$, as for the
@@ -789,7 +800,8 @@ $\sigma(d)\in[0.8372,1.1945]$ \textup{(\texttt{code/sector\_window.gp})}. So a s
 only if $\sigma(d)$ sits within a few per cent of $1$. The primary pseudoperfect numbers, having
 $\sigma(n)=1-1/n$ exactly, are among those extremal sectors (they are not the only ones, the
 Sylvester--type $\{2,3,7,41\}$ above being another) and by
-Corollary~\ref{K-cor:threethirteen} they are the $u=1$ solutions of \#307's coprime relaxation, so
+Corollary~\ref{K-cor:threethirteen} they are the $u=1$ solutions of \#307's coprime relaxation whose
+other side consists of primes, so
 Erd\H{o}s~\#313 sits at the floor of this barrier as well.
 
 The reduction is not new to the tail theory: it \emph{is} the parametrisation of
@@ -1526,10 +1538,10 @@ Lemma~\ref{lem:coreforced}. We have not run his programs. His statement came fir
 Proposition~\ref{prop:level61cores} uses none of these statements.
 \end{remark}
 
-\subsection{Level $61$: a height bound, every prime up to $167$, and a slice of the split $11+50$}\label{sec:level61height}
+\subsection{Level $61$: a height bound, every prime up to $167$, and the sizes of the two members}\label{sec:level61height}
 
 This subsection adds computer--assisted statements about $|U|=61$. They are independent of
-Proposition~\ref{prop:level61cores}. None closes level $61$, and none is formalised.
+Proposition~\ref{prop:level61cores}. None closes level $61$, and none of the computer--assisted ones is formalised.
 Write $N=ab$, $S(X)=\sum_{p\in X}1/p$, and call $U=P\cup Q$.
 
 \begin{lemma}\label{lem:l61nec}
@@ -1943,10 +1955,302 @@ follows from the mass bound). \qed
 \emph{Checks and limits.} The certificate along the search path was compared with the residue computation of an
 earlier, slower program on $3{,}971{,}386$ leaves ($0$ mismatches); $523$ planted pairs were recovered; $400$
 mass--consistent configurations violate no bound; an independent reader re--derived the bounds and found no
-defect. The full run used one implementation. Proposition~\ref{prop:l61split1150} is a slice: it does not treat
-$2\in Q$, $\max P<10^{9}$, primes of $F$ above $4095$ or primes of $Q$ above $2^{30}$, so it does not exclude the
-split $11+50$. Qiao \cite{Qiao2026} states that at level $61$ each side has at least $11$ primes and that $12+49$
-is impossible; we have not checked these statements, and the proposition above does not depend on them.
+defect. The full run used one implementation. Proposition~\ref{prop:l61split1150} is a slice. Two of its
+hypotheses are automatic: $2\in P$ by Lemma~\ref{lem:l61local}(c), and $\max P\ge1{,}700{,}384{,}808$ by step (F2) of
+the proof of Proposition~\ref{prop:l61sides}. It does not treat primes of $F$ above $4095$ or primes of $Q$ above
+$2^{30}$. \emph{It is superseded by Proposition~\ref{prop:l61sides} \textup{(}the case $k=11$\textup{)}}, which
+excludes the split $11+50$ completely; we keep it, with its run, because the search (i) in the proof of that proposition
+extends the run.
+
+\emph{The sizes of the two members.} For a finite set $X$ of primes write $D(X)=\prod_{p\in X}p$ and
+$N(X)=D(X)\,S(X)$; by the Rigidity Lemma~\ref{K-thm:rigidity}, $N(P)=D(Q)$ and $N(Q)=D(P)$ for a two--cycle.
+
+\begin{lemma}[The local law]\label{lem:l61local}
+Let $(a,b)$ be a two--cycle and $P$, $Q$ the sets of primes of $a$, $b$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every $q\in Q$, $q\,D(P)-N(P)=q^{2}\,N(Q\setminus\{q\})$. In particular $S(P)\equiv q\pmod{q^{2}}$ in
+$\mathbb Z_{(q)}$.
+\item Let $P=A\cup\{z\}$ with $z\notin A$, and $q\in Q$. Then $q^{2}$ divides $z\,(q\,D(A)-N(A))-D(A)$. If
+$q\mid N(A)$, there is no such two--cycle; otherwise $z\equiv D(A)\,(q\,D(A)-N(A))^{-1}\pmod{q^{2}}$.
+\item If $2\in P$, then $|Q|$ is even. Hence if $|P\cup Q|$ is odd and $2\in P\cup Q$, the prime $2$ lies in the
+member with an odd number of primes.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) $N(Q)=D(Q\setminus\{q\})+q\,N(Q\setminus\{q\})$ and $D(Q)=q\,D(Q\setminus\{q\})$, so
+$q\,D(P)-N(P)=q\,N(Q)-D(Q)=q^{2}N(Q\setminus\{q\})$; divide by $D(P)$, which is prime to $q$.
+(b) Substitute $D(P)=z\,D(A)$ and $N(P)=z\,N(A)+D(A)$ in (a). If $q\mid N(A)$, then $q$ divides
+$D(Q)=N(P)=z\,N(A)+D(A)$, hence $D(A)$, so $q\in A\subseteq P$, against $P\cap Q=\varnothing$. Otherwise
+$q\,D(A)-N(A)$ is prime to $q$.
+(c) The primes of $Q$ are odd, so $N(Q)$ is a sum of $|Q|$ odd numbers; and $N(Q)=D(P)$ is even.
+\end{proof}
+
+\begin{proposition}[Members of $5$ to $13$ primes]\label{prop:l61sides}
+No solution with $|U|=61$ has a member with exactly $k$ primes, for $5\le k\le13$.
+\end{proposition}
+
+\emph{Proof.} The case $k=6$ is by hand; the others are computer--assisted. Let $P$ be the member with $k$ primes,
+$Q$ the other, and $z=\max P$.
+
+(F1) By Lemma~\ref{lem:l61nec}(P), $2\in U$; by Lemma~\ref{lem:l61local}(c), $2\in P$ if and only if $k$ is odd.
+
+(F2) Each term of $N(P)$ is a product of $k-1$ distinct primes of $P$, at most one of them equal to $z$, so
+$D(Q)=N(P)<k\,z^{k-1}$, while $D(Q)$ is at least the product of the $61-k$ smallest primes, odd primes if $k$ is
+odd. Exact integer comparisons in PARI/GP give $z>5.84\times10^{26}$, $1.02\times10^{17}$, $8.49\times10^{13}$,
+$1.39\times10^{12}$, $1.96\times10^{10}$ for $k=5,7,8,9,10$, and $z\ge Z_{11}=1{,}700{,}384{,}808$, $z\ge Z_{12}=96{,}737{,}070$, $z\ge Z_{13}=19{,}594{,}951$ (for $k=13$: $13\,(Z_{13}-1)^{12}<D_{48}\le13\,Z_{13}^{12}$, $D_{48}$ the product of the $48$ smallest odd primes). We write
+$Z_k$ for these bounds; the programs use them or weaker ones ($10^{26}$, $10^{17}$, $10^{13}$, $10^{12}$, $10^{10}$ for
+$k=5,7,8,9,10$; $10^{9}$ in the search (i) below for $k=11$).
+
+(F3) By (M), $S(U)>2$ (indeed $S(U)=S(P)+1/S(P)\ge2$ by the inequality of arithmetic and geometric means, with
+equality only if $S(P)=1$, which no nonempty finite set of primes satisfies); the reciprocals of the $58$ smallest primes and $3/3001$ sum to $1.99974\ldots<2$, so at
+most two primes of $U$ exceed $3000$. One of them is $z$. Let $u$ be the other, if there is one.
+
+\emph{The case $k=6$.} By (F1), $2\notin P$, so $S(P)\le\frac13+\frac15+\frac17+\frac1{11}+\frac1{13}+\frac1{17}=0.902846\ldots<1$.
+As $S(P)S(Q)=1$, $S(U)=S(P)+1/S(P)\ge2.01045\ldots$, whereas $61$ primes have $S(U)\le T_{61}=2.00944\ldots$.
+This uses neither (M) nor Corollary~\ref{cor:l61n167}.
+
+\emph{Three cases for $k\ne6,13$.} By (F2) and (F3) exactly one of the following holds.
+\textup{(I)} $u$ does not exist, or $u\in Q$ and $u\le2^{30}$.
+\textup{(II)} $u\in Q$ and $u>2^{30}$.
+\textup{(III)} $u\in P$.
+For $k=11$ the cases are cut differently: (i) every prime of $U$ other than $z$ is at most $2^{30}$; (ii) $u>2^{30}$
+and $u\in Q$; (iii) $u>2^{30}$ and $u\in P$. In (II), (III), (ii), (iii) the set $W=U\setminus\{u,z\}$ consists of
+$59$ primes at most $3000$.
+
+\emph{Case (I), for $k=5,7,8,9,10,12$: the residue of $z$.} Let $A=P\setminus\{z\}$; its primes are at most $3000$. By
+Corollary~\ref{cor:l61n167}, $Q_0=\{q\le167\}\setminus A$ is contained in $Q$. For each $q\in Q_0$,
+Lemma~\ref{lem:l61local}(b) either excludes $A$ ($q\mid N(A)$) or fixes $z$ modulo $q^{2}$; then $z\equiv z_0\pmod M$
+with $M=D(Q_0)^{2}$ and $0\le z_0<M$. On the other hand $z=(D(Q)-D(A))/N(A)<D(Q_0)\,D(I)\,u/N(A)$, where $I$ is the set
+of primes of $Q$ in $(167,3000]$ and $u$ is read as $1$ if absent; the number of primes of $I$ is fixed by $k$, by
+the number of primes of $A$ above $167$ and by whether $u$ exists, and their reciprocal sum is bounded below by (M), so a Lagrangian bound
+(each multiplier valid, recomputed in PARI/GP) bounds $D(I)\,u$. This gives an explicit $z_{\max}(A)$ with
+$z_{\max}(A)<e^{-20.98}M<2^{-30}M$ for every $A$. So $z=z_0$, and $A$ is excluded unless $z_0\le2^{-30}M$
+(for $k=12$: unless $z_0\le z_{\max}(A)$). The test reads $z_0/M=\sum_{q\in Q_0}r_q/q^{2}\bmod1$ in fixed point (integers $r_q$; error
+below $2^{-107}$ for $k\le10$, $k\ne9$, below $2^{-43}$ for $k=9$, below $39\cdot2^{-64}$ for $k=12$, always on the side of not excluding), and an $A$ that
+passes would go to an exact test (with $z=z_0$, is $D(Q)=z_0N(A)+D(A)$ a product of admissible primes, and is
+$N(Q)=D(P)$?). The sets $A$ are enumerated in fixed point with outward rounding, under necessary conditions from (M) and
+from $S(U)=S(P)+1/S(P)$; the enumeration for $k=12$ runs over the primes of $A$ up to $167$ and the others separately.
+
+\emph{Case (II) and case (ii): two tails on opposite sides.} Here $S(W)>2-2^{-30}-1/Z_k$, $A=P\setminus\{z\}\subseteq
+W$, and $x=S(A)$ satisfies $(x+1/z)(S(W)-x+1/u)=1$, hence $x(S(W)-x)<1\le(x+1/Z_k)(S(W)-x+2^{-30})$. The $59$--sets
+$W$ of primes at most $3000$ with $S(W)>2-2^{-30}-1/Z_k$ are listed in exact arithmetic: $49{,}961$ for
+$k=5,7,8,9,10,11$ (the same sets as for $S(W)>2$) and $49{,}962$ for $k=12$. For $k=11,12$ the law modulo $4$
+(Remark~\ref{rem:l61modfour}) removes $18{,}520$ of them. Every $A\subseteq W$ in the window is tested exactly: with
+$g=D(A)$, $h=D(W\setminus A)$ the linear system of Proposition~\ref{prop:l61cf}(b), whose derivation does not use
+$S(W)>2$, requires $\Delta=gh-g'h'>0$ to divide $h^{2}+gh'$ and $g^{2}+g'h$.
+
+\emph{Case (III) and case (iii): both tails in $P$.} Here $Q=W\setminus A'$ with $A'=P\setminus\{u,z\}$, and $x=S(A')$
+satisfies $(x+1/u+1/z)(S(W)-x)=1$, hence $x(S(W)-x)<1\le(x+\epsilon+1/Z_k)(S(W)-x)$, with $\epsilon=1/3001$ in (III)
+and $\epsilon=2^{-30}$ in (iii). The sets $W$ with $S(W)>2-\epsilon-1/Z_k$: $130{,}610$ containing every prime up to
+$167$ for $k=5,7,8,9,10$ (by Corollary~\ref{cor:l61n167}), $130{,}626$ without that restriction for $k=12$, and the
+$49{,}961$ above for $k=11$; for $k=11,12$ the law modulo $4$ removes some of them. The exact test: $uz=N(Q)/D(A')$
+must be an integer, $u+z=(D(Q)-uz\,N(A'))/D(A')$ too, and the discriminant $(u+z)^{2}-4uz$ a square. For $k=12$, where
+$Q=W\setminus A'$ is known, Lemma~\ref{lem:l61local}(a) with the members exchanged ($S(Q)\equiv p\pmod{p^{2}}$ for
+$p\in A'$) is checked first.
+
+\emph{Case (i), for $k=11$.} This is the search of Proposition~\ref{prop:l61split1150} with the bound $4095$ on the
+primes of $F$ raised to $2^{30}$ (\texttt{tail7.rs}, from \texttt{tail6.rs}; the bound on the primes of $Q$ was already
+$2^{30}$, and the convexity bound of the source does not depend on the cap). It does not use
+Corollary~\ref{cor:l61n167}. The leaves that could not be certified are tested in PARI/GP (\texttt{cand30.gp}) as in
+Proposition~\ref{prop:l61split1150}, with the rule, from (F3), that at most one prime of $U$ other than $z$ exceeds
+$3000$.
+
+\emph{The case $k=9$.} The same three cases, organised differently, since the lists of case (I) are about $600$ times
+larger than for $k=7$. One depth--first search over the sets $A$ of $2$ and seven odd primes at most $3000$ serves cases
+(I) and (II): a node is cut when no leaf below it can meet the mass window (the bound used for the cut does not
+increase along the search); at a leaf, case (I) is the residue test above, with the residues modulo $q^{2}$ carried
+down the search, and case (II) looks $S(A)$ up in a table of the windows of the $49{,}961$ sets $W$, each listed $W$
+then getting the exact window test, the inclusion $A\subseteq W$ and the exact test of case (II). In case (III),
+$Q=W\setminus A'$ has no tail, so Lemma~\ref{lem:l61local}(a), members exchanged, gives
+$S(W\setminus A')\equiv p\pmod{p^{2}}$ for every $p\in A'$; for $p=\max A'$ this reads
+$S(W\setminus\{p\})\equiv p+S(A'\setminus\{p\})\pmod{p^{2}}$, and the pairs $(W,p)$ are indexed by the left side
+($7{,}575{,}380$ keys), so each $A'$ costs one look--up, followed by the inclusion, the exact window test, the
+congruences at the other primes of $A'$ and the exact test of case (III).
+
+\emph{The runs.} No set passes any exact test. The counts (the lists of case (I) are those of the filters, which
+are supersets of the sets meeting the conditions exactly):
+\[
+\begin{array}{r|rrr|rr|rr}
+k & \text{(I): sets }A & q\mid N(A) & \text{pass} & \text{(II): window} & A\subseteq W & \text{(III): window} & A'\subseteq W\\\hline
+5 & 922 & 585 & 0 & 5 & 3 & 19{,}683 & 19{,}683\\
+7 & 4{,}288{,}763 & 2{,}648{,}055 & 0 & 23{,}434 & 2{,}770 & 391{,}031{,}257 & 88{,}300{,}085\\
+8 & 10 & 6 & 0 & 0 & 0 & 0 & 0\\
+9 & 2{,}626{,}293{,}135 & 1{,}627{,}106{,}180 & 1 & 6{,}527{,}713 & 381{,}852 & \text{---} & 558{,}722\\
+10 & 153{,}466 & 57{,}650 & 0 & 174 & 88 & 523{,}787 & 519{,}696\\
+12 & 534{,}537{,}499 & 199{,}885{,}756 & 0 & 647{,}486 & 647{,}486 & 1{,}394{,}536{,}167 & 1{,}394{,}536{,}167
+\end{array}
+\]
+For $k=9$ exactly one set $A$ passes the residue test and reaches the exact test, $\{2,3,7,61,227,269,1033,1201\}$ with
+$z_0/M=2^{-30.18}$; it is excluded by a compositeness witness: $z_0$, of $118$ digits, fails the Fermat test to base
+$2$ (in Rust and in PARI/GP), so $z=z_0$ is not prime;
+the search visits $2.37\times10^{10}$ leaves; in case (III), $558{,}722$ of $6{,}025{,}498$ sets $A'$ pass the look--up,
+the inclusion and the window, and none passes the congruences at the other primes of $A'$.
+For $k=12$ the column ``$q\mid N(A)$'' counts the sets excluded because some $q\in Q_0$ has $w_q\equiv0\pmod q$ in the
+residue computation, which is the same condition; case (I) runs over $534{,}537{,}499$ pairs (primes of $A$ up to $167$,
+primes of $A$ above $167$), with $z_{\max}<e^{-20.98}M$ for each; case (II) treats the $31{,}442$ sets $W$ left by the
+law modulo $4$, and every one of the $647{,}486$ window candidates was tested exactly; case (III) treats $83{,}550$ sets
+$W$, and none of the $1{,}394{,}536{,}167$ window candidates passes the congruences at the primes of $A'$. For $k=11$:
+case (i) ran in six shards, $1{,}950{,}810{,}009$ leaves, of which $399{,}150$ could not be certified ($382{,}766$ with
+$Q$ complete, $16{,}384$ with $Q$ incomplete), all rejected in PARI/GP; cases (ii) and (iii) treat the $31{,}441$ sets
+$W$ left by the law modulo $4$, with $29{,}813{,}999$ and $3{,}725{,}880$ window candidates, all tested exactly.
+
+\emph{The case $k=13$.} By (F1), $2\in P$, and by (F2), $z\ge Z_{13}>3000$. By (F3) and Corollary~\ref{cor:l61n167},
+either $z$ is the only prime of $U$ above $3000$, or there is exactly one more, $u$, on either side; in both cases
+every prime up to $167$ lies in $U$. Write $A=P\setminus\{z\}$ ($12$ primes, $2\in A$) and $x=S(A)$.
+
+\emph{(1) One large prime: the continued--fraction identity.} Let $W=U\setminus\{z\}$, a set of $60$ primes at most
+$3000$, and $S=S(W)$, $D=D(W)$, $F=N(W)$. Then $Q=W\setminus A$, $N(Q)=D(A)\,z$ and $N(A)\,z+D(A)=D(Q)=D/D(A)$, so
+$z=(D/D(A)-D(A))/N(A)$; with $D\ge p_1\cdots p_{60}$, $D(A)\le2\cdot(\text{the product of the }11\text{ largest primes
+at most }3000)$ and $N(A)<2.01\,D(A)$, an exact computation gives
+$z\ge Z'=145{,}731{,}529{,}570{,}418{,}782{,}092{,}008{,}454{,}346{,}699{,}721{,}821\approx e^{87.87}$, so $S>2-1/Z'$. From
+$S(P)=x+1/z$, $S(Q)=S-x$ and $S(Q)=D(P)/D(Q)=z\,D(A)^{2}/D$,
+\[
+x\,(S-x)=1-\theta,\qquad \theta=\frac{S(Q)}{z}=\frac{D(A)^{2}}{D}>0 .
+\]
+If $S>2$, let $r_-<r_+$ be the roots of $Y^{2}-SY+1$ and $\Delta_0=r_+-r_-=\sqrt{S^{2}-4}$; then $x$ lies outside
+$[r_-,r_+]$ and $|x-r|\le\theta/\Delta_0=D(A)^{2}/\sqrt{F^{2}-4D^{2}}$ for the nearer root $r$. A Lagrangian bound (as in
+case (I); the lower bound on $S(A\setminus\{2\})$ comes from $x\ge r_--S/(Z'\Delta_0)$) gives $M_W\ge D(A)$. If
+$\sqrt{F^{2}-4D^{2}}\ge(2^{20}+2)\,M_W^{4}$ (tested in exact integers), then $|x-r|<1/(2D(A)^{2})$; as $x=N(A)/D(A)$ is in
+lowest terms (Lemma~\ref{K-thm:rigidity}), Legendre's theorem makes $x$ a convergent $p_n/q_n$ of $r$ with $q_n=D(A)\le M_W$,
+and $|r-p_n/q_n|>1/((a_{n+1}+2)q_n^{2})$ forces the next partial quotient $a_{n+1}\ge2^{20}$. So only these
+\emph{flagged} convergents can come from a solution, and each gets an exact test: $q$ even and a squarefree product of
+$12$ primes of $W$, $p=N(q)$, $z=(D/q-q)/p$ a positive integer, and $N(P)=D(Q)$, $N(Q)=D(P)$. If the premise fails but
+$\sqrt{F^{2}-4D^{2}}>2M_W^{4}$, every convergent with $q\le M_W$ is tested; otherwise the set $W$ would be reported as
+unresolved. The partial quotients of $r_\pm=(F\pm\sqrt{F^{2}-4D^{2}})/(2D)$ are computed exactly in integer arithmetic.
+The sets $W$ are the $416{,}435{,}613$ sets of $60$ primes at most $3000$ containing every prime up to $167$ with
+$S(W)>2-1/Z'$, listed exactly; all have $S(W)>2$. The law modulo $4$ is not used in this part.
+
+\emph{(2) Two large primes.} Let $W=U\setminus\{u,z\}$ ($59$ primes at most $3000$, containing every prime up to $167$),
+$u>3000$. The same computation (exact, \texttt{bounds2.gp}) gives $z\ge1.56\times10^{39}$ if $u\in Q$ and
+$z>2.09\times10^{21}$ if $u\in P$ (using $u<z$); the programs use $z\ge10^{19}$. By the law modulo $4$
+(Remark~\ref{rem:l61modfour}, with the class of $z$ free), $t_W+[u\equiv3\pmod4]\equiv1$ or $2\pmod4$.
+(2a) $u\le2\times10^{6}$, either side: the identity of (1) uses only that $z\in P$ is the one prime of $U$ outside
+$W'=W\cup\{u\}$ ($A$ may contain $u$), so (1) applies to the $60$--set $W'$ with $10^{19}$ in place of $Z'$; this runs
+over the $148{,}503$ primes $u\in(3000,2\times10^{6}]$ and the pairs $(W,u)$ with $S(W')>2-10^{-19}$ (exact) allowed by
+the law modulo $4$. (2b) $u>2\times10^{6}$: the sets $W$ with $S(W)>2-1/(2\times10^{6})-10^{-19}$ and $t_W\not\equiv3\pmod4$.
+If $u\in Q$ (C1), $A\subseteq W$ is listed in the window of case (II) with the bounds $(10^{19},2\times10^{6})$, by the
+lister of $k=12$; for odd $p\in A$, Lemma~\ref{lem:l61local}(a) with the members exchanged gives $S(Q)\equiv p\pmod{p^{2}}$
+with $Q=(W\setminus A)\cup\{u\}$, that is $1/u\equiv p-S(W\setminus A)\pmod{p^{2}}$, in which $z$ does not enter: $A$ is
+excluded if the right side is $\equiv0\pmod p$, and otherwise $u$ is fixed modulo $\prod p^{2}\ge(3\cdot5\cdots37)^{2}>2^{83}$,
+so $u\le2^{60}$ forces one value $u^{*}$, and $A$ is excluded unless $u^{*}\le2^{60}$ satisfies every congruence; a
+candidate in the narrower window for $u>2^{60}$, or one that passes, goes to the exact test of case (II). If $u\in P$
+(C2), $A'=P\setminus\{u,z\}$ ($2$ and $10$ odd primes) is listed in the window of case (III) with $\epsilon=1/(2\times10^{6})$;
+$Q=W\setminus A'$ has no tail, the congruences $S(Q)\equiv p\pmod{p^{2}}$ at the odd $p\in A'$ are checked, and a pass
+would go to the exact test of case (III).
+
+\emph{The runs for $k=13$.} No candidate survives:
+\begin{center}\small$
+\begin{array}{l|r|r|r}
+\text{part} & \text{units} & \text{candidates} & \text{survivors}\\\hline
+\text{(1) one large prime} & 416{,}435{,}613\text{ sets }W & 3.94\times10^{10}\text{ convergents},\ 52{,}261\text{ flagged} & 0\\
+\text{(2a) }u\le2\times10^{6} & 2{,}852{,}033{,}824\text{ pairs }(W,u) & 3.00\times10^{11}\text{ convergents},\ 1.08\times10^{11}\text{ tested} & 0\\
+\text{(2b) C1, }u\in Q & 31{,}481\text{ sets }W & 356{,}641{,}306{,}859\text{ in the window} & 0\\
+\text{(2b) C2, }u\in P & 31{,}481\text{ sets }W & 65{,}098{,}462{,}099\text{ in the window} & 0
+\end{array}
+$\end{center}
+In (1) every set $W$ met the premise; of the flagged convergents $34{,}713$ have $q$ odd, $16{,}713$ are not squarefree
+products of primes of $W$, $835$ have a number of prime factors other than $12$. In (2a), $1{,}838{,}393{,}638$ pairs met
+the premise and the other $1{,}013{,}640{,}186$ had every convergent with $q\le M_W$ tested ($108{,}021{,}438{,}914$ in all:
+$72{,}722{,}814{,}483$ with $q$ odd, $33{,}849{,}471{,}218$ not squarefree over $W'$, $1{,}449{,}153{,}203$ with a number of
+prime factors other than $12$, $10$ with $p\ne N(q)$); no pair was unresolved. In (2b), C1: no candidate in the window for
+$u>2^{60}$, none passes the congruences for $u$, so no exact test was needed; C2: none passes the congruences.
+\qed
+
+\emph{Programs.} \texttt{code/level61c/sides/} ($k=5,\dots,10$; Rust \texttt{sides}, with \texttt{k9.rs} for $k=9$;
+PARI/GP \texttt{dmax.gp} for the Lagrangian bounds, \texttt{check\_part1.gp} and \texttt{k9\_check.gp}), \texttt{code/level61c/split1150full/} ($k=11$; \texttt{tail7.rs},
+\texttt{cand30.gp}, \texttt{famx}), \texttt{code/level61c/split1249/} ($k=12$; \texttt{s1249}, \texttt{bounds.gp}) and
+\texttt{code/level61c/split1348/} ($k=13$; Rust \texttt{cf1}, PARI/GP \texttt{bounds.gp}, \texttt{bounds2.gp},
+\texttt{xcheck.gp}, \texttt{xcheck2.gp}; completion checks \texttt{verify.sh} for (1) and \texttt{verify\_two.sh} for (2)).
+Each folder has a script \texttt{verify.sh} that prints \texttt{COMPLETE} only if every unit of work finished with no
+survivor. All decisions are exact, and floating point only chooses scan ranges, which are padded, except in case (II)
+for $k=9$: there the table of windows is computed in floating point, assuming an error below $10^{-13}$ on
+$S(W)^{2}-4$, with a further pad; this error bound is not proved. For $k=12$ the Lagrangian bound on $\ln z_{\max}$
+is evaluated in floating point, with a margin of $10^{-6}$, against a least gap of $20.98$ to $\ln M$ (the bounds
+were recomputed in PARI/GP). For $k=13$ the bound $M_W$ is evaluated in floating point (sums of at most $60$ logarithms
+and reciprocals), with a margin of $10^{-6}$ in the logarithm and $10^{-9}$ on the lower bound for $S(A\setminus\{2\})$;
+the premise, the continued fractions, the flags, the congruences and every exclusion are exact integer computations.
+
+\emph{Checks and limits.} (a) $k=5,7,8,10$: an independent enumeration in PARI/GP with the exact bound reproduces the
+sets of case (I) for $k=5$ and $8$, and finds slightly fewer for $k=10$ and for a slice of $k=7$, as expected, since the
+filter of the program is looser; the residue test was repeated in PARI/GP with the Chinese remainder theorem on the
+lists of $k=5,8,10$ and on one twentieth of $k=7$ (this repeats the residue computation, not the enumeration); planted
+$z$ were recovered for each $k$; the scan ranges of cases (II), (III) were checked against full scans on $301$ sets $W$.
+Cases (II) and (III) were not re--implemented; their algebra was re--derived. No set reached the exact test of case
+(I). (b) $k=11$: the $49{,}961$ sets $W$ agree with the earlier list of Remark~\ref{rem:l61modfour}; the listing of
+cases (ii), (iii) was repeated by an independent floating--point listing on $300$ sets $W$ (identical members and
+hashes); the search (i) reproduces the run of Proposition~\ref{prop:l61split1150} at the old cap, and $400$ planted
+configurations with a prime of $F$ between $3000$ and $2^{30}$ violate no bound. Case (i) and cases (ii), (iii) each
+rest on one implementation. (c) $k=12$: a second count of case (I), in floating point under the same necessary conditions, gives the same
+number of pairs for each number of primes above $167$ (an independent count under partly different conditions was made
+for at most one such prime only, so the counts for two or more such primes, and those of case (III), rest on one
+derivation of the conditions); every $8192$nd set of case (I) was re--checked by an exact Chinese remainder computation
+($40{,}951$ checks, all equal); $1{,}692$ planted $z$ were recovered by the production kernel; the code of cases (II),
+(III), run with the parameters of $k=11$, reproduces $315$ of $315$ sampled lines of the $k=11$ run, and an independent
+floating--point listing agrees on $315$ and $279$ sets $W$. The case $k=12$ was not independently re--implemented
+(its reductions were re--derived); the exact
+stages of cases (I) and (III) never fired in production and are tested on planted instances only. (d) $k=9$: the pruned search was compared with an enumeration of the kind used for $k=7$, by count and hash of the
+kept sets, on prime ranges up to $200$, $350$ and $600$ and on one slice of the full range ($53{,}972{,}510$ sets,
+equal); an independent floating--point count of that slice, without the cut, finds $53{,}972{,}509$ sets with the
+mass condition read strictly and $53{,}972{,}511$ with it relaxed by $10^{-11}$; the exact margins show only two
+sets of the slice within $3\times10^{-11}$ of the boundary, one kept ($+1.4\times10^{-11}$) and one rejected
+($-8.5\times10^{-12}$), far beyond the rounding error of the program's test, which is in fixed point with outward rounding; its list
+contains every set that meets the condition exactly, and an extra set kept costs only time; the incremental residue kernel agrees with the direct one and with an exact Chinese remainder computation, and
+recovers $997$ planted $z$; \texttt{check\_part1.gp} agrees on $25{,}975$ sampled sets $A$; the window table and the
+index of case (III) agree with full scans and exact arithmetic on reduced prime ranges, and independent
+PARI/GP programs reproduce the counts of case (II) on four sets $W$ and of case (III) on seven. Cases (II) and (III)
+for $k=9$ were not re--implemented in full, and the pruned search was not compared with an unpruned one on the full
+range: the argument for the cut is checked by these comparisons only; the congruences beyond the first and the exact test of
+case (III) never fired on real data; case (II) ran $381{,}852$ exact tests. (e) The cases
+$k=5,7,8,9,10,12,13$ use Corollary~\ref{cor:l61n167} (for $k=12$ in case (I) only), and so rest on its computations; $k=11$
+does not. The case $k=13$ uses the law modulo $4$ in part (2), not in part (1). An independent reader re--derived the reductions and re--ran parts of each check (with AI assistance, as
+elsewhere) and found no defect affecting the result (for $k=9$: a completion check that did not check the count
+chain, since corrected, and a mislabelled header of a family file whose lines are correct). There is no test on a true solution, because none is known. None of this is
+formalised except Lemma~\ref{lem:l61local}, in the form of \texttt{L61Sides.lean} (part (c) at $|P\cup Q|=61$; part (b) as a
+divisibility), and the case $k=6$ (\texttt{lean/Erdos307/L61Sides.lean}). (f) $k=13$: computer--assisted, by
+exhaustive Rust programs in exact integer arithmetic, using Corollary~\ref{cor:l61n167} and the law modulo $4$;
+floating point is used only for the bound $M_W$ (above) and to choose the padded listing windows of part (2b). The
+production path rests on one implementation, and the case was not independently re--implemented. Checks: the
+continued--fraction engine reproduces the three counts of Proposition~\ref{prop:l61cf}(c) ($276{,}375$, $1{,}087$, $0$)
+on its $31{,}441$ families, before and after the last rebuild; on $2{,}000$ sets $W$ its $1{,}600{,}000$ partial quotients
+agree with an all--big--integer reference; $10{,}000$ planted pairs $(W,A)$ (with $S(W)$ adjusted so that $A$ satisfies
+the identity, half with a next partial quotient above $2^{60}$) were each flagged exactly once; on small analogues
+($2{,}308{,}656$ subsets) every one of the $530$ subsets satisfying the hypothesis of Legendre's theorem was listed as a
+convergent; an independent PARI/GP program agrees on all convergents with $q\le M_W$ of $300$ sampled sets $W$; testing
+every convergent instead of the flagged ones changes no outcome on $8{,}518$ sampled sets $W$ and $3{,}000$ pairs; the
+numbers of sets $W$ in (1) and of pairs in (2a) agree with independent floating--point recounts (least distance of a
+pair to the threshold $6.4\times10^{-14}$). In (2b) the congruence test for $u$ agrees with a reference implementation
+on $10^{6}$ random and $1{,}490$ planted instances ($485$ that must pass, $1{,}005$ that must fail), and an independent
+PARI/GP program agrees with the decisions for $u$ and for C2 on $3{,}000$ random pairs $(W,A)$, all of them rejections:
+the accepting side of the congruences of C2 was never exercised. The fast lister agrees with the reference lister (that of $k=12$) on
+$6$ sets $W$; against an independent floating--point lister it was compared only at windows much smaller than those of
+production: on three (set, regime) pairs at the bound $10^{9}$ (about $5\times10^{3}$ candidates each; a fourth comparison
+was stopped by the memory guard at $1.6$ GB) and on one set $W$ in both regimes at the bound $2\times10^{7}$ ($243{,}118$
+and $48{,}693$ candidates, identical hashes; the next set was stopped by the memory guard at $1.0$ GB), whereas a
+production window holds about $10^{7}$ candidates. The exact tests of (2b) are those of $k=12$, and no candidate reached
+them; the exact convergent test was reached up to its fourth stage ($10$ convergents of (2a), with $p\ne N(q)$) and never
+beyond. There is no end--to--end planted instance for $u>2\times10^{6}$, only planted instances of the congruence test.
+An independent reading (with AI assistance) re--derived the case split, the bounds and the congruences, re--checked
+the logs and the counts, and found no defect; it is not a re--implementation.
+
+\begin{corollary}\label{cor:l61sizes}
+In a solution with $|U|=61$ each member has between $14$ and $47$ primes.
+\end{corollary}
+\begin{proof}[Proof \textup{(computer--assisted)}]
+A member has at least two primes (Proposition~\ref{B-prop:giant}). Two primes force $|U|\ge1414$, three force
+$|U|\ge209$, four force $|U|\ge66$ (Propositions~\ref{B-prop:giant}, \ref{B-prop:three} and~\ref{B-prop:four}). The
+sizes $5,\dots,13$ are Proposition~\ref{prop:l61sides}. A member of $k$ primes is the same as a
+member of $61-k$ primes on the other side.
+\end{proof}
+Every step uses our own computations only. Qiao \cite{Qiao2026} states in Lean that each member of a $61$--prime
+solution has at least five primes, and earlier than us; his repository also has a Lean proof for six primes, which we have not
+compiled. Its research notes (commit \texttt{658eb1e}, 2 December 2026) state further that each member has at least $11$
+primes, from computations whose data are only partly public, and that the split $12+49$ is impossible, by an
+external program; they also give the bound $Z_{11}$ and the remark that at most two primes exceed $3000$, which we re--derived
+independently above (steps F2, F3) and agree with, and exclude some prefixes of the split $11+50$. We have not checked or run these computations and use none
+of them; Proposition~\ref{prop:l61sides} reaches the cases $5\le k\le10$ and $k=12$ later and independently (his case $k=9$ rests on records for
+some prefixes that we have not checked), and the cases $k=11$ (which his notes treat only in part) and $k=13$ go beyond
+his statements. The lower bound $14$ of Corollary~\ref{cor:l61sizes} rests on our computer--assisted runs only; his
+notes state at least $11$.
 
 \section{Local anatomy and a heuristic model}\label{sec:anatomy}
 

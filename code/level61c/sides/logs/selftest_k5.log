@@ -1,0 +1,6 @@
+T1 planted z: 333 ok, 0 failures (of 922 sets)
+T1b frac vs exact CRT: 922 agree, 0 disagree
+T2 enumeration primes<=400, m=3: dfs=218 brute=218 OK
+T3 scan vs full: II (301, 0, 0, 0) vs (301, 0, 0, 0) OK; III (301, 45, 45, 0) vs (301, 45, 45, 0) OK
+families: fam2=49961 fam3=130610  lists: L1uQ=205 L2=2
+MEMGUARD peak_kb=624 killed=0 rc=0 cmd=./target/release/sides selftest 5

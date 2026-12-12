@@ -1,0 +1,22 @@
+START k9p3 w=1/2 fam=130610 keys=7575380 t=1.2s
+FAMCNT k9p3 shard=1 fam=65305 n=2
+FAMCNT k9p3 shard=1 fam=78366 n=1
+DONE k9p3 shard=1/16 leaves=8434896 kept=560751 lookups=560751 p1pass=59263 cascade=0 survivors=0 hash=9c6fe36396f92801 t=0.3s
+FAMCNT k9p3 shard=3 fam=13061 n=1
+FAMCNT k9p3 shard=3 fam=39183 n=2
+FAMCNT k9p3 shard=3 fam=65305 n=2
+FAMCNT k9p3 shard=3 fam=78366 n=1
+DONE k9p3 shard=3/16 leaves=9312198 kept=580134 lookups=580134 p1pass=41298 cascade=0 survivors=0 hash=f65b222f338083ec t=0.3s
+DONE k9p3 shard=5/16 leaves=4274764 kept=222517 lookups=222517 p1pass=11413 cascade=0 survivors=0 hash=ec7113615f878621 t=0.2s
+FAMCNT k9p3 shard=7 fam=78366 n=1
+DONE k9p3 shard=7/16 leaves=5984150 kept=359280 lookups=359280 p1pass=29174 cascade=0 survivors=0 hash=a9a74013fe3a2a02 t=0.2s
+FAMCNT k9p3 shard=9 fam=0 n=1
+FAMCNT k9p3 shard=9 fam=65305 n=1
+FAMCNT k9p3 shard=9 fam=91427 n=1
+DONE k9p3 shard=9/16 leaves=5320229 kept=309945 lookups=309945 p1pass=25756 cascade=0 survivors=0 hash=2ea633815f140d9f t=0.2s
+FAMCNT k9p3 shard=11 fam=117549 n=1
+DONE k9p3 shard=11/16 leaves=4847063 kept=240362 lookups=240362 p1pass=13252 cascade=0 survivors=0 hash=dc1fceeab1bd980a t=0.1s
+FAMCNT k9p3 shard=13 fam=104488 n=1
+DONE k9p3 shard=13/16 leaves=4814547 kept=278179 lookups=278179 p1pass=26047 cascade=0 survivors=0 hash=70a7196a6f988933 t=0.1s
+DONE k9p3 shard=15/16 leaves=3835317 kept=182380 lookups=182380 p1pass=4551 cascade=0 survivors=0 hash=deecb63ce39300c8 t=0.1s
+END k9p3 w=1/2 t=2.7s

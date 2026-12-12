@@ -1,0 +1,6 @@
+FAMILIES_B eps=2^-30+1/96737070: 49962 (S(W) > 2: 49961; same sets: false) alive 31442 DEAD 18520 with all primes <= 167: 49962 t=0.5s
+FAMILIES_C eps=1/3001+1/96737070: 130626 alive 83550 DEAD 47076 with all primes <= 167: 130615 t=1.6s
+
+real	0m1.622s
+user	0m0.765s
+sys	0m0.124s

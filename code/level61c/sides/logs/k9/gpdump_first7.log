@@ -1,0 +1,2 @@
+gpdump first=7 kept=7985 dumped=7985 noinv=5648 frac_surv=0
+MEMGUARD peak_kb=144 killed=0 rc=0 cmd=./target/release/sides k9 gpdump 7 1 logs/k9/dump_first7.txt

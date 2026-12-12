@@ -1,0 +1,6 @@
+COUNT59 delta=0 count=49961
+COUNT59 delta=0.000001 count=50108
+COUNT59 delta=0.00001 count=51444
+COUNT59 delta=0.0001 count=67022
+COUNT59 delta=0.00033322 count=130610
+MEMGUARD peak_kb=32 killed=0 rc=0 cmd=cf1/target/release/cf1 count59 0 1e-6 1e-5 1e-4 3.3322e-4

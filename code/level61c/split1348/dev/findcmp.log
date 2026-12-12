@@ -1,0 +1,26 @@
+FINDCMP fam=0 k=11 cand=2985407 work=46428126 agree=true
+FINDCMP fam=0 k=11 cand=1587186 work=35722739 agree=true
+FINDCMP fam=0 k=10 cand=663948 work=19127171 agree=true
+FINDCMP fam=0 k=10 cand=259627 work=14131147 agree=true
+FINDCMP fam=1 k=11 cand=4869360 work=44098986 agree=true
+FINDCMP fam=1 k=11 cand=3150198 work=37695770 agree=true
+FINDCMP fam=1 k=10 cand=1031981 work=17977646 agree=true
+FINDCMP fam=1 k=10 cand=540270 work=15045099 agree=true
+FINDCMP fam=2 k=11 cand=5678111 work=43666195 agree=true
+FINDCMP fam=2 k=11 cand=3827873 work=38099329 agree=true
+FINDCMP fam=2 k=10 cand=1187879 work=17750022 agree=true
+FINDCMP fam=2 k=10 cand=648441 work=15214001 agree=true
+FINDCMP fam=3 k=11 cand=6446043 work=43356450 agree=true
+FINDCMP fam=3 k=11 cand=4516666 work=38402360 agree=true
+FINDCMP fam=3 k=10 cand=1332748 work=17583304 agree=true
+FINDCMP fam=3 k=10 cand=753129 work=15333270 agree=true
+FINDCMP fam=4 k=11 cand=7266929 work=43098386 agree=true
+FINDCMP fam=4 k=11 cand=5276398 work=38668775 agree=true
+FINDCMP fam=4 k=10 cand=1484180 work=17443689 agree=true
+FINDCMP fam=4 k=10 cand=870486 work=15434658 agree=true
+FINDCMP fam=5 k=11 cand=8191910 work=42846244 agree=true
+FINDCMP fam=5 k=11 cand=6155665 work=38905474 agree=true
+FINDCMP fam=5 k=10 cand=1653332 work=17310809 agree=true
+FINDCMP fam=5 k=10 cand=1012393 work=15523935 agree=true
+FINDCMP time ref=14.88s fast=10.08s mismatches=0
+MEMGUARD peak_kb=121856 killed=0 rc=0 cmd=cf1/target/release/cf1 findcmp 6

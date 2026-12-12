@@ -1,0 +1,2 @@
+logs/k9/dump_first5.txt n=17990 noinv=11477 frac_surv=0
+MEMGUARD peak_kb=32 killed=0 rc=0 cmd=gp -q logs/k9/g2.gp

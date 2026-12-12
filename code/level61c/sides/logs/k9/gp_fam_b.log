@@ -1,0 +1,13 @@
+  ***   Warning: new maximum stack size = 2000011264 (1907.359 Mbytes).
+   realprecision = 77 significant digits (60 digits displayed)
+  *** readstr: Warning: increasing stack size to 16000000.
+  *** Vec: Warning: increasing stack size to 32000000.
+  *** Vec: Warning: increasing stack size to 64000000.
+  *** Vec: Warning: increasing stack size to 128000000.
+  *** vecsort: Warning: increasing stack size to 256000000.
+  ***   Warning: increasing stack size to 512000000.
+II fam=25000 cnt=5 ms=160052
+II fam=47500 cnt=8 ms=167477
+III fam=65305 cnt=7 ms=10344
+III fam=117549 cnt=3 ms=8238
+MEMGUARD peak_kb=653120 killed=0 rc=0 cmd=gp -q logs/k9/g4.gp

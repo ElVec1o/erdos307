@@ -1,0 +1,12 @@
+T1 slice first=101 leaves=0 kept=0 noinv=0 frac_surv=0 (t=0.0s)
+T1c incremental kernel = reference: 0 ok, 0 bad
+T1 planted z: 0 ok, 0 bad, 0 skipped
+T1b u64 frac vs exact CRT (and noinv vs exact): 0 ok, 0 bad
+T2 primes<=600 m=7 list2=false: new kept=241728560 hash=4f0a31fb989a5ae8 leaves=335419234 | old kept=241728560 hash=4f0a31fb989a5ae8 OK
+T2 primes<=600 m=6 list2=true: new kept=4032785 hash=4f46873450b07f4d leaves=7336419 | old kept=4032785 hash=4f46873450b07f4d OK
+./memguard.sh: line 12: 34669 Killed: 9               nice -n 19 "$@"
+MEMGUARD peak_kb=3934048 killed=1 rc=137 cmd=./target/release/sides k9 selftest 600 101
+
+real	1m38.270s
+user	1m21.373s
+sys	0m6.330s

@@ -1,0 +1,5 @@
+extra worker X job tail2 start Sat Dec 12 03:41:58 +07 2026
+extra worker Y job tail3 start Sat Dec 12 03:42:00 +07 2026
+extra worker X job tail2 end rc=0 Sat Dec 12 04:08:43 +07 2026
+extra worker Y job tail3 end rc=0 Sat Dec 12 04:10:56 +07 2026
+extras done Sat Dec 12 04:10:56 +07 2026

@@ -30,7 +30,7 @@
 \title{The Pythagorean layers of Erd\H{o}s Problem~\#307:\\ a density theorem and the square sieve at the mass--two wall}
 \author{Vico Bonfioli\thanks{\texttt{vicobonfioli@gmail.com}.
   See the acknowledgments for a candid note on the use of AI assistance in this work.}}
-\date{Version 1.78.1\quad 12 December 2026}
+\date{Version 1.78.2\quad 12 December 2026}
 
 \externaldocument[K-]{erdos307-core}
 \externaldocument[A-]{erdos307-computational}
@@ -84,8 +84,9 @@ $k(N)\in\mathbb{Z}_{\le0}$; \#307 holds iff $k(N)=0$ for some $N$, and by~(3) th
 domain that is empty below $10^{112}$.
 \end{enumerate}
 
-\textup{Formalised.} \texttt{Erdos307.k\_nonpos} is the bound $k\le0$ of \textup{(1)}; the
-finiteness of the ladder, $|k|<\min(b/a,\sigma(b))$, is not formalised. Further, \texttt{rung\_parity\_mixed} and
+\textup{Formalised.} \texttt{Erdos307.k\_nonpos} is the bound $k\le0$ of \textup{(1)}, and \texttt{ladder\_finite}
+\textup{(\texttt{lean/Erdos307/SolutionCorollaries.lean})} the finiteness $|k|<\min(b/a,\sigma(b))$; the
+bound $\sigma(b)\le\log\log b+O(1)$ \textup{(}Mertens\textup{)} is not formalised. Further, \texttt{rung\_parity\_mixed} and
 \texttt{rung\_parity\_odd} are \textup{(2)}, \texttt{rung\_cross} and \texttt{rung\_mass\_indep} are
 \textup{(3)} \textup{(}the second being the invariance that carries
 Corollary~\ref{K-cor:emptytest} onto every rung\textup{)}, and \texttt{rung\_minus\_one} is
@@ -800,7 +801,7 @@ Remark~\ref{rem:quadratic} buys is a toolkit, not a bias (\texttt{code/quad\_ana
 The bound has enough force to regenerate the barrier on its own.
 
 \begin{corollary}[A second, independent derivation of the barrier]\label{cor:secondbarrier}
-Let $N$ be a minus--layer hit with $\omega(N)\ge3$; more generally a member of any line
+Let $N$ be a minus--layer hit with $\omega(N)\ge3$; more generally a squarefree member of any line
 $N'=2N+c$ with $c\ge0$. Write $p=P^+(N)$, $m=N/p$, $P=P^+(m)$, $n=m/P$. Then
 $N>10^{112.94}$, without using the arithmetic--geometric mean inequality.
 \end{corollary}
@@ -814,6 +815,11 @@ $\sum_{q\le p}1/q>2-2/p$. The least such prime is $p=269$, the $57$th: at $p=269
 $1.99505>1.99257$, while at $p=263$ it is $1.99133<1.99240$. Hence $\omega(n)\ge57$,
 $P^+(n)\ge269$, and $n\ge\Pi_{57}>10^{108.07}$; with $p>P>P^+(n)$ the two further primes give
 $N>\Pi_{57}\cdot271\cdot277>10^{112.94}$.
+The statement itself also follows in one line, which is how it is formalised
+\textup{(\texttt{Erdos307.second\_barrier}, \texttt{lean/Erdos307/SecondBarrier.lean})}: for squarefree $N$,
+$N'\ge2N$ is $\sigma(N)\ge2$, so $\omega(N)\ge59$ by Lemma~\ref{K-lem:59} and $N\ge\Pi_{59}$. Squarefreeness is needed
+($N=16$ has $N'=2N$), and is implicit in Proposition~\ref{prop:massbound}. What is independent is the
+route above, not the conclusion.
 \end{proof}
 
 \emph{Two mechanisms, one constant.} Corollary~\ref{cor:secondbarrier} reaches $10^{112.94}$, and $\Pi_{59}>8.77\times10^{112}$ is

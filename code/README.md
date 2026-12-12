@@ -5,7 +5,7 @@ standalone. All *verdicts* use exact integer/rational arithmetic; floating point
 pre-screening, and where a float appears in a printed constant the exact form is given beside it.
 Runtimes are approximate (a laptop).
 
-This table documents the scripts the paper cites by name. `code/` (including the `hunt/` subdirectory, moved there from the repository root so that the layout matches the canonical one) holds 889 tracked files in total;
+This table documents the scripts the paper cites by name. `code/` (including the `hunt/` subdirectory, moved there from the repository root so that the layout matches the canonical one) holds 3122 tracked files in total;
 the remainder are supporting Rust and GP sources reachable from those, or superseded working
 scripts, and are not individually documented here.
 
@@ -41,7 +41,7 @@ arithmetic; floating point appears only in printed summaries.
 | Script | What it computes | Expected output | Time |
 |---|---|---|---|
 | `lyap_refute.gp` | Searches for a counterexample to the Lyapunov criterion: forces `{2,3,5}` into `n'` via `w \| n' ⟺ Σ_{p\|n} p⁻¹ ≡ 0 (mod w)`, keeps `1 < σ(n) < 31/30`, and requires `n'` to factor completely. | witness `n` = primes in `[7,373]` less `{307,317,359}`. | ~2 min |
-| `lyap_refute_verify.gp` | Independent exact verification of that witness: squarefreeness of `n` and `n'`, `gcd(n,n')=1`, `σ(n)=n'/n`, `σ(n)>1`, `σ(n')>σ(n)`, and `n''>n`. | all `YES`; `σ(n')=31/30`, `r=n''/n=1.03944`. | ~10 s |
+| `lyap_refute_verify.gp` | Independent exact verification of that witness: squarefreeness of `n` and `n'`, `gcd(n,n')=1`, `σ(n)=n'/n`, `σ(n)>1`, `σ(n')>σ(n)`, and `n''>n`. | all `YES`; `σ(n')=31/30+1/C`, `r=n''/n=1.03944`. | ~10 s |
 | `ecpp_cofactor.gp` | Atkin–Morain certificate for the 141-digit cofactor `C = n'/30`, with `C` derived from the witness rather than transcribed. | `primecertisvalid: 1`, cert `N` equals `C`. | ~1 s |
 | `rho_witness.gp` | Smallest fully factored witness with `σ(n)>1` and `σ(n')/σ(n)` above the threshold `1−1/(eU)`. | `n` = primes in `[5,163]`, ratio `0.787115`. | ~1 min |
 | `rho_verify.gp` | Exact verification of that witness and of the resulting bound `1/(e(1−ρ)) ≥ 1.7281` against `U ≤ 1.250828`. | route refuted. | ~5 s |
@@ -126,6 +126,6 @@ danger-window maxima `0.548`, `0.484` of the near-miss and Lyapunov sections.
 | `level61/recount.gp` | Direct recount, independent of the Rust search, for `d = 858, 1722, 770`. | counts by largest prime. | seconds |
 | `level61/README.md` | How to reproduce `prop:level61cores`. | — | — |
 
-`level61b/` (v1.77.8): the programs, lists and logs behind the height bound and the branch omitting 149 in Section "Level 61: a height bound, every prime up to 167, and a slice of the split 11+50"; see `level61b/README.md`.
+`level61b/` (v1.77.8): the programs, lists and logs behind the height bound and the branch omitting 149 in Section "Level 61: a height bound, every prime up to 167, and the sizes of the two members"; see `level61b/README.md`.
 
-`level61c/` (v1.77.9, v1.78.0, v1.78.1): the programs, lists and logs behind the branch omitting 151, the law modulo 4 on two-tail supports and the slice of the split 11+50; and, from v1.78.0, behind the branches with least omitted prime 107, 109, 113, 127, 131, 137, 139, 157, 163 and (v1.78.1) 167 (`branchtools/`, `branch107/` ... `branch167/`: enumeration, witnesses, batch gcd, root search with primality certificates (`branchtools/primecert/`), wheel, meet-in-the-middle, completion checks) and the bound for two tails on opposite sides (`cfbound/`); see `level61c/README.md`.
+`level61c/` (v1.77.9, v1.78.0, v1.78.1, v1.78.2): the programs, lists and logs behind the branch omitting 151, the law modulo 4 on two-tail supports and the slice of the split 11+50; and, from v1.78.0, behind the branches with least omitted prime 107, 109, 113, 127, 131, 137, 139, 157, 163 and (v1.78.1) 167 (`branchtools/`, `branch107/` ... `branch167/`: enumeration, witnesses, batch gcd, root search with primality certificates (`branchtools/primecert/`), wheel, meet-in-the-middle, completion checks) and the bound for two tails on opposite sides (`cfbound/`); and (v1.78.2) behind `prop:l61sides`: no member of exactly 5 to 10 primes (`sides/`), 11 primes (`split1150full/`, superseding the slice `split1150/`), 12 primes (`split1249/`) or 13 primes (`split1348/`); see `level61c/README.md`.

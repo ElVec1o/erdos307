@@ -1,0 +1,12 @@
+# split1150full production summary (extracted 2026-12-12 from run_s*_p0.out and fam_s*.out, which are not shipped):
+# regime (i): the DONE line of each tail7 shard (each finished in one pass, start=0); regimes (ii)/(iii): START/END of the two famx shards
+DONE pre=P split=22 shard=0/6 start=0 hbits=30 margin=0.1 t=1634.8s splitnodes=148549 nodes=885124518 pruned=219915997 leaves=310116090 cands=64614 certfail=2822 nkill=167945556 maxprime=239 meanleafprime_idx=45.3
+DONE pre=P split=22 shard=3/6 start=0 hbits=30 margin=0.1 t=1736.1s splitnodes=148549 nodes=963632402 pruned=237442100 leaves=339859278 cands=67235 certfail=1069 nkill=182846593 maxprime=239 meanleafprime_idx=45.3
+DONE pre=P split=22 shard=1/6 start=0 hbits=30 margin=0.1 t=1860.9s splitnodes=148549 nodes=993044303 pruned=242932598 leaves=352260901 cands=68130 certfail=1077 nkill=187981388 maxprime=239 meanleafprime_idx=45.3
+DONE pre=P split=22 shard=2/6 start=0 hbits=30 margin=0.1 t=1605.0s splitnodes=148549 nodes=888519342 pruned=220989753 leaves=310683394 cands=65736 certfail=1380 nkill=169645068 maxprime=239 meanleafprime_idx=45.2
+DONE pre=P split=22 shard=4/6 start=0 hbits=30 margin=0.1 t=1459.6s splitnodes=148549 nodes=891152708 pruned=222012710 leaves=311166850 cands=65963 certfail=1194 nkill=170351613 maxprime=239 meanleafprime_idx=45.2
+DONE pre=P split=22 shard=5/6 start=0 hbits=30 margin=0.1 t=1478.0s splitnodes=148549 nodes=933058235 pruned=231470270 leaves=326723496 cands=67472 certfail=1255 nkill=178977285 maxprime=239 meanleafprime_idx=45.2
+START shard=0/2 families_alive=31441 already_done=0
+END shard=0/2 ran 15721 families t=5783s
+START shard=1/2 families_alive=31441 already_done=0
+END shard=1/2 ran 15720 families t=5780s

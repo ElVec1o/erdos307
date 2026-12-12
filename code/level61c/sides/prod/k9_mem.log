@@ -1,0 +1,4 @@
+MEMGUARD peak_kb=179936 killed=0 rc=0 cmd=./target/release/sides k9 work p3 2 0 prod
+MEMGUARD peak_kb=179840 killed=0 rc=0 cmd=./target/release/sides k9 work p3 2 1 prod
+MEMGUARD peak_kb=126752 killed=0 rc=0 cmd=./target/release/sides k9 work p12 2 1 prod
+MEMGUARD peak_kb=174928 killed=0 rc=0 cmd=./target/release/sides k9 work p12 2 0 prod

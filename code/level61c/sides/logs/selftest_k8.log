@@ -1,0 +1,6 @@
+T1 planted z: 4 ok, 0 failures (of 10 sets)
+T1b frac vs exact CRT: 10 agree, 0 disagree
+T2 skipped (m=7)
+T3 scan vs full: II (301, 0, 0, 0) vs (301, 0, 0, 0) OK; III (301, 0, 0, 0) vs (301, 0, 0, 0) OK
+families: fam2=49961 fam3=130610  lists: L1uQ=1 L2=0
+MEMGUARD peak_kb=2112 killed=0 rc=0 cmd=./target/release/sides selftest 8

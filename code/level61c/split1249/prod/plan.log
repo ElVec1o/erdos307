@@ -1,0 +1,16 @@
+plan j=0 ain=1609478 items=1609478 t=16.0s
+plan j=1 ain=237506 items=39483860 t=18.6s
+plan j=2 ain=25183 items=170224217 t=20.2s
+plan j=3 ain=1800 items=234463327 t=22.7s
+plan j=4 ain=72 items=86765340 t=23.5s
+plan j=5 ain=1 items=1991277 t=23.6s
+plan j=6 ain=0 items=0 t=23.6s
+plan j=7 ain=0 items=0 t=23.6s
+plan j=8 ain=0 items=0 t=23.6s
+plan j=9 ain=0 items=0 t=23.6s
+plan j=10 ain=0 items=0 t=23.6s
+plan j=11 ain=0 items=0 t=23.6s
+
+real	0m23.891s
+user	0m17.716s
+sys	0m0.098s

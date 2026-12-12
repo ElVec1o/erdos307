@@ -176,4 +176,106 @@ example : True := by
     (a := 1) (b := 0) (c := 1) (d := 1) one_ne_zero one_ne_zero hne
   trivial
 
+/-! ### lean_work5 (2026-12-12): witnesses for the new files
+
+Not witnessable, by design: the hypotheses that involve a `61`-prime solution (`L61SideLemmas`,
+`l61cf_c_dichotomy`, `CFNoConvergent`), a co-ladder or protected half-plane pair (`coladder_card`,
+`coladder_k_pos`, `halfplane_card`: empty below `Π₅₉` by the barrier) and the family of `prop:family`
+(`N₀' = 2N₀ − 1` with `N₀ − 1` prime needs `ω(N₀) ≥ 58`). Those theorems are conditional statements
+about objects that may not exist; that is their content. The witnesses below cover the others. -/
+
+/-- `massbound`: `M = 30 = 2·3·5` on the line `M' = M + 1` (`e = c = 1`), `m = 6`, `σ(6) = 5/6 < 1`. -/
+example : True := by
+  have := massbound (N := {2}) (P := 3) (p := 5) (by norm_num) (by norm_num) (by decide) (by decide)
+    (by norm_num) (fun q hq => by simp at hq; subst hq; norm_num) (e := 1) (c := 1) (by decide) (by decide)
+  trivial
+
+/-- `l61cf_c_core` (over `ℝ`): `g = h = 1`, `g' = 5/3`, `h' = 1/2`, `u = 9`, `v = 16`, `S = 13/6`,
+`Δ = 5/6`: `5/3·9 + 1 = 16`, `1/2·16 + 1 = 9`, `Δ² = S² − 4`, `16 ≤ 2.01·9`, `6.3 < 16·5/6`. -/
+example : True := by
+  have := l61cf_c_core (g := (1 : ℝ)) (h := 1) (gd := 5 / 3) (hd := 1 / 2) (u := 9) (v := 16)
+    (S := 13 / 6) (Δ := 5 / 6) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+  trivial
+
+example : True := by
+  have := l61cf_c_u_le (g := (1 : ℝ)) (h := 1) (u := 9) (v := 16) (Δ := 1 / 4) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  have := l61cf_c_legendre (hd := 1) (h := 1) (by norm_num) (by norm_num) (r := 1) (by norm_num)
+  trivial
+
+/-- `chain_of_ppn` at `a = 6`; `crt_unique` at `M = 1`; `gap_cross` at `M = 6` (`6' = 6 − 1`), `N = 5`. -/
+example : True := by
+  have := chain_of_ppn (A := {2, 3}) (by decide) (by decide)
+  have := crt_unique (z := 0) (z0 := 0) (M := 1) (by norm_num) le_rfl one_pos le_rfl one_pos
+  have := gap_cross (M := {2, 3}) (N := {5}) (by decide) (α := 1) (β := -4) (by decide) (by decide)
+  trivial
+
+
+/-! ### 2026-12-12 (lean_work6): side exclusions, sharp barrier, cor:kdetermined.
+Not witnessable by design: theorems about 61-prime solutions (`l61_caseI_core`, `l61_zmax_*`, `caseI_split`,
+`two_large_rest`, `l61_mass_A_gt`, `sidePartI_five`, the `l61_no_side_*_of` reductions), the sharp barrier over
+solutions (`erdos307_barrier_sharp`, `erdos307_close59_sharp`, `min_side_sq_gen`), and `kdetermined_full`
+(a rung pair `a < b` of mass `< 5/2`; none exists with `a, b ≤ 3000`, GP; the paper's statement is about
+hypothetical pairs). The named hypotheses `SidePartI/II/III k`, `SideElevenPart*` are universally
+quantified statements about such solutions. -/
+
+/-- `h_dec`, `h_inc` at `a = p = b = 1`; `sum_le_of_swap` with `Y = T`; `k_confined` at `s = t = 1`, `k = 0`;
+`prune5` at `(3, 5, 7)`; `dprod_le_swap` with `Y = T = T₂₁`. -/
+example : True := by
+  have := h_dec (a := (1 : ℝ)) (p := 1) (l := 1) one_pos le_rfl le_rfl
+  have := h_inc (p := (1 : ℝ)) (b := 1) (l := 1) one_pos le_rfl le_rfl
+  have := sum_le_of_swap (Y := ({1} : Finset ℕ)) (T := {1}) (fun _ => (0 : ℝ)) 0 rfl
+    (by simp) (by simp)
+  have := k_confined (s := 1) (t := 1) (k := 0) one_pos le_rfl (by norm_num) (by norm_num)
+  have := prune5 (a := 3) (b := 5) (c := 7) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num)
+  have := dprod_le_swap (Y := T21s) (T := T21s) (tl := 281) rfl
+    (fun t ht => (T21s_prime t ht).pos) (fun t ht => (T21s_prime t ht).pos) (by simp) T21s_le
+    (by norm_num) le_rfl
+  have := side_cases {2} {3} 2
+  trivial
+
+/-! ### 2026-12-12 (lean_work7): strict upgrades.
+Not witnessable by design (hypotheses are a solution, a Pythagorean pair, a divisibility relaxation, or
+`σ(n') ≥ σ(n) > 1`, all of which the theorems themselves push above `Π₅₉`): `emptytest_mass`, `emptytest_sharp`,
+`divrelax_sharp`, `qr_solution`, `maxbound`, `maxbound_identity`, `ua_refuted_by_solution`, `ladder_finite`,
+`rhobarrier_sharp`, `structure_full`; `emptytest_support`, `splitdisc_minus_obstruction` and `liveslot_full`
+have satisfiable hypotheses only at large or special supports. Discharged here: the hypothesis of `cor:ua`
+(`ad` is a derivative on squarefree numbers), `band_unbounded` at `n = 60`, the two counterexamples to the
+printed `prop:levelstructure`, `splitdisc_backward` at `N = 2` (`a, b = 2, 1`), `maxbound_real` at
+`q = 2, a₀ = b = D = 1, N = 2`, `levelstructure` at `c = 1/3`, `U = {3}`. -/
+
+example : True := by
+  have := ad_deriv
+  have := band_unbounded (n := 60) le_rfl 0
+  have := levelstructure_counter_forced
+  have := levelstructure_counter_max
+  have := splitdisc_backward (N := 2) (Nd := 5) (d := 1) (s := 3) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num)
+  have := maxbound_real (q := 2) (a0 := 1) (b := 1) (D := 1) (N := 2) (by norm_num) le_rfl le_rfl
+    (by norm_num) (by norm_num) (Or.inl rfl)
+  have := levelstructure (c := 1 / 3) (U := {3}) (by norm_num) (by intro p hp; simp at hp; subst hp; norm_num)
+    (by norm_num) (by intro m hm; simp at hm; subst hm; simp [TR])
+  trivial
+
+/-! ### 2026-12-12 (lean_work8).
+Not witnessable by design (a solution, a Pythagorean tail pair or a co-ladder point, all pushed above `Π₅₉` by the
+theorems themselves; or a line member, a coprime-variant solution): `window_full`, `barthreshold_full`,
+`lyapbarrier_two`, `coprime60_full`, `lvl60factor_full`, `tailbound_full`, `coladder_ab`, `coladder_compare`,
+`sectorbarrier_two`, `second_barrier`. Discharged here: `cost_full` at `a = 21`, `r = 1/3`, `n = 4` (the
+counterexample instance), `threethirteen_primes` at `B = {2, 3}` (`β = 6`), the witnesses of
+`prop:sectorbarrier`, `tail59`, `barthreshold_table`. -/
+
+example : True := by
+  obtain ⟨hsq, had, hr, hmin, -, -⟩ := cost_counter
+  have := cost_full (a := 21) hsq (r := 1 / 3) (by norm_num) (by rw [hr]) hmin
+  have := threethirteen_primes (B := {2, 3}) (by intro p hp; simp at hp; rcases hp with rfl | rfl <;> norm_num)
+    (by unfold dprod; decide)
+  have := sectorbarrier_witnesses
+  have := tail59
+  have := barthreshold_table
+  trivial
+
 end Erdos307.Vacuity

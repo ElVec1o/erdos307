@@ -1,11 +1,77 @@
 # Formal coverage of `paper/erdos307.tex`
 
-**109 of 177** labelled results are named by a Lean file in `Erdos307/` (*named*, not necessarily fully proved: an anchor can cover the whole statement, one component, or a statement conditional on explicit hypotheses; see `private/anchor_audit_2026-10.md`) (89 files, **0 `sorry`**).
+**137 of 180** labelled results are named by a Lean file in `Erdos307/` (*named*, not necessarily fully proved: an anchor can cover the whole statement, one component, or a statement conditional on explicit hypotheses; see `private/anchor_audit_2026-10.md`) (140 files, **0 `sorry`**).
 
-`lake env lean Check.lean` probes **507 declarations across all 89 modules**. Everything is on the
+Fully formalised (strict): 85 of 180 (paper correction round 9, v1.78.2, 2026-12-12: 81 plus 4, `cor:growthscale`, `prop:coprimesieve`, `cor:splitexact`, `prop:split`, whose printed statements were corrected to the forms Lean proves (`KCycle.growthscale_gen`, `growthscale_even`: `n(c_L g)` with `c_L = L/⌈L/2⌉`, `n(2g)` for even `L`; `CoprimeSieve.coprimesieve_full`, `beta_mod`: `B` of pairwise coprime integers `≥ 2`; `SplitExactFull.splitexact_iff`, `splitexact_local`, `splitexact_div`, `splitexact_parity`: `D ∣ N` ⇔ identity under `∂(β) = qα`; `SplitRung.split_full`, `sectorbarrier_witnesses`: "attained by the mass relaxation") and re-read against those signatures; `prop:kuniform` (already full) lost its superfluous hypothesis `a_i ≠ a_{i+1}`; named 137 unchanged, partial rows 56 - 4 = 52, 137 - 52 = 85. Earlier: lean_work9, 2026-12-12: 75 plus 6: `prop:kuniform`, `prop:growth`, `prop:rungcount`, `cor:splitbalance` completed from partial (`KCycle.kuniform_full`, `KCycle.growth_full`, `SplitRung.rungcount_full` with `third_rung`, `tn_gt_iff`, `SplitBalance.splitbalance_full`), `cor:sweepperiod` and `prop:twoparam` newly named and full (`KCycle.sweepperiod`, `KCycle.twoparam`); `cor:growthscale` newly named and partial (printed statement false for odd `L`); named 134 + 3 = 137, partial rows 59 - 4 + 1 = 56, 137 - 56 = 81. Every piece proved but still partial because the printed statement is false or does not follow as printed: `prop:split` ("the last is attained"), `cor:splitexact` (the converse "`D ∣ N` ⇒ identity" needs `∂(β) = qα`), `prop:coprimesieve` (false when `1 ∈ B`), `cor:growthscale` (false for odd `L`); see `private/ROOM/lean_work9_2026_12_12/log.md`. Earlier: paper correction round 6, v1.78.2, 2026-12-12: 73 plus 2, `cor:cost` and `prop:tailbound`, whose printed statements were corrected to the forms Lean proves (`WindowCost.cost_full`; `TailBoundFull.tailbound_full`, `tail_root_strictAnti`, `tail_tD`, `tail59`) and re-read against those signatures; partial rows 61 - 2 = 59, 134 - 59 = 75. `cor:threethirteen` stays partial (corrected to `B` a set of primes; the `#313` reformulation is not stated in Lean) and `thm:lyapfalse` stays partial (corrected to `σ(n_0') = 31/30 + 1/C`; `C` not in the kernel); `prop:lvl60factor` ("at most `2^ω`") and `cor:secondbarrier` ("squarefree" made explicit) stay full. Earlier: lean_work8, 2026-12-12: 67 plus 6: `cor:lyapbarrier`, `cor:coprime60`, `prop:barthreshold`, `prop:coladder` completed from partial, `prop:sectorbarrier` and `cor:secondbarrier` newly named and full; named 132 + 2 = 134, partial rows 65 - 4 = 61, 134 - 61 = 73. Also made genuinely full, already counted: `prop:window`, `thm:halflyap`, `prop:lvl60factor`. Proved in corrected form, still partial because the printed statement is false or does not follow: `cor:cost`, `cor:threethirteen`, `prop:tailbound`; see `private/ROOM/lean_work8_2026_12_12/log.md`. Earlier: paper correction v1.78.2, 2026-12-12: 63 below plus 4, see the next sentence; lean_work7, 2026-12-12: 53 after the calibration below, plus 10 labels completed in Lean as the paper states them: `cor:ua`, `prop:band`, `prop:twoside`, `cor:qr`, `cor:maxbound`, `cor:emptytest`, `prop:infzero`, `thm:structure`, `lem:symbolfact`, `prop:liveslot`; files `EmptyTestSharp`, `MassLevels`, `SolutionCorollaries`, `InfZeroPrimes`, `StructureRho`, `SymbolLive`. Five more were brought to a proved corrected form: `prop:levelstructure`, `prop:massladder`, `prop:divrelax`, `thm:rhobarrier`, whose printed statements (up to v1.78.1) were false or did not follow, and `prop:splitdisc` (empirical counts, stays partial). The paper was corrected in v1.78.2 to print the four statements as Lean proves them (`private/RETRACTIONS.md`, 2026-12-12), and each corrected statement was re-read against the Lean signatures (`MassLevels.levelstructure`, `levelstructure_strict`; `MassLevels.massladder`, `massladder59`, `massladder_hyp`; `EmptyTestSharp.divrelax_sharp`; `StructureRho.rhobarrier_sharp`, `rho_lt_one_of_small`), so the four are now counted full: 63 + 4 = 67. Caveat: the 18 counted labels of the earlier 2026-12-12 files were not re-read by the calibration, so 63 is the count under the audited verdicts, not a second reading of those 18.) Calibration 2026-12-12 (`private/ROOM/audit_lean_strict_2026_12_12/report.md`, a second strict reading of 61 labels against the real Lean signatures): four labels counted full by the lean_work6 table were wrongly promoted and are now listed below as partial (`cor:emptytest`, `prop:divrelax`, `prop:infzero`, `prop:splitdisc`), and the three undecided labels (`prop:tailkill`, `prop:lyapuniversal`, `prop:plusthin`) are partial; the 18 counted labels of the 2026-12-12 files were not re-read in that calibration, hence the range. This is the named count minus the 52 labels listed (56 before the round-9 paper correction, 59 before lean_work9, 61 before the round-6 paper correction, 65 before lean_work8) in the section "Partial or conditional" below (a label is listed there when only a part of its statement is proved, when it is proved from a named hypothesis that is not proved in Lean, or when the statement is not stated in Lean at all although its label is quoted). Re-audit 2026-12-12 (lean_work6): every label anchored only in files older than 2026-12-12 (106 labels) was read against the paper statement under the strict rule (one reading by a checking seat, spot checks by the coordinator; verdicts in `private/ROOM/lean_work6_2026_12_12/`); 36 were full, 67 partial, conditional or not stated, 3 undecided (listed, not counted). The files added on 2026-12-12 follow the fidelity audit of that date. This round completes three of the 67: `thm:barrier` and `prop:close59` with the paper's constants (`BarrierSharp.lean`) and `cor:kdetermined` (`KDetermined.lean`). Hence 36 + 3 + 18 (of the 26 labels of the 2026-12-12 files) = 57 before the calibration, and 57 − 4 = 53 after it (the four demoted labels were among the 36).
+
+Recount 2026-12-12 (method of `code/check_consistency.sh`: theorem/proposition/lemma/corollary labels of `paper/erdos307.tex` that appear in backquotes in a file of `Erdos307/`): v1.78.1 had 109 of 177; v1.78.2 adds the labels `lem:l61local`, `prop:l61sides`, `cor:l61sizes` and newly names `lem:l61local`, `prop:l61sides` (`L61Sides.lean`) and `cor:l61n167` (`L61Assembly.lean`; at v1.78.1 it named the retired `cor:l61n163`); `cor:l61sizes` is not named. Hence 109 + 3 = 112 of 180 (a count of 113 would double-count: `cor:l61n167` was not among the 109). Recount 2026-12-12 (later, same method): + `prop:giant` (`Giant.lean`, `GiantTable.lean`), `prop:four` (`Four.lean`, `FourTable.lean`), `prop:subset` and `prop:twoside` (`SubsetForm.lean`) = 116 of 180. Not counted (label deliberately not back-quoted, only a part is proved): prop:umass (the identity only, `SubsetForm.lean`) and prop:parityfloor (the parity statement only, `ParityFloor.lean`). `L61RootBounds.lean` completes `lem:l61root` (the bounds on `s` and `t`) and derives the hypothesis of `prop:l61cf` (a) from a solution; both labels were already counted. Recount 2026-12-12 (lean_work4, same method): + `prop:transport`, `prop:mod72` (`Transport.lean`), `prop:divisor` (`DivisorTrick.lean`), `prop:parityfloor` (completed in `ParityFloor.lean`: parity, the floors 9, 27, 66, 144, 16 by a kernel table check, and 10, 28 for odd Giuga/primary pseudoperfect numbers), `prop:umass` (completed in `SubsetForm.lean`), `prop:delta`, `prop:plusinf`, `prop:oddthr` (`Delta.lean`), `prop:compositea` (`CompositeA.lean`) = 125 of 180. Parts not formalised are listed in each file header (literature remarks, the OEIS check of `prop:mod72`). `L61Eight.lean` / `L61EightSearch.lean` prove the window of the case `k = 8` of `prop:l61sides` (`eight_window`); that case now rests on `cor:l61n167` and the named hypothesis `EightResidual` only (`prop:l61sides` was already counted, for `k = 6`). Recount 2026-12-12 (lean_work5, same method): + `prop:family` (`Family.lean`), `prop:massbound` (`MassBound.lean`), `prop:gap` (`Gap.lean`), `prop:multiplier`, `prop:coladder`, `prop:halfplane` (`CoLadder.lean`), `cor:count59` (`Count59.lean`, `Count59Run.lean`) = 132 of 180. `L61SideLemmas.lean` (steps (F1), (F2) with the bounds `z ≥ Z_k`, (F3), and the residue step of case (I) of `prop:l61sides`) and `L61CF.lean` (`prop:l61cf` (c) reduced to the named hypothesis `CFNoConvergent`) add no label. Recount 2026-12-12 (lean_work6, same method): no new label (132 of 180). New files: `L61PrimesRun.lean`, `L61ZMax.lean`, `L61SideCases.lean`, `L61FiveRun.lean`, `L61Five.lean` (all `prop:l61sides`, see the table), `BarrierSharp.lean` (`thm:barrier`, `prop:close59` with the paper's constants), `KDetermined.lean` (`cor:kdetermined` without the confinement hypothesis).
+
+`lake env lean Check.lean` probes **964 declarations across 139 of the 140 modules** (all but `KillData`, generated data with no
+theorems, imported only by the `native_decide` tier); run 2026-12-12 (lean_work9, on a file that then probed two declarations twice: 966 outputs, 964 distinct, all on `propext`, `Classical.choice`, `Quot.sound` or fewer: 817 all three (distinct), 98 propext and Quot.sound, 24 propext, 25 none; 5.4 GB, lean called directly without lake), output kept privately. Everything is on the
 three standard axioms or fewer, with no exceptions. `dfs_run`, the pruned-search execution that
 closes level 60, was the last site off that footing; it and the `erdos307_sixty` that consumes it are
 now kernel-`decide`, as is the numeral bridge behind `card_ge_59` and `erdos307_barrier_closed`.
+
+## Partial or conditional (named, not counted as fully formalised)
+
+Wording to use for each (from the audit of 2026-12-12 and this file's verdicts):
+
+| label | what Lean proves |
+|---|---|
+| `prop:l61sides` | k = 6 in full (`l61_no_side_six`); k = 5: case (I) proved (`sidePartI_five`, a kernel check of 1015 sets with proved bounds on `z`), so k = 5 rests on `cor:l61n167` and the named computations `SidePartII 5`, `SidePartIII 5` (`l61_no_side_five_of`); k = 7, 9, 10, 12: reduced to `cor:l61n167` and `SidePartI/II/III k` (`l61_no_side_{seven,nine,ten,twelve}_of`; the case split, (F1)-(F3), the window and the first-order kill are proved); k = 11: reduced to `SideElevenPartI/II/III` (no `cor:l61n167`); k = 8: `cor:l61n167` and `EightResidual`; k = 13: not formalised (computer-assisted, `code/level61c/split1348/`) |
+| `cor:l61n167` | the assembly, conditional on `prop:l61height` and the twelve branch statements (hypotheses, not proved in Lean) |
+| `prop:l61cf` | (a) and (b); (c) is reduced in Lean to the named computational statement `CFNoConvergent` (`l61cf_c_of`); the computation itself is not formalised |
+| `lem:l61local` | (a); (b) the divisibility and the kill criterion; (c) at \|U\| = 61 |
+| `prop:gap` | the algebraic statements (lines, gcd, converse and equivalence, parity, the Leibniz cross identity); the identification with Giuga / primary pseudoperfect / mu-Sondow numbers, the cited 10^2519 bound and the tabulation for d ≤ 50 are not formalised |
+| `prop:halfplane` | the mass identity, the protected half-plane, the chain equation and its four listed solutions; the census over ab ≤ 10⁷ and the OEIS remark are not formalised |
+| `cor:level61bound` | conditional: `level61_bound` takes the level-60 emptiness as a hypothesis |
+| `prop:level60closed` | conditional: `erdos307_sixtyone_of_level60` / `erdos307_sixtyone_of_sectors` from `PairSectorEmpty`, `TailSectorEmpty` (and, in the `native_decide` tier, `StageAList`), which are not proved |
+| `prop:pairclosed` | the reduction (`pair_necessary`, `pair_squares`, `pair_tail_bound`); the emptiness is the hypothesis `PairSectorEmpty` |
+| `prop:sector42` | `sector42_conclusion` assumes `w ≠ 64` and `64 ≤ w`; the enumeration is not in Lean |
+| `prop:nogain` | `nogain` assumes `10^113.2 ≤ N`; the minimisation is not in Lean |
+| `prop:noplace` | `no_place_descent` given the classification of places (a hypothesis) |
+| `prop:nopoly` | the polynomial inputs (positive reciprocals, vanishing remainders) are hypotheses |
+| `cor:a9rate` | an elementary shadow only (`sieve_balance` and related); no analytic bound stated |
+| `thm:a9` | an elementary shadow only; the analytic statement is not formalised |
+| `prop:condrate` | an elementary shadow only; the rate is not formalised |
+| `lem:charcancel` | the algebraic identities only; the character-sum bound is not formalised |
+| `lem:charcancelunif` | the algebraic identities only; the uniform bound is not formalised |
+| `lem:swdirect` | an elementary shadow only (`deriv_ne_two_mul`, `quadratic_inv`) |
+| `lem:deficit` | the algebraic core (`sigmaP`, `ramanujan`, `detector`); the two counting bounds are not formalised |
+| `cor:ff307` | not stated (no theorem on unit-weighted sums over monic irreducibles) |
+| `cor:level61height` | not stated (the `10^567` bound is absent; `SameSide.lean` proves the same-side lemmas) |
+| `cor:threethirteen` | printed statement up to v1.78.1 FALSE (composite members of `B`: `threethirteen_counter`; unconditional infinitude without the restriction: `relax_one_infinite`); corrected in v1.78.2 to `B` a set of primes with `β ≥ 3`, which is `threethirteen_primes` (the iff and `β - 1` coprime to every member); not in Lean: the consequence "#313 is equivalent to infinitely many such solutions with `B` prime" (the passage between prime sets `B` and squarefree `β`) |
+| `prop:fieldoptimal` | only `half_add_half` |
+| `prop:immunedecide` | not stated (anchor in a comment; the Tonelli-Shanks / 34-family computation is not in Lean) |
+| `prop:kdev` | not stated (anchor in a header; no kappa-calculus) |
+| `prop:nearmiss` | the `StratumM30` / `StratumGeneral` lemmas; the computational statement is not |
+| `prop:strata` | not stated (anchor in a comment) |
+| `cor:halfsharp` | the generic `criterion_fails_of_pos`; the value `σ(n0 n0') = 2.03924` and "every `c > 2.03925`" are not |
+| `prop:effapprox` | a three-rung witness and `ladder_step`, `ladder_quadratic`; the `ε^{-1/2}` size claim is not |
+| `prop:frontier` | `cost_of_ratio` only; the `R(X)` bound is not |
+| `prop:kcycles` | `sum_ge_card_of_prod_eq_one` only; `m_3 = 361139` and the support bounds are not |
+| `prop:ladder` | parts (1)-(4); (1) now with the finiteness bound `k ≤ 0`, `|k| < min(b/a, σ(b))` (`SolutionCorollaries.ladder_finite`, prime-set model); missing: `σ(b) ≤ log log b + O(1)` (Mertens, not in Mathlib) and (5) (Bado's uniqueness, cited) |
+| `prop:localcomplete` | regime (iii) not fully formal (file header) |
+| `prop:noconj` | the mod-`π` mechanism (`dvd_sum_erase_iff`); the twisted-cycle statement is not |
+| `prop:pairlocal` | in part (the paper says so; Weil's count and regime (iii) are cited) |
+| `prop:plus` | the identity of (i); the counts, (ii), (iii) are empirical or computational |
+| `prop:portfixed` | `port_fixed_value` assumes the recurrence; `gcd = 1` and the `Δ_c(qB)` identity are not |
+| `prop:ppnsectors` | `terminal_prime_general`; the enumeration table is not |
+| `prop:pyth` | one direction (file header); "0 of 103,596" is computational |
+| `prop:slot` | `slot_layers`; (a), (b) are statistical / tower claims |
+| `prop:splitsieve` | `split_fst`, `split_snd_gen`, `no_cycle_of_no_split`; the expected-count statements are not |
+| `prop:twosided` | only `ppn_gap` |
+| `thm:ff` | the abstract `ff_no_cycle` over a degree map; `deg f' ≤ deg f − 1` in `F_q[t]` is not proved |
+| `thm:lyapfalse` | `lyapunov_criterion_false` at the level of `σ`-values; `n_0`, its 141-digit cofactor `C` and `n = 30` are not (the printed `σ(n_0') = 31/30` exactly was corrected in v1.78.2 to `31/30 + 1/C`) |
+| `thm:noinvariant` | the sign-branch pieces and the congruential mechanism; not the full statement |
+| `thm:pairavg` | `pairavg_bound`, a combinatorial skeleton with `hdiag` assumed (`eq_of_cross` supplies it); the `D^{2+o(1)}` bound is not |
+| `thm:parity` | `parity_law`, `not_both_even`, `omega_even_of_even_derivative`; "1412 odd primes", `10^2519` and "`|P|, |Q|` odd" are not |
+| `prop:tailkill` | partial (calibration 12-12): the canonical Jacobi instance for `A_59` is not stated |
+| `prop:lyapuniversal` | partial (calibration 12-12): (2) ⇔ (3); the direction (1) ⇒ (2) is absent |
+| `prop:plusthin` | partial (calibration 12-12): the Dirichlet-sum steps; the final bound `O(√X (log X)²)` is absent |
+| `prop:splitdisc` | formal part proved (`EmptyTestSharp`): the identity, the equivalence with `a, b = (s ± d)/2` (`splitdisc_forward`, `splitdisc_backward`), the minus-factor obstruction and "no squarefree `N < 2·10⁵` has `N' − 2N` a square" (`splitdisc_minus_obstruction`, `splitdisc_minus_no_small`), the characteristic-2 degeneration (`splitdisc_char_two`); not formalised: the empirical counts `103,596` and `114` |
+
+Also from the audit (counted as fully formalised, with these caveats): `cor:kdetermined`: `kdetermined_full` models the pair by prime sets, assumes `A` nonempty (`a > 1`) and states the mass as `σ(A) + σ(B)` (equal to `σ(ab)` for coprime `a, b`); the prose consequences (equivalence of the single-integer test, the mass range at levels 59/60) are not formalised; `thm:barrier`: over prime sets with `S(P) S(Q) = 1`, the passage from `n'' = n` is `thm:bridge`; `prop:giant` / `prop:four`: Lean proves the stated bounds with delta = 1e-8 in place of 1e-12 (same conclusions); `prop:mod72`: the congruence; the OEIS verification is data; `prop:divisor`: the algebra; the restriction to positive divisors / complete enumeration is the paper's recipe, not proved.
 
 ## What the category column is, and is not
 
@@ -162,7 +228,7 @@ print('uncovered:', sorted(labels - lean))
 EOF
 ```
 
-## COMPUTATIONAL (26)
+## COMPUTATIONAL (47)
 
 The result *is* a number a program produces.
 
@@ -205,7 +271,10 @@ The result *is* a number a program produces.
 | `prop:l61branches` | No 61-prime solution has least omitted prime 107, 109, 113, 127, 131, 137, 139, 157, 163 or 167 (computer-assisted) |
 | `cor:l61n167` | Every 61-prime solution contains every prime up to 167 (computer-assisted; formerly `cor:l61n163`, up to 163) |
 | `prop:l61cf` | Two identities; two tails on opposite sides satisfy max(u,v) <= 12.67 W/Delta_0 (computer-assisted) |
-| `prop:l61split1150` | A slice of the split 11+50 has no solution (computer-assisted) |
+| `prop:l61split1150` | A slice of the split 11+50 has no solution (computer-assisted; superseded by `prop:l61sides`, case k = 11) |
+| `lem:l61local` | The local law: q D(P) - N(P) = q^2 N(Q \ q); the kill when q divides N(A); parity puts 2 on the odd member |
+| `prop:l61sides` | No 61-prime solution has a member of exactly k primes, 5 <= k <= 13 (k = 6 by hand; the rest computer-assisted) |
+| `cor:l61sizes` | At level 61 each member has between 14 and 47 primes (computer-assisted) |
 | `prop:onemodfour` | A law modulo 4 |
 | `prop:sectors` | Sector decomposition of level 60 |
 | `prop:slotstrat` | Slot stratification of the divisibility set |
@@ -345,7 +414,7 @@ from "no solution has |P ∪ Q| = 60" to "|P ∪ Q| ≥ 61", which is independen
 - `Erdos307.Level61Bound.level61_bound` (`cor:level61bound`), conditional on `hL`: `∏U > 6.97·10^117`
   and `∏P, ∏Q ≥ 589·10^56` (the paper's sharp 5.8918·10^58 is not stated).
 - Track A anchors, in the audit's terms: `prop:pairform`, `prop:sectors` full for the logic;
-  `prop:splitdisc` full for the algebra (counts not covered); `prop:lvl60factor` partial (no 2^ω root count).
+  `prop:splitdisc` the algebra only (counts not covered; partial, see the table); `prop:lvl60factor` full since lean_work8 (root count in `Lvl60FactorFull`; paper reads "at most `2^ω`" since v1.78.2).
 
 ## Level 60 tail sector: correction (2026-10-17)
 The first formulation of `TailSectorEmpty` (commit 0a7f760 and later, until this change) asked for no solution of the two
@@ -379,9 +448,51 @@ read-only review (2026-10-18); the released v1.76.0 text lacks it.
 ## Added 2026-12-12 (each compiled alone with `lake env lean`, 0 `sorry`, standard axioms, no `native_decide`)
 
 - `L61Nec.lean`: `lem:l61nec` (M), (Q), (L) for every `l` in `U`, (P).
-- `L61Assembly.lean`: the v1.78.0 statement `cor:l61n163` (every prime up to 163; in v1.78.1 the paper replaced it by `cor:l61n167`, which adds the branch 167, so this file is not counted as naming a result of the current paper) assembled from two named hypotheses, `L61Height (10^8)` and `L61Branch h` for the eleven branches (prop:l61height, prop:l61branches, prop:l61n149, prop:l61n151 are hypotheses, not proved); the case `h <= 103` by extremality alone (`small_omission_height`).
+- `L61Assembly.lean`: `cor:l61n167` (every prime up to 167; updated 2026-12-12 from the v1.78.0 statement up to 163 by adding the branch 167 to the hypothesis list, same shape) assembled from two named hypotheses, `L61Height (10^8)` and `L61Branch h` for the twelve branches (prop:l61height, prop:l61branches, prop:l61n149, prop:l61n151 are hypotheses, not proved); the case `h <= 103` by extremality alone (`small_omission_height`).
 - `OneModFour.lean`: `prop:onemodfour`, and the two-tail consequence of rem:l61modfour at `|U| = 61`.
 - `L61Root.lean`: `lem:l61root` (algebra, `y < M`, and the soundness of a root-search certificate); `prop:l61cf` parts (a), (b) only.
 - `L61Cores.lean`: the five core lemmas.
 - `ThreePrimes.lean`: `prop:three` (209), by a table bound over a certified list of the 207 primes below 1280 (Qiao's device; his Lean result is 208).
+- `L61Sides.lean` (2026-12-12; `lem:l61local` (a), (b) as a divisibility, and (c) at `|U| = 61`; `prop:l61sides`, the case k = 6 only; labels added in v1.78.2): no 61-prime solution has a side of exactly 6 primes (`l61_no_side_six`, parity + extremality + `T_61`; uses neither (M) nor `cor:l61n167`); each side has mass `> 0.90743` (`l61_small_side`; `r_-(T_61) = 0.907434...`); the local law `q D(P) - N(P) = q^2 N(Q \ q)` for `q` in `Q` and the kill `q | N(A)` for `P = A u {z}` (`local_law_*`). Peak RSS 6.0 GB (Mathlib mmap), 30 s.
+- Not counted: `Draft307/L61Eight.lean` (k = 8 reduced to `cor:l61n167` and two named computations `EightWindow`, `EightResidual`; 6 of the 10 window sets killed by `q | N(A)` in the kernel) compiles, standard axioms; draft only.
 - Not counted: `Draft307/Giant.lean` (`prop:giant` (a), (b)) compiles with 0 `sorry` and standard axioms, but takes about 25 min and 9.7 GB RSS (the 1412-prime certificate for `k = 2`), so it is not in the library pending a lighter certificate.
+
+## Added 2026-12-12 (lean_work5; each compiled alone with `lean` under the memory guard, 0 `sorry`, standard axioms, no `native_decide`)
+
+- `Family.lean`: `prop:family` (full).
+- `MassBound.lean`: `prop:massbound` (full; the numerical check to 2·10⁶ is data).
+- `Gap.lean`: `prop:gap` (partial, see above).
+- `CoLadder.lean`: `prop:multiplier` (full; "cannot be periodic" is a gloss on the proved expansion), `prop:coladder`, `prop:halfplane` (partial, see above).
+- `Count59Run.lean`, `Count59.lean`: `cor:count59` (full: the admissible level-59 supports are exactly the members of a duplicate-free list of 49,961 sets; kernel count in an import-free module).
+- `L61SideLemmas.lean`: kernel steps of `prop:l61sides` (no case closed).
+- `L61CF.lean`: `prop:l61cf` (c) from `CFNoConvergent` (analytic part and Legendre's theorem proved).
+
+## Added 2026-12-12 (lean_work7; each compiled alone with `lean` under the memory guard, 0 `sorry`, standard axioms, no `native_decide`)
+
+- `EmptyTestSharp.lean`: `cor:emptytest` (full: mass `a/b + b/a ≥ 2`, `≥ 59` primes, `N ≥ Π₅₉ > 7.9·10¹¹²`, and no squarefree `N < 10¹¹²` with `N'² − 4N²` a square; no converse needed, `ω(N) ≥ 2` not needed); `prop:splitdisc` (formal part; counts not formalised); `prop:divrelax` (over nonempty prime sets, `|U| ≥ 59` and the bounds of `thm:barrier`; the `≥ 60` printed up to v1.78.1 is not proved; full since the v1.78.2 paper correction).
+- `MassLevels.lean`: `prop:band` (full, including "no bound from `n = 60` on" as `band_unbounded`); `prop:massladder` (corrected chain; full since the v1.78.2 paper correction); `prop:levelstructure` (corrected statement, two counterexamples to the printed one; full since the v1.78.2 paper correction).
+- `SolutionCorollaries.lean`: `cor:ua` (full, for any map that is the derivative on squarefree numbers), `cor:qr` (full), `cor:maxbound` (full, every `q ∈ U`), `prop:twoside` (full, any family of positive integers), `prop:ladder` (1) finiteness bound.
+- `InfZeroPrimes.lean`: `prop:infzero` (full: the infimum over disjoint prime sets is `0`, attained iff a solution exists; the divergence of the even- and odd-indexed prime reciprocals is proved from Mathlib's `not_summable_one_div_on_primes`, no longer cited).
+- `StructureRho.lean`: `thm:structure` (full, one theorem); `thm:rhobarrier` (proved with the threshold `n ≤ 2.09·10⁵⁶`; the `10^56.5` printed up to v1.78.1 is not proved; full since the v1.78.2 paper correction).
+- `SymbolLive.lean`: `lem:symbolfact` (full, any modulus coprime to `m`), `prop:liveslot` (full: `σ ≥ 3/2`, `ω ≥ 10`, `N₀ ≥ Π₁₀`).
+
+## Added 2026-12-12 (lean_work8; each compiled alone with `lean` under the memory guard, 0 `sorry`, standard axioms, no `native_decide`)
+
+- `WindowCost.lean`: `prop:window` (full, `window_full`: the window `1/t_n ≤ σ(a), σ(b) ≤ t_n` and the forced core, for a solution); `cor:cost` (printed `min(a, a')` clause false, counterexample `a = 21`; corrected form proved; the paper prints it since v1.78.2, full).
+- `LyapCycles.lean`: `thm:halflyap` (on integers: `halflyap_full`); `cor:lyapbarrier` (full: no cycle of any length with squarefree members in the region `σ(n n') < 2`, `lyapbarrier_cycles`; the two-cycle clause with `σ(ab) > 2`, `ab ≥ Π₅₉`, `lyapbarrier_two`), for any map that is the derivative on squarefree numbers.
+- `Coprime60Full.lean`: `cor:coprime60` (full: pairwise coprime integers `≥ 2`, `|P ∪ Q| ≥ 60`, `∏P, ∏Q > 3.5053·10⁵⁷`).
+- `Lvl60FactorFull.lean`: `prop:lvl60factor` (the `2^ω(A)` count of square roots of `D` modulo odd `A` coprime to `D`, and `q` in the explicit candidate set of at most `2^ω(A)` elements).
+- `TailBoundFull.lean`: `prop:tailbound` assembled (the clause "`q = (N + √…)/(2α²)`" was not as printed; the paper reads `q = (N ± √…)/(2α²) ≤ …` since v1.78.2, full).
+- `BarThreshold.lean`, `BarThresholdTable.lean`: `prop:barthreshold` (full: the implication `σ(a) > t_n ⟹ |U| ≥ n + 1` and all twelve printed `T_n`, `t_n`, `n = 59..64`, correctly rounded).
+- `ThreeThirteen.lean`: `cor:threethirteen` (printed statement false for composite members; counterexample, unconditional infinitude of the relaxation's two-member solutions containing `1`, and the correct prime-`B` equivalence).
+- `CoLadderCompare.lean`: `prop:coladder` (the comparison of (i): `ab ≥ Π₅₉`, and for `k ≥ 1` the factor above `4·10⁵⁶` over the two-cycle bound, both the printed `2.09·10⁵⁶` and the exact `√(Π₅₉/T₅₉)`); with `CoLadder.lean` the proposition is full.
+- `SectorBarrier.lean`: `prop:sectorbarrier` (newly named, full: `j = 2` gives `|U| ≥ 69`, `N ≥ Π₆₉ > 10^137.8`; the three printed witnesses for `j = 3, 4, 5`).
+- `SecondBarrier.lean`: `cor:secondbarrier` (newly named, full: a squarefree member (`N = ∏U`) of a line `N' = 2N + c`, `c ≥ 0`, has `N > 10^112.94`; Lean uses `σ(N) ≥ 2` directly, not the printed proof route).
+
+## Added 2026-12-12 (lean_work9; each compiled alone with `lean` under the memory guard, 0 `sorry`, standard axioms, no `native_decide`)
+
+- `KCycle.lean`: the k-cycle mass lemma (`sum_sig_le`, `cycle_indep_card`, `path_indep_card`, `coprime_deriv`) for any `D` with `DerivOnSquarefree D`; `prop:kuniform` (`kuniform_full`, FULL; the hypothesis `a_i ≠ a_{i+1}` is not needed), `cor:sweepperiod` (`sweepperiod`, FULL, with `112.94 < log₁₀Π₅₉ < 112.95`), `prop:twoparam` (`twoparam`, FULL, generic extremality for the primes `≥ P`), `prop:growth` (`growth_full`, FULL), `cor:growthscale` (`growthscale_gen`, `growthscale_even`, FULL after the round-9 paper correction).
+- `SplitRung.lean`: `T_1412 < 5/2 < T_1413` (`TR1412_lt`, `TR1413_gt`; the `GiantTable` fixed-point table at `L = 11789`, one more `decide +kernel` step to `11790`, and `candB_prime`: trial division below `109²` is a primality test); `prop:rungcount` (`rungcount_full`, `tn_gt_iff`, `third_rung`, FULL; `A ≠ ∅` derived), `prop:split` (`split_full` with `sectorbarrier_witnesses`, FULL after the round-9 paper correction).
+- `SplitBalance.lean`: `cor:splitbalance` (`splitbalance_full`, `splitbalance_product`, `splitbalance_midpoint`, FULL: `σ(P₀)σ(Q₀) < 1` derived from a solution for every proper `S ⊊ U`).
+- `SplitExactFull.lean`: `cor:splitexact` (`splitexact_iff`, `splitexact_local`, `splitexact_div`, `splitexact_parity`; FULL after the round-9 paper correction).
+- `CoprimeSieve.lean`: `prop:coprimesieve` (`coprimesieve_full`, `prod_eq_of_mul_one`, `sum_le_ymax`, `beta_mod`, `coprimesieve_counter`; FULL after the round-9 paper correction, which prints `B` of integers `≥ 2`).

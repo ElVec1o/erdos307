@@ -1,0 +1,2 @@
+UCRTCMP random=1000000 pass=0 planted_pass=485 planted_kill=1005 mismatches=0
+MEMGUARD peak_kb=123248 killed=0 rc=0 cmd=cf1/target/release/cf1 ucrtcmp

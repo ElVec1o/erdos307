@@ -1,0 +1,44 @@
+run_all start Sat Dec 12 05:14:31 +07 2026
+run_all end Sat Dec 12 06:09:48 +07 2026
+FAIL: job 0 special/unres
+FAIL: job 1 special/unres
+FAIL: job 2 special/unres
+FAIL: job 3 special/unres
+FAIL: job 4 special/unres
+FAIL: job 5 special/unres
+FAIL: job 6 special/unres
+FAIL: job 7 special/unres
+FAIL: job 8 special/unres
+FAIL: job 9 special/unres
+FAIL: job 10 special/unres
+FAIL: job 11 special/unres
+FAIL: job 12 special/unres
+FAIL: job 13 special/unres
+FAIL: job 14 special/unres
+FAIL: job 15 special/unres
+FAIL: job 16 special/unres
+FAIL: job 17 special/unres
+FAIL: job 18 special/unres
+FAIL: job 19 special/unres
+FAIL: job 20 special/unres
+FAIL: job 21 special/unres
+FAIL: job 22 special/unres
+FAIL: job 23 special/unres
+FAIL: job 24 special/unres
+FAIL: job 25 special/unres
+FAIL: job 26 special/unres
+FAIL: job 27 special/unres
+FAIL: job 28 special/unres
+FAIL: job 29 special/unres
+FAIL: job 30 special/unres
+FAIL: job 31 special/unres
+FAIL: job 32 special/unres
+FAIL: job 33 special/unres
+FAIL: job 34 special/unres
+FAIL: job 35 special/unres
+FAIL: job 36 special/unres
+FAIL: job 37 special/unres
+FAIL: job 38 special/unres
+FAIL: job 39 special/unres
+families 416435613 (recount 416435613); strong=416435613 weak=0 conv=39385721152 steps=40218592378 flagged=52261 min_margin=11.5824 max_lnM=58.8310
+NOT COMPLETE

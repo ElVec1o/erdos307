@@ -2,15 +2,15 @@ import Erdos307.L61Nec
 import Mathlib.Tactic.NormNum.Prime
 
 /-!
-# Level 61: every solution contains every prime up to 163, assembled from named statements
+# Level 61: every solution contains every prime up to 167, assembled from named statements
 
-`cor:l61n163` is proved here from two named computational statements, exactly as
+`cor:l61n167` is proved here from two named computational statements, exactly as
 `Level60Sectors.lean` does for level 60: what is computed and what is proved are separated, and
 nothing else about level 61 is assumed.
 
 * `L61Height B`: no 61-prime solution has `max U ≤ B` (prop:l61height (hypothesis, not proved here) is `B = 10^8`).
 * `L61Branch h`: no 61-prime solution contains every prime below `h` and omits `h`
-  (prop:l61branches (hypothesis, not proved here) for `h = 107, …, 139, 157, 163`; prop:l61n149 (hypothesis, not proved here); prop:l61n151 (hypothesis, not proved here)).
+  (prop:l61branches (hypothesis, not proved here) for `h = 107, …, 139, 157, 163, 167`; prop:l61n149 (hypothesis, not proved here); prop:l61n151 (hypothesis, not proved here)).
 
 The case of a least omitted prime `h ≤ 103` uses only extremality (`small_omission_height`): if
 `h ≤ 103` is omitted, every `r ∈ U` has `1/r > 2 - (T_61 - 1/103) > 1/3756`, so `max U < 3756`,
@@ -19,7 +19,8 @@ against `L61Height (10^8)`. This replaces, in the formal proof, the enumerations
 
 Neither named statement is proved here: they are finite computations.
 
-Paper: Corollary `cor:l61n163`.
+Paper: Corollary `cor:l61n167` (in v1.78.0 the same statement up to 163, labelled cor:l61n163 there, a retired label; the
+branch 167 enters only as one more hypothesis of the same shape).
 -/
 
 namespace Erdos307
@@ -34,11 +35,11 @@ def L61Branch (h : ℕ) : Prop :=
   ∀ P Q : Finset ℕ, Sol P Q → (P ∪ Q).card = 61 →
     (∀ p, p.Prime → p < h → p ∈ P ∪ Q) → h ∉ P ∪ Q → False
 
-/-- The eleven branches computed in v1.78.0 (107..139 and 157, 163 in prop:l61branches (hypothesis, not proved here);
+/-- The twelve branches (107..139 and 157, 163, 167 in prop:l61branches (hypothesis, not proved here);
 149 in prop:l61n149 (hypothesis, not proved here); 151 in prop:l61n151 (hypothesis, not proved here)). -/
-def branchPrimes : List ℕ := [107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163]
+def branchPrimes : List ℕ := [107, 109, 113, 127, 131, 137, 139, 149, 151, 157, 163, 167]
 
-lemma branchPrimes_complete : ∀ n, 104 ≤ n → n ≤ 163 → n.Prime → n ∈ branchPrimes := by
+lemma branchPrimes_complete : ∀ n, 104 ≤ n → n ≤ 167 → n.Prime → n ∈ branchPrimes := by
   intro n h1 h2 hp
   interval_cases n <;> first | (simp [branchPrimes]; done) | (norm_num at hp)
 
@@ -77,35 +78,35 @@ theorem small_omission_height {P Q : Finset ℕ} (hs : Sol P Q) (hc : (P ∪ Q).
     linarith
   exact_mod_cast this
 
-/-- **`cor:l61n163`, assembly.** From the height bound and the eleven branch statements, every
-61-prime solution contains every prime up to `163`. The paper's `79 ≤ h ≤ 103` case is
+/-- **`cor:l61n167`, assembly.** From the height bound and the twelve branch statements, every
+61-prime solution contains every prime up to `167`. The paper's `79 ≤ h ≤ 103` case is
 `small_omission_height` (needs only `L61Height 3755`, implied by `L61Height (10^8)`). -/
-theorem cor_l61n163_of (hH : L61Height (10 ^ 8)) (hB : ∀ h ∈ branchPrimes, L61Branch h)
+theorem cor_l61n167_of (hH : L61Height (10 ^ 8)) (hB : ∀ h ∈ branchPrimes, L61Branch h)
     {P Q : Finset ℕ} (hs : Sol P Q) (hc : (P ∪ Q).card = 61) :
-    ∀ p, p.Prime → p ≤ 163 → p ∈ P ∪ Q := by
+    ∀ p, p.Prime → p ≤ 167 → p ∈ P ∪ Q := by
   by_contra hcon
   push Not at hcon
-  -- least omitted prime `h ≤ 163`
-  have hex : ∃ n, n.Prime ∧ n ≤ 163 ∧ n ∉ P ∪ Q := by
+  -- least omitted prime `h ≤ 167`
+  have hex : ∃ n, n.Prime ∧ n ≤ 167 ∧ n ∉ P ∪ Q := by
     obtain ⟨p, hp, hle, hn⟩ := hcon; exact ⟨p, hp, hle, hn⟩
   classical
   let h := Nat.find hex
-  obtain ⟨hhp, hh163, hhn⟩ := Nat.find_spec hex
+  obtain ⟨hhp, hh167, hhn⟩ := Nat.find_spec hex
   have hbelow : ∀ p, p.Prime → p < h → p ∈ P ∪ Q := by
     intro p hp hlt
     by_contra hpn
-    exact Nat.find_min hex hlt ⟨hp, (le_trans hlt.le hh163), hpn⟩
+    exact Nat.find_min hex hlt ⟨hp, (le_trans hlt.le hh167), hpn⟩
   by_cases h103 : h ≤ 103
   · obtain ⟨r, hr, hBr⟩ := hH P Q hs hc
     have := small_omission_height hs hc hhp h103 hhn r hr
     omega
-  · exact hB h (branchPrimes_complete h (by omega) hh163 hhp) P Q hs hc hbelow hhn
+  · exact hB h (branchPrimes_complete h (by omega) hh167 hhp) P Q hs hc hbelow hhn
 
-/-- **`cor:l61n163`** in the shape of `erdos307_sixtyone_of_sectors`: bare hypotheses on `P, Q`. -/
-theorem l61n163_of (hH : L61Height (10 ^ 8)) (hB : ∀ h ∈ branchPrimes, L61Branch h)
+/-- **`cor:l61n167`** in the shape of `erdos307_sixtyone_of_sectors`: bare hypotheses on `P, Q`. -/
+theorem l61n167_of (hH : L61Height (10 ^ 8)) (hB : ∀ h ∈ branchPrimes, L61Branch h)
     {P Q : Finset ℕ} (hP : ∀ p ∈ P, p.Prime) (hQ : ∀ q ∈ Q, q.Prime)
     (heq : (∑ p ∈ P, (p : ℚ)⁻¹) * (∑ q ∈ Q, (q : ℚ)⁻¹) = 1) (hc : (P ∪ Q).card = 61) :
-    ∀ p, p.Prime → p ≤ 163 → p ∈ P ∪ Q :=
-  cor_l61n163_of hH hB ⟨hP, hQ, heq⟩ hc
+    ∀ p, p.Prime → p ≤ 167 → p ∈ P ∪ Q :=
+  cor_l61n167_of hH hB ⟨hP, hQ, heq⟩ hc
 
 end Erdos307

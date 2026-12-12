@@ -1,0 +1,3 @@
+setup t=1.1s
+probe p3 shard=0/16 leaves=6323744 kept=407858 noinv=0 fsurv=0 uq=0 win=0 sub=0 look=407858 p1pass=40237 casc=0 surv=0 t=0.2s
+MEMGUARD peak_kb=179696 killed=0 rc=0 cmd=./target/release/sides k9 probe p3 16 0

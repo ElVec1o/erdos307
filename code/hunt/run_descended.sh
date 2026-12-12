@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # run_descended.sh — launch the deep descended-operator hunt from ANYWHERE.
 #
-#   bash /Users/vico/Documents/elvec1o/ERDOS/307/erdos307-1.0/hunt/run_descended.sh
+#   bash path/to/code/hunt/run_descended.sh   (paths are taken relative to this script)
 #
 # Detaches (survives closing the terminal), rebuilds only if the source changed,
 # and AUTO-RESUMES from the last checkpoint. Safe to run twice: it refuses to start
@@ -14,7 +14,7 @@
 # Override the box by appending args, e.g.:  bash run_descended.sh 4 6 3 1000 9 13
 set -uo pipefail
 
-HUNT="/Users/vico/Documents/elvec1o/ERDOS/307/erdos307-1.0/hunt"
+HUNT="$(cd "$(dirname "$0")" && pwd)"
 BIN="$HUNT/descended_hunt"
 SRC="$HUNT/descended_hunt.rs"
 PROG="$HUNT/descended_hunt.progress"

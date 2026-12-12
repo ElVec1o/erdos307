@@ -1,0 +1,2 @@
+FAM2 families S(W) > 2 - 1/3001 - 1/ZB: 130610 classes [32036, 18318, 33188, 47068]; with S(W) > 2 - 1/U1 - 1e-12: 50108 (t_W != 3: 31535) t=0.3s
+MEMGUARD peak_kb=123120 killed=0 rc=0 cmd=cf1/target/release/cf1 fam2 dev/families2.txt

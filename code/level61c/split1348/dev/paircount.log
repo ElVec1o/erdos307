@@ -1,0 +1,2 @@
+PAIRCOUNT u_count=148503 pairs=2852033824 min_dist=6.367e-14
+MEMGUARD peak_kb=123744 killed=0 rc=0 cmd=cf1/target/release/cf1 paircount

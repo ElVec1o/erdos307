@@ -1,0 +1,2 @@
+START part1 k=6 shard=0/1 ZL=100000000000000000000
+DONE part1 k=6 shard=0/1 leaves=0 in_list=0 in_shard=0 noinv=0 frac_surv=0 survivors=0 t=0.0s

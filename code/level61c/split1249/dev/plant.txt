@@ -1,0 +1,20 @@
+PLANT ok: 669 planted 11-sets found by the B path (window+find+exact inwin), 85 planted 10-sets listed by the C path, 754 by find() in random windows
+       16.46 real        15.96 user         0.17 sys
+            68878336  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               10695  page reclaims
+                   2  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   1  voluntary context switches
+               57003  involuntary context switches
+        230693340868  instructions retired
+         60060193114  cycles elapsed
+            68043208  peak memory footprint
+MEMGUARD peak_kb=68256 killed=0 rc=0 cmd=/usr/bin/time -l ../s1249_bin plant families_B.txt families_C.txt 3000

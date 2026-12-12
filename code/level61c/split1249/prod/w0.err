@@ -1,0 +1,19 @@
+      101.28 real        94.99 user         2.36 sys
+            73089024  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               14810  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  79  voluntary context switches
+              182283  involuntary context switches
+       1351693517805  instructions retired
+        333161229698  cycles elapsed
+            72630728  peak memory footprint
+MEMGUARD peak_kb=72368 killed=0 rc=0 cmd=/usr/bin/time -l <home>/Documents/elvec1o/ERDOS/307/erdos307-1.0/code/level61c/split1249/s1249_bin work plan.txt families_B.txt families_C.txt w0.out CAB

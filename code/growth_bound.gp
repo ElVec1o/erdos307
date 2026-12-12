@@ -54,7 +54,8 @@ quit;
 \p 25
 {
 my(s, n, gs, tg, hit, i, l2, lgX);
-print("Sustaining growth rate g over a squarefree orbit needs T_|U| >= 2g, so |U| >= n(2g).");
+print("Sustaining growth rate g over a squarefree orbit of EVEN length L (or rate >= g at every step,");
+print("via the even prefix) needs T_|U| >= 2g, so |U| >= n(2g). For odd L the constant is 2L/(L+1), not 2.");
 print("With every member at most X: omega(a_i) <= log2 X and L <= log_g X, so");
 print("     |U| <= L log2 X <= (log2 X)^2 log2(g)^{-1} ... rearranged,");
 print("     log2 X  >=  sqrt( n(2g) * log2(g) ).");

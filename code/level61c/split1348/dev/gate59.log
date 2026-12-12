@@ -1,0 +1,5 @@
+GATE59 families 31441  q|W convergents 276375  hits p=q' 1087  integral splits 0  (cf steps 6906430, generic 157205, fallback 0) t=5.6s
+
+real	0m5.835s
+user	0m3.276s
+sys	0m0.061s

@@ -1,0 +1,5 @@
+START part23 k=10 fam2=49961 fam3=130610 t=0.8s
+lists k=10 L1uQ=11692 L2=179 t=0.9s
+partII k=10 families=49961 window=174 subset=88 survivors=0 t=1.0s
+partIII k=10 families=130610 window=523787 subset=519696 survivors=0 t=2.5s
+DONE part23 k=10 survivors=0 t=2.5s

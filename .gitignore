@@ -11,6 +11,9 @@ paper/*.log
 paper/*.out
 paper/*.toc
 paper/*.synctex.gz
+paper/**/*.fls
+paper/**/*.fdb_latexmk
+paper/**/*.synctex.gz
 # lean build
 lean/.lake/build/
 # macOS + lean build

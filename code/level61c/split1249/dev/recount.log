@@ -1,0 +1,17 @@
+RECOUNT j=0 ain_listed=1609478 items=1609478
+RECOUNT j=1 ain_listed=237506 items=39483860
+RECOUNT j=2 ain_listed=25183 items=170224217
+RECOUNT j=3 ain_listed=1800 items=234463327
+RECOUNT j=4 ain_listed=72 items=86765340
+RECOUNT j=5 ain_listed=1 items=1991277
+RECOUNT j=6 ain_listed=0 items=0
+RECOUNT j=7 ain_listed=0 items=0
+RECOUNT j=8 ain_listed=0 items=0
+RECOUNT j=9 ain_listed=0 items=0
+RECOUNT j=10 ain_listed=0 items=0
+RECOUNT j=11 ain_listed=0 items=0
+RECOUNT total items=534537499
+
+real	0m0.072s
+user	0m0.063s
+sys	0m0.003s

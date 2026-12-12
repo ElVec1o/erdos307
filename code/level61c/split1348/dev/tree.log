@@ -1,0 +1,5 @@
+TREE nodes(depth 6)=71 leaves=416435613 families=416435613 classes t_W mod 4 = [118960549, 86508483, 89258924, 121707657] t=157.1s
+
+real	2m37.112s
+user	1m48.771s
+sys	0m1.615s

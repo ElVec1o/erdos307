@@ -1,0 +1,19 @@
+        0.12 real         0.12 user         0.00 sys
+             4210688  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                 432  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   0  voluntary context switches
+                  37  involuntary context switches
+          2330735233  instructions retired
+           487692678  cycles elapsed
+             3309976  peak memory footprint
+MEMGUARD peak_kb=112 killed=0 rc=0 cmd=/usr/bin/time -l ./target/release/sides part1 10 1 0 prod/part1_k10.out

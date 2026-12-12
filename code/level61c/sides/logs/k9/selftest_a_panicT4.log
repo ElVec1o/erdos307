@@ -1,0 +1,16 @@
+T1 slice first=7 leaves=34124 kept=7985 noinv=5648 frac_surv=0 (t=0.0s)
+T1c incremental kernel = reference: 3000 ok, 0 bad
+T1 planted z: 997 ok, 0 bad, 2003 skipped
+T1b u64 frac vs exact CRT (and noinv vs exact): 997 ok, 0 bad
+T2 primes<=200 m=7 list2=false: new kept=4198669 hash=bd477acead8db226 leaves=4198669 | old kept=4198669 hash=bd477acead8db226 OK
+T2 primes<=200 m=6 list2=true: new kept=319546 hash=38645275e52eabbe leaves=319546 | old kept=319546 hash=38645275e52eabbe OK
+T3 partII primes<=260 fams=200 L1uQ=7027711: old window=994 subset=868 surv=0 | new uq=7027711 window=994 subset=868 surv=0 OK
+
+thread 'main' (46123899) panicked at src/k9.rs:600:28:
+index out of bounds: the len is 54 but the index is 18446744073709551615
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+MEMGUARD peak_kb=1962288 killed=0 rc=101 cmd=./target/release/sides k9 selftest 200 260 7
+
+real	5m56.806s
+user	5m34.321s
+sys	0m13.477s

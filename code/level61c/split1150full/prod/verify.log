@@ -1,0 +1,5 @@
+# verify.sh output at the end of production, copied from wait_launch.log (2026-12-12 04:18 +07)
+families: ok
+regime (i): CAND lines 399150, CANDCHK complete-core flagged=382766 incomplete-core flagged=16384 rejected: C0-not-a-product-of-tq-primes=382766 C1-X-or-n-test=16384 C1-not-a-product-of-tq-primes=0 z-not-integer=0 N(Q)!=dz=0 SURVIVORS=0
+regimes (ii)/(iii):    31441 families DONE; B cand=29813999 inwin=29813999  C cand=3725880 inwin=3725880
+COMPLETE

@@ -30,7 +30,7 @@
 \title{Obstructions for Erd\H{o}s Problem~\#307:\\ places, potentials, and two closures on the existence route}
 \author{Vico Bonfioli\thanks{\texttt{vicobonfioli@gmail.com}.
   See the acknowledgments for a candid note on the use of AI assistance in this work.}}
-\date{Version 1.78.1\quad 12 December 2026}
+\date{Version 1.78.2\quad 12 December 2026}
 
 \externaldocument[K-]{erdos307-core}
 \externaldocument[A-]{erdos307-computational}
@@ -596,7 +596,7 @@ a quantity of $223$ digits already at $t=0$, so the heuristic hit rate is $10^{-
 the parameter $t$ appears to range without bound.
 \end{enumerate}
 It does not. The earlier reading of (ii) overlooked the bound this paper had already proved:
-Proposition~\ref{K-prop:tailbound} forces $q\le tD_S$ and hence $x<A_S$
+Proposition~\ref{K-prop:tailbound} forces $q\le tD_S+\varepsilon$ with $0\le\varepsilon\le\sqrt{D_S}/2$ and hence $x<A_S$
 (Proposition~\ref{A-prop:lvl60factor}), so $t=0$ and the two square roots $x_0$ and $A_S-x_0$ exhaust
 the parametrisation. The decision is therefore a pair of primality tests, not an unbounded sweep,
 and Proposition~\ref{A-prop:immunedecide} carries it out: all $34$ immune families are empty. The
@@ -837,13 +837,18 @@ cycle equations. The two derivations are independent and agree to all printed di
 
 \begin{corollary}[The cost of a near--miss; the barrier as a function of $r$]\label{cor:cost}
 For $r>0$ put $n(r)=\min\{n:T_n\ge2\sqrt r\}$. Every squarefree $a$ with $r(a)\ge r$ has
-$|U|\ge n(r)$, hence $aa'\ge\Pi_{n(r)}$ and
-\[ \min(a,a')\ \ge\ \sqrt{\Pi_{n(r)}/T_{n(r)}}. \]
+$|U|\ge n(r)$, hence $aa'\ge\Pi_{n(r)}$,
+\[ a\ \ge\ \sqrt{\Pi_{n(r)}/T_{n(r)}}\qquad\text{and}\qquad a'=\sigma(a)\,a\ \ge\ \sigma(a)\sqrt{\Pi_{n(r)}/T_{n(r)}}. \]
 \end{corollary}
 \begin{proof}
 The first display of the proof of Proposition~\ref{prop:frontier} gives $2\sqrt r\le\sum_{p\in U}1/p
-\le T_{|U|}$, so $|U|\ge n(r)$; the rest is Theorem~\ref{K-thm:barrier} verbatim with $59$ replaced by
-$n(r)$.
+\le T_{|U|}$, so $|U|\ge n(r)$; the rest is the proof of Theorem~\ref{K-thm:barrier}(b) with $59$ replaced by $n(r)$:
+$a^2=aa'/\sigma(a)\ge\prod_{p\in U}p/T(U)\ge\Pi_{n(r)}/T_{n(r)}$, since $\sigma(a)\le\sigma(a)+\sigma(a')=T(U)$.
+That argument bounds $a$ only, and $a'=\sigma(a)\,a$. The bound does not hold for $\min(a,a')$ in
+general: $a=21$ has $a'=10$, $r(a)=\tfrac13$, $n(\tfrac13)=4$ and $\sqrt{\Pi_4/T_4}=13.36>10$. For
+$r=1$, a two--cycle, $b=a'$ has $r(b)=1$ as well, so both members satisfy the bound for $a$ and
+Theorem~\ref{K-thm:barrier}(b) is recovered. Up to version 1.78.1 the statement read
+$\min(a,a')\ge\sqrt{\Pi_{n(r)}/T_{n(r)}}$.
 \end{proof}
 
 At $r=1$ this returns $n=59$ and $2.0929\times10^{56}$, so Theorem~\ref{K-thm:barrier} is the endpoint
@@ -853,14 +858,14 @@ quantitative \textup{(\texttt{code/nearmiss\_cost.gp})}:
 \begin{array}{l|cccccccc}
 r & 0.5 & 0.554 & 0.6 & 0.7 & 0.8 & 0.9 & 0.99 & 1\\\hline
 n(r) & 8 & 9 & 11 & 16 & 24 & 37 & 56 & 59\\
-\min(a,a')\ge & 2.6\!\cdot\!10^{3} & 1.2\!\cdot\!10^{4} & 3.6\!\cdot\!10^{5} & 4.4\!\cdot\!10^{9} &
+a\ge & 2.6\!\cdot\!10^{3} & 1.2\!\cdot\!10^{4} & 3.6\!\cdot\!10^{5} & 4.4\!\cdot\!10^{9} &
  1.2\!\cdot\!10^{17} & 4.3\!\cdot\!10^{30} & 4.7\!\cdot\!10^{52} & 2.1\!\cdot\!10^{56}
 \end{array}
 \]
 Each increment in $r$ is paid for exponentially in the product, which is the same double--logarithmic
 law seen from the other side: $r$ enters the bound only through $2\sqrt r$, and $T_n$ grows like
 $\log\log p_n$. It also explains the shape of the swept data. The record $r=0.5535$ needs
-$\min(a,a')\ge1.2\times10^{4}$ and was found at $a=3{,}972{,}254$; the next decade of $r$ costs four
+$a\ge1.2\times10^{4}$ and was found at $a=3{,}972{,}254$; the next decade of $r$ costs four
 decades of $a$, and by $r=0.7$ the requirement has passed $10^{9}$, beyond any sweep that has been
 run.
 
@@ -870,12 +875,12 @@ is for the second derivative to \emph{exceed} its argument:
 \begin{array}{l|cccccc}
 r & 1 & 1.03944 & 1.25 & 1.5 & 2 & 9/4\\\hline
 n(r) & 59 & 71 & 212 & 940 & 37{,}963 & 361{,}139\\
-\min(a,a')\ge & 10^{56.3} & 10^{71.3} & 10^{274.8} & 10^{1579.7} & 10^{98275.7} & 10^{1127769.3}
+a\ge & 10^{56.3} & 10^{71.3} & 10^{274.8} & 10^{1579.7} & 10^{98275.7} & 10^{1127769.3}
 \end{array}
 \]
-So $a''\ge2a$ forces a union support of $37{,}963$ primes and $\min(a,a')>10^{98275}$: the second
+So $a''\ge2a$ forces a union support of $37{,}963$ primes and $a>10^{98275}$: the second
 derivative cannot double its argument except at wholly inaccessible size. The witness of
-Theorem~\ref{thm:lyapfalse}, with $r=1.03944$, needs $|U|\ge71$ and $\min\ge10^{71.3}$, and its $142$
+Theorem~\ref{thm:lyapfalse}, with $r=1.03944$, needs $|U|\ge71$ and $n_0\ge10^{71.3}$, and its $142$
 digits supply both.
 
 \begin{remark}[One inequality, six barriers]\label{rem:dictionary}
@@ -1036,13 +1041,21 @@ Propositions~\ref{A-prop:tailkill} and~\ref{K-prop:close59} are stated over one-
 throughout and are unaffected; what changes is the reading of what completing them would buy.
 
 \begin{proposition}[The level--minimal structure at any $c$]\label{prop:levelstructure}
-Let $U$ satisfy $\sum_{p\in U}1/p\ge c$ with $|U|=n(c)=\min\{n:T_n\ge c\}$. Then every prime $p$ with
-$1/p\ge T_{n(c)+1}-c$ lies in $U$, and $\max U<1/\bigl(c-T_{n(c)-1}\bigr)$, the denominator being
-positive by minimality of $n(c)$.
+Let $c>0$ and let $U$ be a set of primes with $\sum_{p\in U}1/p\ge c$ and $|U|=n(c)=\min\{n:T_n\ge c\}$.
+Then every prime $p$ with $1/p>T_{n(c)+1}-c$ lies in $U$, and $\max U\le1/\bigl(c-T_{n(c)-1}\bigr)$,
+the denominator being positive by minimality of $n(c)$. If $\sum_{p\in U}1/p>c$, then already
+$1/p\ge T_{n(c)+1}-c$ forces $p\in U$, and $\max U<1/\bigl(c-T_{n(c)-1}\bigr)$. $0$ \texttt{sorry}
+\textup{(\texttt{Erdos307.levelstructure}, \texttt{levelstructure\_strict}, \texttt{lean/Erdos307/MassLevels.lean})}.
 \end{proposition}
 \begin{proof}
-Both are Propositions~\ref{prop:window} and~\ref{prop:band} with $2$ replaced by $c$; neither
-argument uses the value.
+If $p\notin U$, then $U\cup\{p\}$ is a set of $n(c)+1$ primes, so $c+1/p\le\sum_{U}1/u+1/p\le T_{n(c)+1}$.
+If $q=\max U$, then $U\setminus\{q\}$ has $n(c)-1$ elements, so $c-1/q\le\sum_{U}1/u-1/q\le T_{n(c)-1}$.
+These are the arguments of Propositions~\ref{prop:window} and~\ref{prop:band} with $2$ replaced by
+$c$; with $\sum_U1/u>c$ the first inequality of each chain is strict. The strict conclusions, stated under $\sum_U1/u\ge c$ up to version 1.78.1, do not
+hold under that hypothesis: $c=1/3$, $U=\{3\}$, $p=2$ has $1/p=T_2-c$ and $2\notin U$, and
+$c=5/6$, $U=\{2,3\}$ has $\max U=3=1/(c-T_1)$. The two forms agree whenever $\sum_U1/u=c$ is
+impossible, in particular for every $c$ in the table below: the reduced denominator of
+$\sum_{u\in U}1/u$ is $\prod U$, so the sum is never an integer and never $9/4$, $7/3$ or $5/2$.
 \end{proof}
 
 The slack $T_{n(c)}-c$ is the total mass a support may waste, and it collapses as $c$ grows, so the
@@ -1085,8 +1098,11 @@ what decides enumerability, and here it is $87$ times larger per place than at l
 Let $(a,b)$ be a two--cycle and put $k=\min(\omega(a),\omega(b))$. Then
 \[ k=1\ \Rightarrow\ |U|\ge1413, \qquad k=2\ \Rightarrow\ |U|\ge69, \qquad
    k\ge3\ \Rightarrow\ |U|\ge59, \]
-and the last is attained. Consequently every two--cycle with $|U|\le68$ has
+and the last bound is attained by the mass relaxation: there are disjoint prime sets $P$, $Q$ with
+$|P|=3$ \textup{(}also $4$, $5$\textup{)}, $|P\cup Q|=59$ and $\sigma(P)\sigma(Q)\ge1$. Consequently every two--cycle with $|U|\le68$ has
 $\min(\omega(a),\omega(b))\ge3$.
+$0$ \texttt{sorry} \textup{(\texttt{Erdos307.SplitRung.split\_full}, \texttt{Erdos307.sectorbarrier\_witnesses};
+\texttt{lean/Erdos307/SplitRung.lean}, \texttt{SectorBarrier.lean})}.
 \end{proposition}
 \begin{proof}
 Write $T=T_{|U|}$. The supports are disjoint, so $\sigma(a)+\sigma(b)\le T$, and
@@ -1095,7 +1111,10 @@ $x\le T/2$, so $\sigma(a)\sigma(b)\le m(T-m)$ with $m=\min(T_k,T/2)$, and $\sigm
 forces $m(T-m)\ge1$. For $k\ge3$ one has $T_k\ge T_3=31/30>T/2$ in the relevant range, so $m=T/2$
 and the condition is $T\ge2$, i.e.\ $|U|\ge59$. For $k\le2$ one has $T_k<T/2$, so $m=T_k$ and the
 condition is $T\ge T_k+1/T_k$: at $k=1$, $T\ge2.5$ and $|U|\ge1413$; at $k=2$, $T\ge2.0333\ldots$ and
-$|U|\ge69$.
+$|U|\ge69$. For the attainment take $P=\{2,3,5\}$, $\{2,3,5,283\}$, $\{2,3,5,281,283\}$ and $Q$ the primes in
+$[7,277]$, $[7,271]$, $[7,269]$ respectively \textup{(}Proposition~\ref{C-prop:sectorbarrier}\textup{)}; no two--cycle with
+$|U|=59$ exists, by Proposition~\ref{K-prop:close59} \textup{(}up to version 1.78.1 the statement read ``and the last
+is attained''\textup{)}.
 \end{proof}
 
 The stratification is sharp at each end for the mass relaxation. At $k=1$ the member is a prime $p$, so $\sigma(b)=p\ge2$ and
@@ -1213,7 +1232,7 @@ $\sum_{p\in U}1/p\ge2\sqrt G$, which is Corollary~\ref{cor:cost} with $G=r$; at 
 $c=L/\lceil L/2\rceil\to2$, which is Proposition~\ref{K-prop:kuniform} on the path in place of the
 cycle. The statement it adds is dynamical rather than Diophantine, and it bounds the growth branch
 of Ufnarovski--\AA hlander's Conjecture~2: an orbit may tend to infinity, but only slowly unless it
-accumulates an enormous support \textup{(\texttt{code/growth\_bound.gp})}:
+accumulates an enormous support \textup{(}for even $L$, by $G^{1/L}\le T_{|U|}/2$; \texttt{code/growth\_bound.gp}\textup{)}:
 \[
 \begin{array}{l|cccccc}
 \text{rate }g & 1.05 & 1.10 & 1.25 & 1.50 & 1.75 & 2\\\hline
@@ -1229,16 +1248,25 @@ generic along orbits; it is automatic on two--cycles, by Ufnarovski--\AA hlander
 longer cycles \textup{(}Remark~\ref{K-rem:sqfreehyp}\textup{)}.
 
 \begin{corollary}[Sustained growth needs scale, and the scale is enormous]\label{cor:growthscale}
-Let $a_0\to\dots\to a_L$ be a squarefree orbit segment with every member at most $X$ and geometric
-growth rate at least $g>1$. Then
-\[ \log_2X\ \ge\ \sqrt{\,n(2g)\,\log_2 g\,},\qquad n(c)=\min\{n:T_n\ge c\}. \]
+Let $a_0\to\dots\to a_L$, $L\ge1$, be a squarefree orbit segment with every member at most $X$ and geometric
+growth rate $(a_L/a_0)^{1/L}$ at least $g>1$, and put $c_L=L/\lceil L/2\rceil$. Then
+\[ \log_2X\ \ge\ \sqrt{\,n(c_Lg)\,\log_2 g\,},\qquad n(c)=\min\{n:T_n\ge c\}; \]
+for even $L$, $c_L=2$ and the bound reads $\log_2X\ge\sqrt{n(2g)\log_2g}$.
+$0$ \texttt{sorry} \textup{(\texttt{Erdos307.KCycle.growthscale\_gen}, \texttt{growthscale\_even};
+\texttt{lean/Erdos307/KCycle.lean})}.
 \end{corollary}
 \begin{proof}
-Proposition~\ref{prop:growth} gives $\sum_{p\in U}1/p\ge2g$, so $|U|\ge n(2g)$. Every member is at
+Proposition~\ref{prop:growth} gives $\sum_{p\in U}1/p\ge c_Lg$, so $|U|\ge n(c_Lg)$. Every member is at
 most $X$, so $\omega(a_i)\le\log_2X$ and $|U|\le\sum_{i<L}\omega(a_i)\le L\log_2X$; growth at rate
 $g$ from $a_0\ge2$ gives $a_L\ge g^{L}$, so $L\le\log_gX=\log_2X/\log_2g$. Combining,
-$(\log_2X)^2/\log_2g\ge n(2g)$.
+$(\log_2X)^2/\log_2g\ge n(c_Lg)$.
 \end{proof}
+
+For odd $L$ the constant is $c_L=2L/(L+1)<2$, and with $n(2g)$ in place of $n(c_Lg)$ the bound is false: at $L=1$,
+$a_0=210\to a_1=247=13\cdot19$ has $g=247/210$, $\log_2X=7.95$ and $\sqrt{n(2g)\log_2g}=10.33$ \textup{(}versions up to
+$1.78.1$ printed the bound with $n(2g)$ for every $L$\textup{)}. If the ratio is at least $g$ at \emph{every} step and $L\ge2$,
+the even--$L$ bound applies to the prefix of length $2\lfloor L/2\rfloor$, whose support lies in $U$; the
+statements below are for even $L$ or for this stepwise rate.
 
 The threshold is explosive \textup{(\texttt{code/growth\_bound.gp})}:
 \[
@@ -1607,7 +1635,7 @@ correlation is available.
 The range matters, and the statement is about averages. Every $a\le4\times10^8$ with $\sigma(a)>1$
 is even, so the measurement never sees an $a$ that omits the small primes. Such $a$ exist, since the
 prime reciprocals diverge, and for them $a'$ is free to absorb $2$, $3$ and $5$ and is not mass-poor
-at all: Theorem~\ref{thm:lyapfalse} exhibits one with $\sigma(a')=\tfrac{31}{30}$. Proposition~\ref{prop:anticorr}
+at all: Theorem~\ref{thm:lyapfalse} exhibits one with $\sigma(a')>\tfrac{31}{30}$. Proposition~\ref{prop:anticorr}
 bounds an expectation on a range, and nothing here bounds a supremum off it.
 
 \subsection*{A Lyapunov candidate for the negative direction}
@@ -1792,7 +1820,7 @@ There is no real $\lambda$ for which $(\ast)$ holds at every squarefree $n$ with
 Two witnesses suffice. Let
 \[ n_0=\!\!\!\prod_{\substack{7\le p\le373\\ p\notin\{307,\,317,\,359\}}}\!\!\!p, \]
 a squarefree integer with $68$ prime factors and $142$ decimal digits. Then $n_0'=2\cdot3\cdot5\cdot C$
-with $C$ a prime of $141$ digits, so $n_0'$ is squarefree and $\sigma(n_0')=\tfrac{31}{30}$ exactly,
+with $C$ a prime of $141$ digits, so $n_0'$ is squarefree and $\sigma(n_0')=\tfrac{31}{30}+\tfrac1C>\tfrac{31}{30}$ \textup{(}printed as $\tfrac{31}{30}$ exactly up to version 1.78.1\textup{)},
 while $\sigma(n_0)=1.0059067\ldots$. Since $\sigma(n_0)>1$ and $\sigma(n_0')>\sigma(n_0)$,
 \[ \log\sigma(n_0)\;>\;0\;>\;\lambda\bigl(\sigma(n_0)-\sigma(n_0')\bigr)\qquad(\lambda>0), \]
 so $(\ast)$ fails at $n_0$ for every positive $\lambda$. At $n=30$, with $30'=31$ prime,
@@ -1868,17 +1896,22 @@ What survives is the location of the failure, and it is exactly where the barrie
 
 \begin{theorem}[$\rho<1$ below the barrier]\label{thm:rhobarrier}
 Let $n$ be squarefree with $n'$ squarefree and $\sigma(n)>1$. If $\sigma(n')\ge\sigma(n)$ then
-$n\,n'\ge\Pi_{59}>8.77\times10^{112}$. Consequently $\rho<1$ for every $n$ with
-$n\,n'<\Pi_{59}$, and since $\sigma(n)>1$ gives $n'>n$, for every $n<\sqrt{\Pi_{59}}$, that is for
-every $n<10^{56.5}$.
+$n\,n'\ge\Pi_{59}>8.77\times10^{112}$ and $n^2\ge\Pi_{59}/T_{59}$, so $n>2.09\times10^{56}$. Consequently
+$\rho<1$, that is $\sigma(n')<\sigma(n)$, for every $n$ with $n\,n'<\Pi_{59}$ and for every $n\le2.09\times10^{56}$.
 \end{theorem}
 \begin{proof}
 $\sigma(n')\ge\sigma(n)>1$ gives $\sigma(n)+\sigma(n')>2$. By Theorem~\ref{K-thm:structure} $n$ and
 $n'$ are coprime, and both are squarefree, so $\sigma(n\,n')=\sigma(n)+\sigma(n')>2$. A squarefree
 integer of mass at least $2$ has at least $59$ prime factors and is therefore at least $\Pi_{59}$,
 since $\sigma(\Pi_{58})=1.998740<2\le2.002350=\sigma(\Pi_{59})$; this is the mass estimate
-underlying Theorem~\ref{K-thm:barrier}. Finally $\sigma(n)>1$ gives $n'=n\sigma(n)>n$, so
-$n^2<n\,n'$.
+underlying Theorem~\ref{K-thm:barrier}. Finally $n'=n\sigma(n)$, so with $U$ the set of primes
+dividing $n\,n'$, $n^2=n\,n'/\sigma(n)\ge\prod U/T(U)\ge\Pi_{59}/T_{59}$, because
+$\sigma(n)\le\sigma(n\,n')=T(U)$ and by the minimisation in the proof of
+Theorem~\ref{K-thm:barrier}(b); hence $n\ge\sqrt{\Pi_{59}/T_{59}}=2.0929\ldots\times10^{56}$. (The
+inequality $n'>n$ bounds $n'$, not $n$, below by $\sqrt{\Pi_{59}}$; it does not give the threshold
+$n<\sqrt{\Pi_{59}}$, $n<10^{56.5}$, stated up to version 1.78.1.) $0$ \texttt{sorry}
+\textup{(\texttt{Erdos307.rhobarrier\_sharp}, \texttt{rho\_lt\_one\_of\_small},
+\texttt{lean/Erdos307/StructureRho.lean})}.
 \end{proof}
 
 The counting step is formalised. \texttt{Erdos307.card\_ge\_59\_of\_recipSum\_ge\_two} isolates the

@@ -86,6 +86,57 @@ import Erdos307.OneModFour
 import Erdos307.L61Root
 import Erdos307.L61Cores
 import Erdos307.ThreePrimes
+import Erdos307.L61Sides
+import Erdos307.GiantTable
+import Erdos307.Giant
+import Erdos307.FourTable
+import Erdos307.Four
+import Erdos307.SubsetForm
+import Erdos307.ParityFloor
+import Erdos307.L61RootBounds
+import Erdos307.L61EightSearch
+import Erdos307.L61Eight
+import Erdos307.Transport
+import Erdos307.DivisorTrick
+import Erdos307.Delta
+import Erdos307.CompositeA
+import Erdos307.Family
+import Erdos307.MassBound
+import Erdos307.Gap
+import Erdos307.CoLadder
+import Erdos307.L61SideLemmas
+import Erdos307.L61CF
+import Erdos307.Count59Run
+import Erdos307.Count59
+import Erdos307.L61PrimesRun
+import Erdos307.L61ZMax
+import Erdos307.L61SideCases
+import Erdos307.L61FiveRun
+import Erdos307.L61Five
+import Erdos307.BarrierSharp
+import Erdos307.KDetermined
+import Erdos307.EmptyTestSharp
+import Erdos307.MassLevels
+import Erdos307.SolutionCorollaries
+import Erdos307.InfZeroPrimes
+import Erdos307.StructureRho
+import Erdos307.SymbolLive
+import Erdos307.WindowCost
+import Erdos307.LyapCycles
+import Erdos307.Coprime60Full
+import Erdos307.Lvl60FactorFull
+import Erdos307.TailBoundFull
+import Erdos307.BarThreshold
+import Erdos307.BarThresholdTable
+import Erdos307.ThreeThirteen
+import Erdos307.CoLadderCompare
+import Erdos307.SectorBarrier
+import Erdos307.SecondBarrier
+import Erdos307.KCycle
+import Erdos307.SplitRung
+import Erdos307.SplitBalance
+import Erdos307.SplitExactFull
+import Erdos307.CoprimeSieve
 
 /-! # Axiom audit for the whole development
 
@@ -579,18 +630,16 @@ open Erdos307
 #print axioms Erdos307.enumA_complete
 #print axioms Erdos307.window_pool
 #print axioms Erdos307.tail_of_survivors
-#print axioms Erdos307.level60_empty_of_sectors
 #print axioms Erdos307.two_adic_class
 #print axioms Erdos307.tail_legendre
-#print axioms Erdos307.tail_of_survivors
 #print axioms Erdos307.same_side_delta_pos
 #print axioms Erdos307.l61nec_M
 #print axioms Erdos307.l61nec_Q
 #print axioms Erdos307.l61nec_L
 #print axioms Erdos307.l61nec_P
 #print axioms Erdos307.small_omission_height
-#print axioms Erdos307.cor_l61n163_of
-#print axioms Erdos307.l61n163_of
+#print axioms Erdos307.cor_l61n167_of
+#print axioms Erdos307.l61n167_of
 #print axioms Erdos307.one_mod_four
 #print axioms Erdos307.one_mod_four_solution
 #print axioms Erdos307.two_tail_mod4
@@ -613,3 +662,464 @@ open Erdos307
 #print axioms Erdos307.coreforcedr_window
 #print axioms Erdos307.mass_le_tbl
 #print axioms Erdos307.three_primes_209
+#print axioms Erdos307.l61_small_side
+#print axioms Erdos307.l61_no_side_six
+#print axioms Erdos307.l61_no_side_six'
+#print axioms Erdos307.l61_two_not_mem_even
+#print axioms Erdos307.local_law_eq
+#print axioms Erdos307.local_law_dvd
+#print axioms Erdos307.local_law_split
+#print axioms Erdos307.local_law_kill
+#print axioms Erdos307.local_law_kill_Q0
+#print axioms Erdos307.candB_of_prime
+#print axioms Erdos307.acc_values
+#print axioms Erdos307.mass_le_acc
+#print axioms Erdos307.giant_a2
+#print axioms Erdos307.giant_a3
+#print axioms Erdos307.giant_b
+#print axioms Erdos307.mass_le_tabA
+#print axioms Erdos307.chk_contra
+#print axioms Erdos307.pair_ok
+#print axioms Erdos307.tail_ok
+#print axioms Erdos307.big_ok
+#print axioms Erdos307.four_primes_66
+#print axioms Erdos307.subset_form_identity
+#print axioms Erdos307.subset_form
+#print axioms Erdos307.twoside_iff
+#print axioms Erdos307.twoside_iff_D
+#print axioms Erdos307.umass
+#print axioms Erdos307.parityfloor_even
+#print axioms Erdos307.l61root_s_bound
+#print axioms Erdos307.l61root_t_bound
+#print axioms Erdos307.l61cf_squares
+#print axioms Erdos307.l61cf_a_of_sol
+#print axioms Erdos307.dfs8_sound
+#print axioms Erdos307.dfs8_run
+#print axioms Erdos307.search8
+#print axioms Erdos307.factorial_card_le_prod
+#print axioms Erdos307.l61_eight_z_big
+#print axioms Erdos307.l61_eight_mass_A
+#print axioms Erdos307.le47_of_mass
+#print axioms Erdos307.eight_window
+#print axioms Erdos307.kill8_ok
+#print axioms Erdos307.listA8_split
+#print axioms Erdos307.l61_no_side_eight_of
+#print axioms Erdos307.transport_eq
+#print axioms Erdos307.transport_a
+#print axioms Erdos307.transport_thirty
+#print axioms Erdos307.transport_b
+#print axioms Erdos307.transport_b_chain
+#print axioms Erdos307.chain_42
+#print axioms Erdos307.mod72
+#print axioms Erdos307.mod72_giuga
+#print axioms Erdos307.mod72_ppn
+#print axioms Erdos307.divisor_a
+#print axioms Erdos307.divisor_b
+#print axioms Erdos307.divisor_c_imp
+#print axioms Erdos307.divisor_c_conv
+#print axioms Erdos307.divisor_c_coprime_iff
+#print axioms Erdos307.divisor_d_complete
+#print axioms Erdos307.divisor_d_recover
+#print axioms Erdos307.divisor_d_class
+#print axioms Erdos307.floor_contra
+#print axioms Erdos307.floor_odd
+#print axioms Erdos307.floor_3
+#print axioms Erdos307.floor_5
+#print axioms Erdos307.floor_35
+#print axioms Erdos307.floor_357
+#print axioms Erdos307.parityfloor_ten
+#print axioms Erdos307.parityfloor_28
+#print axioms Erdos307.prime_minus_line
+#print axioms Erdos307.umass_of_twoside
+#print axioms Erdos307.umass_lt
+#print axioms Erdos307.umass_symm
+#print axioms Erdos307.umass_strictMono
+#print axioms Erdos307.umass_ge_two
+#print axioms Erdos307.delta_rec
+#print axioms Erdos307.delta_child
+#print axioms Erdos307.delta_genealogy
+#print axioms Erdos307.genealogy_products
+#print axioms Erdos307.no_shared_parent
+#print axioms Erdos307.sibling_gap
+#print axioms Erdos307.delta_30p
+#print axioms Erdos307.delta_giuga_p
+#print axioms Erdos307.plus_gaps_infinite
+#print axioms Erdos307.census_tail
+#print axioms Erdos307.even_delta_odd
+#print axioms Erdos307.oddthr_floor
+#print axioms Erdos307.oddthr_attained
+#print axioms Erdos307.oddthr
+#print axioms Erdos307.compositea_deriv
+#print axioms Erdos307.compositea_iff
+#print axioms Erdos307.compositea
+#print axioms Erdos307.family_not_mem
+#print axioms Erdos307.family_pyth
+#print axioms Erdos307.family_form
+#print axioms Erdos307.family_rung
+#print axioms Erdos307.family_not_rung_zero
+#print axioms Erdos307.family_omega_odd
+#print axioms Erdos307.massbound_core
+#print axioms Erdos307.massbound
+#print axioms Erdos307.massbound_auto
+#print axioms Erdos307.card_le_58_of_lt_P59
+#print axioms Erdos307.massbound_auto_primorial
+#print axioms Erdos307.massbound_two_reading
+#print axioms Erdos307.sol_of_csum
+#print axioms Erdos307.dprod_coprime
+#print axioms Erdos307.gap_coprime
+#print axioms Erdos307.gap_lines
+#print axioms Erdos307.gap_converse
+#print axioms Erdos307.gap_iff
+#print axioms Erdos307.gap_parity_mixed
+#print axioms Erdos307.gap_parity_odd
+#print axioms Erdos307.gap_one_odd_member
+#print axioms Erdos307.gap_cross
+#print axioms Erdos307.mult_identity
+#print axioms Erdos307.mult_identity_sets
+#print axioms Erdos307.mult_pyth_iff
+#print axioms Erdos307.mult_k
+#print axioms Erdos307.mult_norm
+#print axioms Erdos307.mult_gcd
+#print axioms Erdos307.mult_unit_iff
+#print axioms Erdos307.mult_isometry_iff
+#print axioms Erdos307.coladder_RW
+#print axioms Erdos307.coladder_WL
+#print axioms Erdos307.coladder_inv
+#print axioms Erdos307.coladder_k_nonneg
+#print axioms Erdos307.coladder_mass
+#print axioms Erdos307.recip_union
+#print axioms Erdos307.primes_union
+#print axioms Erdos307.coladder_card
+#print axioms Erdos307.P59_gt
+#print axioms Erdos307.P59_le_of_card
+#print axioms Erdos307.coladder_k_pos
+#print axioms Erdos307.coladder_cycle
+#print axioms Erdos307.coladder_forms
+#print axioms Erdos307.halfplane_mass
+#print axioms Erdos307.halfplane_card
+#print axioms Erdos307.chain_iff
+#print axioms Erdos307.chain_of_ppn
+#print axioms Erdos307.halfplane_chain_6
+#print axioms Erdos307.halfplane_chain_42
+#print axioms Erdos307.halfplane_chain_47058
+#print axioms Erdos307.halfplane_chain_15590
+#print axioms Erdos307.l61_two_mem_odd
+#print axioms Erdos307.l61_side_size
+#print axioms Erdos307.l61_side_size_odd
+#print axioms Erdos307.z_ge_of
+#print axioms Erdos307.l61_Z5
+#print axioms Erdos307.l61_Z7
+#print axioms Erdos307.l61_Z9
+#print axioms Erdos307.l61_Z11
+#print axioms Erdos307.l61_Z8
+#print axioms Erdos307.l61_Z10
+#print axioms Erdos307.l61_Z12
+#print axioms Erdos307.T58_three
+#print axioms Erdos307.l61_two_large
+#print axioms Erdos307.crt_unique
+#print axioms Erdos307.l61_residue_dvd
+#print axioms Erdos307.l61_residue_test
+#print axioms Erdos307.l61cf_c_core
+#print axioms Erdos307.l61cf_c_u_le
+#print axioms Erdos307.l61cf_c_legendre
+#print axioms Erdos307.mass_eq_div
+#print axioms Erdos307.side_mass_le
+#print axioms Erdos307.l61cf_c_dichotomy
+#print axioms Erdos307.l61cf_c_of
+#print axioms Erdos307.thrM_eq_C59
+#print axioms Erdos307.wt_eq_C59
+#print axioms Erdos307.wsum_eq_C59
+#print axioms Erdos307.countA_eq_C59
+#print axioms Erdos307.pool99_eq_C59
+#print axioms Erdos307.countA_run
+#print axioms Erdos307.wsum_cons'
+#print axioms Erdos307.countA_eq
+#print axioms Erdos307.pool99_range
+#print axioms Erdos307.pool99_prime
+#print axioms Erdos307.pool99_facts
+#print axioms Erdos307.pool99_nodup
+#print axioms Erdos307.thrM_iff
+#print axioms Erdos307.pool_set
+#print axioms Erdos307.level59_ne_two
+#print axioms Erdos307.window_pool_sub
+#print axioms Erdos307.level59_iff
+#print axioms Erdos307.pool_set_inj
+#print axioms Erdos307.count59
+#print axioms Erdos307.C59.countA_run
+#print axioms Erdos307.P3000.plistCheck_true
+#print axioms Erdos307.P3000.smallCheck_true
+#print axioms Erdos307.P3000.t21Check_true
+#print axioms Erdos307.P3000.t20Check_true
+#print axioms Erdos307.prime_mem_plist3000
+#print axioms Erdos307.S167_card
+#print axioms Erdos307.T21s_card
+#print axioms Erdos307.T20s_card
+#print axioms Erdos307.S167l_sub
+#print axioms Erdos307.T21l_sub
+#print axioms Erdos307.T20l_sub
+#print axioms Erdos307.plist_small
+#print axioms Erdos307.plist_T21
+#print axioms Erdos307.plist_T20
+#print axioms Erdos307.mem_S167
+#print axioms Erdos307.S167_le
+#print axioms Erdos307.T21s_le
+#print axioms Erdos307.T20s_le
+#print axioms Erdos307.S167_prime
+#print axioms Erdos307.T21s_prime
+#print axioms Erdos307.T20s_sub
+#print axioms Erdos307.S167_T21s_disj
+#print axioms Erdos307.S167_T20s_disj
+#print axioms Erdos307.mass_S167_T21s
+#print axioms Erdos307.mass_S167_T20s
+#print axioms Erdos307.h_dec
+#print axioms Erdos307.h_inc
+#print axioms Erdos307.sum_le_of_swap
+#print axioms Erdos307.h3000_le
+#print axioms Erdos307.dprod_le_swap
+#print axioms Erdos307.l61_caseI_core
+#print axioms Erdos307.exp6_lt
+#print axioms Erdos307.exp3_lt
+#print axioms Erdos307.l61_zmax_noU
+#print axioms Erdos307.l61_zmax_uQ
+#print axioms Erdos307.side_cases
+#print axioms Erdos307.two_large_rest
+#print axioms Erdos307.caseI_split
+#print axioms Erdos307.l61_mass_A_gt
+#print axioms Erdos307.l61_no_side_of
+#print axioms Erdos307.l61_no_side_seven_of
+#print axioms Erdos307.l61_no_side_nine_of
+#print axioms Erdos307.l61_no_side_ten_of
+#print axioms Erdos307.l61_no_side_twelve_of
+#print axioms Erdos307.eleven_cases
+#print axioms Erdos307.l61_no_side_eleven_of
+#print axioms Erdos307.F5.check5_true
+#print axioms Erdos307.lprod_eq
+#print axioms Erdos307.foldr_add_eq_sum
+#print axioms Erdos307.dprod_toFinset
+#print axioms Erdos307.csum_toFinset
+#print axioms Erdos307.S167l_nodup
+#print axioms Erdos307.S167_sub_l
+#print axioms Erdos307.q0_nodup
+#print axioms Erdos307.DT21_eq
+#print axioms Erdos307.DT20_eq
+#print axioms Erdos307.plist_eq
+#print axioms Erdos307.inv_le_of_le
+#print axioms Erdos307.prune5
+#print axioms Erdos307.sidePartI_five
+#print axioms Erdos307.l61_no_side_five_of
+#print axioms Erdos307.hmono_gen
+#print axioms Erdos307.min_side_sq_gen
+#print axioms Erdos307.dprod_ge_first
+#print axioms Erdos307.hmono59s
+#print axioms Erdos307.erdos307_barrier_sharp
+#print axioms Erdos307.sum_first60
+#print axioms Erdos307.prod_first60
+#print axioms Erdos307.hmono60s
+#print axioms Erdos307.erdos307_close59_sharp
+#print axioms Erdos307.k_confined
+#print axioms Erdos307.odd_of_prime_ne_two_set
+#print axioms Erdos307.kdetermined_full
+#print axioms Erdos307.P59_gt79
+#print axioms Erdos307.dprod_ge_P59_of_mass
+#print axioms Erdos307.emptytest_mass
+#print axioms Erdos307.emptytest_sharp
+#print axioms Erdos307.emptytest_support
+#print axioms Erdos307.emptytest_no_small
+#print axioms Erdos307.splitdisc_forward
+#print axioms Erdos307.splitdisc_backward
+#print axioms Erdos307.splitdisc_minus_obstruction
+#print axioms Erdos307.splitdisc_minus_no_small
+#print axioms Erdos307.splitdisc_char_two
+#print axioms Erdos307.divrelax_sharp
+#print axioms Erdos307.band_general
+#print axioms Erdos307.band_mass_strict
+#print axioms Erdos307.band_small
+#print axioms Erdos307.T58_lt
+#print axioms Erdos307.band59_num
+#print axioms Erdos307.band59
+#print axioms Erdos307.band_large
+#print axioms Erdos307.band_unbounded
+#print axioms Erdos307.massladder
+#print axioms Erdos307.massladder59
+#print axioms Erdos307.massladder_hyp
+#print axioms Erdos307.recipR_le_TR
+#print axioms Erdos307.levelstructure
+#print axioms Erdos307.levelstructure_strict
+#print axioms Erdos307.TR0
+#print axioms Erdos307.TR1
+#print axioms Erdos307.TR2
+#print axioms Erdos307.levelstructure_counter_forced
+#print axioms Erdos307.levelstructure_counter_max
+#print axioms Erdos307.Sol.swap
+#print axioms Erdos307.ad_deriv
+#print axioms Erdos307.ua_refuted_by_solution
+#print axioms Erdos307.ua_no_solution
+#print axioms Erdos307.qr_solution
+#print axioms Erdos307.maxbound_identity
+#print axioms Erdos307.maxbound_real
+#print axioms Erdos307.maxbound
+#print axioms Erdos307.recip_family
+#print axioms Erdos307.twoside_family
+#print axioms Erdos307.ladder_finite
+#print axioms Erdos307.pr_pos
+#print axioms Erdos307.pr_anti
+#print axioms Erdos307.not_summable_pr
+#print axioms Erdos307.not_summable_even
+#print axioms Erdos307.not_summable_odd
+#print axioms Erdos307.blocks_unbounded
+#print axioms Erdos307.pr_small
+#print axioms Erdos307.infzero_primes
+#print axioms Erdos307.infzero_inf
+#print axioms Erdos307.infzero_attained_iff
+#print axioms Erdos307.structure_full
+#print axioms Erdos307.rhobarrier_sharp
+#print axioms Erdos307.rho_lt_one_of_small
+#print axioms Erdos307.csum_eq_mul_recip_mod
+#print axioms Erdos307.symbolfact_full
+#print axioms Erdos307.sum_first9
+#print axioms Erdos307.prod_first10
+#print axioms Erdos307.liveslot_full
+
+-- lean_work8 (2026-12-12)
+#print axioms Erdos307.recipR_cast
+#print axioms Erdos307.window_full
+#print axioms Erdos307.hmono_cost
+#print axioms Erdos307.cost_full
+#print axioms Erdos307.cost_counter
+#print axioms Erdos307.sig
+#print axioms Erdos307.halfDelta
+#print axioms Erdos307.deriv_eq_ad
+#print axioms Erdos307.disjoint_ad
+#print axioms Erdos307.sig_mul_ad
+#print axioms Erdos307.ad_eq_mul_sig
+#print axioms Erdos307.halflyap_full
+#print axioms Erdos307.lyapbarrier_cycles
+#print axioms Erdos307.lyapbarrier_two
+#print axioms Erdos307.minFac_injOn
+#print axioms Erdos307.csum_eq_general
+#print axioms Erdos307.prime_gt_277
+#print axioms Erdos307.T59_slack
+#print axioms Erdos307.T58_slack
+#print axioms Erdos307.coprime60_side
+#print axioms Erdos307.coprime60_full
+#print axioms Erdos307.sqrtSet
+#print axioms Erdos307.mem_sqrtSet
+#print axioms Erdos307.sqrtSet_card_mul_le
+#print axioms Erdos307.sqrt_eq_or_eq_neg
+#print axioms Erdos307.sqrtSet_card_prime_pow_le_two
+#print axioms Erdos307.sqrtSet_card_le
+#print axioms Erdos307.lvl60factor_full
+#print axioms Erdos307.tail_root_strictAnti
+#print axioms Erdos307.tail_tD
+#print axioms Erdos307.tailbound_full
+#print axioms Erdos307.tail59
+#print axioms Erdos307.count293
+#print axioms Erdos307.np62
+#print axioms Erdos307.np63
+#print axioms Erdos307.TR_cast
+#print axioms Erdos307.TR_mono
+#print axioms Erdos307.add_inv_strictMono
+#print axioms Erdos307.root_exists
+#print axioms Erdos307.root_bracket
+#print axioms Erdos307.barthreshold_full
+#print axioms Erdos307.TR59v
+#print axioms Erdos307.TR60v
+#print axioms Erdos307.TR61v
+#print axioms Erdos307.TR62v
+#print axioms Erdos307.TR63v
+#print axioms Erdos307.TR64v
+#print axioms Erdos307.barthreshold_table
+#print axioms Erdos307.RelaxOne
+#print axioms Erdos307.relax_iff
+#print axioms Erdos307.relax_coprime
+#print axioms Erdos307.threethirteen_primes
+#print axioms Erdos307.threethirteen_counter
+#print axioms Erdos307.relax_step
+#print axioms Erdos307.relax_one_infinite
+#print axioms Erdos307.coladder_ab
+#print axioms Erdos307.coladder_compare
+#print axioms Erdos307.np_step
+#print axioms Erdos307.np64
+#print axioms Erdos307.np65
+#print axioms Erdos307.np66
+#print axioms Erdos307.np67
+#print axioms Erdos307.np68
+#print axioms Erdos307.sum_first68
+#print axioms Erdos307.prod_first69
+#print axioms Erdos307.sectorbarrier_two
+#print axioms Erdos307.sectorbarrier_witnesses
+#print axioms Erdos307.second_barrier
+#print axioms Erdos307.KCycle.succ_mod_eq
+#print axioms Erdos307.KCycle.cycle_indep_card
+#print axioms Erdos307.KCycle.path_indep_card
+#print axioms Erdos307.KCycle.mass_eq
+#print axioms Erdos307.KCycle.coprime_deriv
+#print axioms Erdos307.KCycle.not_mem_both
+#print axioms Erdos307.KCycle.prod_ratio
+#print axioms Erdos307.KCycle.cycSupp_prime
+#print axioms Erdos307.KCycle.sum_sig_le
+#print axioms Erdos307.KCycle.SqfCycle.add_k
+#print axioms Erdos307.KCycle.SqfCycle.mod
+#print axioms Erdos307.KCycle.SqfCycle.sqf_all
+#print axioms Erdos307.KCycle.kuniform_mass
+#print axioms Erdos307.KCycle.TR_mono
+#print axioms Erdos307.KCycle.ck_ge_two
+#print axioms Erdos307.KCycle.kuniform_full
+#print axioms Erdos307.KCycle.sweepperiod
+#print axioms Erdos307.KCycle.infinite_primes_ge
+#print axioms Erdos307.KCycle.nth_le_orderEmb'
+#print axioms Erdos307.KCycle.prod_first_le'
+#print axioms Erdos307.KCycle.recip_first_le'
+#print axioms Erdos307.KCycle.twoparam
+#print axioms Erdos307.KCycle.growth_full
+#print axioms Erdos307.KCycle.two_pow_card_le
+#print axioms Erdos307.KCycle.growthscale_gen
+#print axioms Erdos307.KCycle.growthscale_even
+#print axioms Erdos307.SplitRung.candB_prime
+#print axioms Erdos307.SplitRung.mass_lt_five_halves
+#print axioms Erdos307.SplitRung.card_ge_1413
+#print axioms Erdos307.SplitRung.acc_11790
+#print axioms Erdos307.SplitRung.C1413_prime
+#print axioms Erdos307.SplitRung.acc_fst
+#print axioms Erdos307.SplitRung.acc_snd
+#print axioms Erdos307.SplitRung.C1413_acc
+#print axioms Erdos307.SplitRung.inv_ge_uD
+#print axioms Erdos307.SplitRung.mass_C1413
+#print axioms Erdos307.SplitRung.TR1412_lt
+#print axioms Erdos307.SplitRung.TR1413_gt
+#print axioms Erdos307.SplitRung.TR_mono
+#print axioms Erdos307.SplitRung.one_side
+#print axioms Erdos307.SplitRung.Sol.nonempty_left
+#print axioms Erdos307.SplitRung.split_full
+#print axioms Erdos307.SplitRung.add_inv_lt
+#print axioms Erdos307.SplitRung.add_inv_le
+#print axioms Erdos307.SplitRung.tn_gt_iff
+#print axioms Erdos307.SplitRung.third_rung
+#print axioms Erdos307.SplitRung.csum_le_card_mul
+#print axioms Erdos307.SplitRung.card_le_dprod
+#print axioms Erdos307.SplitRung.pyth_left_nonempty
+#print axioms Erdos307.SplitRung.rungcount_full
+#print axioms Erdos307.SplitBalance.recip_nonneg
+#print axioms Erdos307.SplitBalance.recip_lt_of_ssubset
+#print axioms Erdos307.SplitBalance.sol_pos
+#print axioms Erdos307.SplitBalance.splitbalance_product
+#print axioms Erdos307.SplitBalance.outside_window
+#print axioms Erdos307.SplitBalance.splitbalance_full
+#print axioms Erdos307.SplitBalance.splitbalance_midpoint
+#print axioms Erdos307.SplitExactFull.prime_not_dvd_dprod
+#print axioms Erdos307.SplitExactFull.dprod_pos'
+#print axioms Erdos307.SplitExactFull.splitexact_iff
+#print axioms Erdos307.SplitExactFull.dvd_N_of_T
+#print axioms Erdos307.SplitExactFull.dvd_N_of_compl
+#print axioms Erdos307.SplitExactFull.splitexact_local
+#print axioms Erdos307.SplitExactFull.splitexact_div
+#print axioms Erdos307.SplitExactFull.splitexact_parity
+#print axioms Erdos307.CoprimeSieve.numer_coprime
+#print axioms Erdos307.CoprimeSieve.prod_pos'
+#print axioms Erdos307.CoprimeSieve.recip_eq
+#print axioms Erdos307.CoprimeSieve.prod_eq_of_mul_one
+#print axioms Erdos307.CoprimeSieve.factorization_eq
+#print axioms Erdos307.CoprimeSieve.sum_le_ymax
+#print axioms Erdos307.CoprimeSieve.coprimesieve_full
+#print axioms Erdos307.CoprimeSieve.beta_mod
+#print axioms Erdos307.CoprimeSieve.coprimesieve_counter

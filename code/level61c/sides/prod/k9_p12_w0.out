@@ -1,0 +1,133 @@
+START k9p12 w=0/2 fam=49961 segs=199844 stablist=112146 t=0.2s
+DONE k9p12 shard=0/128 leaves=188492794 kept=13468580 noinv=8425532 frac_surv=0 uq=203676 winII=22725 subII=246 survivors=0 hash=bf232d33c074d554 t=5.7s
+DONE k9p12 shard=2/128 leaves=287707 kept=8112 noinv=5274 frac_surv=0 uq=0 winII=0 subII=0 survivors=0 hash=94fd70ef7974188e t=0.0s
+DONE k9p12 shard=4/128 leaves=398117283 kept=49131311 noinv=30326263 frac_surv=0 uq=1462052 winII=171232 subII=5208 survivors=0 hash=ae04e2c98d1d69fa t=15.4s
+DONE k9p12 shard=6/128 leaves=206908630 kept=16214853 noinv=10196771 frac_surv=0 uq=324196 winII=28176 subII=874 survivors=0 hash=16f5b6c7fc865a14 t=6.3s
+DONE k9p12 shard=8/128 leaves=365618 kept=11901 noinv=7675 frac_surv=0 uq=0 winII=0 subII=0 survivors=0 hash=0a401ee717e16726 t=0.0s
+FAMCNT k9p12 shard=10 fam=25000 n=1
+FAMCNT k9p12 shard=10 fam=35000 n=1
+FAMCNT k9p12 shard=10 fam=45000 n=1
+FAMCNT k9p12 shard=10 fam=47500 n=1
+DONE k9p12 shard=10/128 leaves=410191874 kept=51233079 noinv=31473163 frac_surv=0 uq=1539448 winII=171844 subII=5450 survivors=0 hash=6913c6d91b826318 t=15.3s
+FAMCNT k9p12 shard=12 fam=30000 n=1
+DONE k9p12 shard=12/128 leaves=38573745 kept=5557698 noinv=3526175 frac_surv=0 uq=304442 winII=10078 subII=2495 survivors=0 hash=53af5b4dfd01b6b2 t=2.7s
+DONE k9p12 shard=14/128 leaves=61074726 kept=1497626 noinv=885585 frac_surv=0 uq=33 winII=0 subII=0 survivors=0 hash=9b1761eab12abd8e t=1.6s
+DONE k9p12 shard=16/128 leaves=44652734 kept=1702699 noinv=1071802 frac_surv=0 uq=20945 winII=0 subII=0 survivors=0 hash=782410d497949358 t=1.5s
+FAMCNT k9p12 shard=18 fam=5000 n=1
+FAMCNT k9p12 shard=18 fam=15000 n=1
+FAMCNT k9p12 shard=18 fam=17500 n=2
+FAMCNT k9p12 shard=18 fam=30000 n=1
+DONE k9p12 shard=18/128 leaves=95572615 kept=16861507 noinv=11186299 frac_surv=0 uq=987499 winII=59911 subII=8451 survivors=0 hash=27a5ce2b8d2766a8 t=4.0s
+DONE k9p12 shard=20/128 leaves=58488411 kept=1332587 noinv=788490 frac_surv=0 uq=1309 winII=0 subII=0 survivors=0 hash=452b3119b56362f2 t=1.2s
+DONE k9p12 shard=22/128 leaves=49054080 kept=2015571 noinv=1267998 frac_surv=0 uq=26541 winII=0 subII=0 survivors=0 hash=6bf43d8fcc8772ce t=1.1s
+DONE k9p12 shard=24/128 leaves=1681600 kept=31459 noinv=20167 frac_surv=0 uq=0 winII=0 subII=0 survivors=0 hash=a9e83be397b9455c t=0.1s
+FAMCNT k9p12 shard=26 fam=15000 n=1
+FAMCNT k9p12 shard=26 fam=20000 n=2
+FAMCNT k9p12 shard=26 fam=30000 n=1
+FAMCNT k9p12 shard=26 fam=35000 n=1
+FAMCNT k9p12 shard=26 fam=42500 n=1
+DONE k9p12 shard=26/128 leaves=359857438 kept=53119370 noinv=33227832 frac_surv=0 uq=2541156 winII=221080 subII=19909 survivors=0 hash=cc08373990fe85f0 t=11.6s
+FAMCNT k9p12 shard=28 fam=0 n=1
+DONE k9p12 shard=28/128 leaves=150947324 kept=11515079 noinv=7300703 frac_surv=0 uq=425024 winII=4762 subII=1707 survivors=0 hash=8e12223c5c7a11e0 t=4.4s
+DONE k9p12 shard=30/128 leaves=7908563 kept=971224 noinv=623601 frac_surv=0 uq=34698 winII=34 subII=27 survivors=0 hash=0454b66dfd638122 t=0.6s
+FAMCNT k9p12 shard=32 fam=10000 n=1
+FAMCNT k9p12 shard=32 fam=20000 n=1
+FAMCNT k9p12 shard=32 fam=40000 n=1
+FAMCNT k9p12 shard=32 fam=45000 n=1
+FAMCNT k9p12 shard=32 fam=47500 n=1
+DONE k9p12 shard=32/128 leaves=671635428 kept=88958184 noinv=55188594 frac_surv=0 uq=3505257 winII=371468 subII=21889 survivors=0 hash=d0c32549bbb6d042 t=24.6s
+FAMCNT k9p12 shard=34 fam=15000 n=1
+FAMCNT k9p12 shard=34 fam=27500 n=1
+DONE k9p12 shard=34/128 leaves=177618747 kept=15234883 noinv=9648391 frac_surv=0 uq=613910 winII=13048 subII=3475 survivors=0 hash=4300cf779b0f1b5a t=5.7s
+DONE k9p12 shard=36/128 leaves=16228548 kept=2242360 noinv=1427073 frac_surv=0 uq=97794 winII=330 subII=189 survivors=0 hash=d7ced14e60da0b04 t=0.6s
+FAMCNT k9p12 shard=38 fam=25000 n=1
+FAMCNT k9p12 shard=38 fam=37500 n=1
+FAMCNT k9p12 shard=38 fam=45000 n=1
+FAMCNT k9p12 shard=38 fam=47500 n=1
+DONE k9p12 shard=38/128 leaves=702595894 kept=100387849 noinv=62314117 frac_surv=0 uq=3657368 winII=403326 subII=17550 survivors=0 hash=8de62d0615af6708 t=28.5s
+FAMCNT k9p12 shard=40 fam=5000 n=1
+FAMCNT k9p12 shard=40 fam=27500 n=1
+FAMCNT k9p12 shard=40 fam=32500 n=1
+FAMCNT k9p12 shard=40 fam=45000 n=1
+DONE k9p12 shard=40/128 leaves=213533370 kept=23445690 noinv=14812819 frac_surv=0 uq=1141567 winII=51060 subII=8925 survivors=0 hash=862c2cb2f7df1794 t=9.2s
+DONE k9p12 shard=42/128 leaves=463567510 kept=63374008 noinv=38887243 frac_surv=0 uq=1961604 winII=141030 subII=5282 survivors=0 hash=c4c1bdbd00f4d962 t=20.7s
+FAMCNT k9p12 shard=44 fam=20000 n=1
+FAMCNT k9p12 shard=44 fam=25000 n=1
+FAMCNT k9p12 shard=44 fam=35000 n=1
+FAMCNT k9p12 shard=44 fam=40000 n=1
+DONE k9p12 shard=44/128 leaves=784049660 kept=107607469 noinv=66429503 frac_surv=0 uq=3569697 winII=361951 subII=13223 survivors=0 hash=f1bbdc0dc77c4ae4 t=42.8s
+FAMCNT k9p12 shard=46 fam=5000 n=1
+FAMCNT k9p12 shard=46 fam=12500 n=1
+FAMCNT k9p12 shard=46 fam=15000 n=1
+FAMCNT k9p12 shard=46 fam=20000 n=1
+FAMCNT k9p12 shard=46 fam=25000 n=1
+FAMCNT k9p12 shard=46 fam=47500 n=1
+DONE k9p12 shard=46/128 leaves=208835126 kept=35967309 noinv=22555200 frac_surv=0 uq=1912094 winII=126643 subII=15497 survivors=0 hash=bec3059fb2499116 t=13.4s
+FAMCNT k9p12 shard=48 fam=17500 n=1
+FAMCNT k9p12 shard=48 fam=22500 n=2
+FAMCNT k9p12 shard=48 fam=27500 n=1
+DONE k9p12 shard=48/128 leaves=480578138 kept=60740410 noinv=37257363 frac_surv=0 uq=1740358 winII=114677 subII=3920 survivors=0 hash=bcdf98259c366c42 t=22.3s
+FAMCNT k9p12 shard=50 fam=0 n=1
+DONE k9p12 shard=50/128 leaves=287062613 kept=27981468 noinv=17407945 frac_surv=0 uq=657285 winII=68124 subII=1394 survivors=0 hash=a77944afdd38d40e t=13.6s
+DONE k9p12 shard=52/128 leaves=3184922 kept=204969 noinv=132525 frac_surv=0 uq=218 winII=0 subII=0 survivors=0 hash=09dfc28a4d6a60f2 t=0.2s
+FAMCNT k9p12 shard=54 fam=7500 n=1
+DONE k9p12 shard=54/128 leaves=486539709 kept=59830684 noinv=36523211 frac_surv=0 uq=1632328 winII=85191 subII=2953 survivors=0 hash=d0c896e0c4f797fa t=26.0s
+DONE k9p12 shard=56/128 leaves=59836541 kept=6570622 noinv=4179740 frac_surv=0 uq=228712 winII=478 subII=232 survivors=0 hash=f1e8d69577d9175a t=2.5s
+DONE k9p12 shard=58/128 leaves=55431111 kept=1281431 noinv=765225 frac_surv=0 uq=926 winII=0 subII=0 survivors=0 hash=8d3fd399d087fcf4 t=1.5s
+DONE k9p12 shard=60/128 leaves=537883864 kept=62930756 noinv=38578021 frac_surv=0 uq=1627350 winII=63693 subII=2276 survivors=0 hash=a37e14056d67b47e t=20.8s
+FAMCNT k9p12 shard=62 fam=2500 n=1
+DONE k9p12 shard=62/128 leaves=77290591 kept=8866120 noinv=5648686 frac_surv=0 uq=331220 winII=1604 subII=739 survivors=0 hash=d5a0ab7b3c084e28 t=3.9s
+DONE k9p12 shard=64/128 leaves=52548250 kept=1306579 noinv=787409 frac_surv=0 uq=3717 winII=1 subII=1 survivors=0 hash=97df0678d4e755ee t=1.6s
+DONE k9p12 shard=66/128 leaves=95709154 kept=5983943 noinv=3781729 frac_surv=0 uq=123486 winII=77 subII=42 survivors=0 hash=2be0e5e366394fb4 t=3.5s
+DONE k9p12 shard=68/128 leaves=6874632 kept=180285 noinv=115949 frac_surv=0 uq=2 winII=0 subII=0 survivors=0 hash=72934f0129d64fbe t=0.4s
+DONE k9p12 shard=70/128 leaves=45552274 kept=884906 noinv=519693 frac_surv=0 uq=0 winII=0 subII=0 survivors=0 hash=9d8d63b62a9134c4 t=1.3s
+DONE k9p12 shard=72/128 leaves=173070979 kept=10445929 noinv=6577136 frac_surv=0 uq=182531 winII=3565 subII=63 survivors=0 hash=a43c3fa65a6dcdb0 t=5.5s
+DONE k9p12 shard=74/128 leaves=3110379 kept=56212 noinv=35723 frac_surv=0 uq=407 winII=0 subII=0 survivors=0 hash=b42271fd5dad48bc t=0.3s
+DONE k9p12 shard=76/128 leaves=40051741 kept=754389 noinv=442632 frac_surv=0 uq=0 winII=0 subII=0 survivors=0 hash=010113bb41fbe558 t=1.3s
+DONE k9p12 shard=78/128 leaves=186670497 kept=11968012 noinv=7549371 frac_surv=0 uq=225195 winII=4755 subII=173 survivors=0 hash=5f699c7340a0d05e t=7.1s
+DONE k9p12 shard=80/128 leaves=4788185 kept=155095 noinv=98662 frac_surv=0 uq=5459 winII=26 subII=21 survivors=0 hash=f8e45e27f95f8772 t=0.6s
+DONE k9p12 shard=82/128 leaves=290716159 kept=31883429 noinv=19712099 frac_surv=0 uq=816514 winII=112299 subII=2585 survivors=0 hash=00c44e35288ec302 t=12.1s
+DONE k9p12 shard=84/128 leaves=127065238 kept=6084044 noinv=3800641 frac_surv=0 uq=47531 winII=5821 subII=8 survivors=0 hash=7d10d5d1d9832504 t=3.9s
+DONE k9p12 shard=86/128 leaves=404672969 kept=42162129 noinv=25484789 frac_surv=0 uq=826807 winII=8274 subII=844 survivors=0 hash=9b36c21efc0af620 t=12.2s
+FAMCNT k9p12 shard=88 fam=2500 n=1
+FAMCNT k9p12 shard=88 fam=10000 n=1
+FAMCNT k9p12 shard=88 fam=12500 n=1
+FAMCNT k9p12 shard=88 fam=32500 n=1
+FAMCNT k9p12 shard=88 fam=42500 n=1
+DONE k9p12 shard=88/128 leaves=473798088 kept=58700072 noinv=36615473 frac_surv=0 uq=2105650 winII=173393 subII=12129 survivors=0 hash=b9bc3efffe615b30 t=24.6s
+DONE k9p12 shard=90/128 leaves=3764656 kept=175085 noinv=113255 frac_surv=0 uq=0 winII=0 subII=0 survivors=0 hash=ab353982ba46ba28 t=0.2s
+DONE k9p12 shard=92/128 leaves=309238513 kept=25130962 noinv=15161631 frac_surv=0 uq=308923 winII=365 subII=26 survivors=0 hash=915dfa67006ffc48 t=10.5s
+FAMCNT k9p12 shard=94 fam=10000 n=1
+FAMCNT k9p12 shard=94 fam=30000 n=1
+FAMCNT k9p12 shard=94 fam=42500 n=1
+DONE k9p12 shard=94/128 leaves=509371070 kept=66070885 noinv=41134747 frac_surv=0 uq=2504077 winII=216022 subII=15702 survivors=0 hash=29e9e5acadfeeb0a t=22.1s
+DONE k9p12 shard=96/128 leaves=41492896 kept=5361367 noinv=3423787 frac_surv=0 uq=233678 winII=1786 subII=781 survivors=0 hash=e82c74f6ea1cfd0a t=2.7s
+DONE k9p12 shard=98/128 leaves=261340387 kept=14007999 noinv=8371768 frac_surv=0 uq=72520 winII=4 subII=1 survivors=0 hash=a517bec5601705b2 t=7.7s
+FAMCNT k9p12 shard=100 fam=30000 n=2
+FAMCNT k9p12 shard=100 fam=32500 n=1
+FAMCNT k9p12 shard=100 fam=40000 n=1
+FAMCNT k9p12 shard=100 fam=45000 n=1
+FAMCNT k9p12 shard=100 fam=47500 n=1
+DONE k9p12 shard=100/128 leaves=288462447 kept=47046085 noinv=29428784 frac_surv=0 uq=2370483 winII=185868 subII=19126 survivors=0 hash=154a99ac9d75109e t=13.4s
+FAMCNT k9p12 shard=102 fam=0 n=1
+DONE k9p12 shard=102/128 leaves=49120458 kept=7306738 noinv=4632140 frac_surv=0 uq=364795 winII=5763 subII=1933 survivors=0 hash=da0e2cbe54415cc4 t=2.1s
+DONE k9p12 shard=104/128 leaves=204523278 kept=8470442 noinv=5082808 frac_surv=0 uq=38470 winII=54 subII=46 survivors=0 hash=107037443c61fc14 t=5.0s
+FAMCNT k9p12 shard=106 fam=12500 n=1
+FAMCNT k9p12 shard=106 fam=25000 n=1
+DONE k9p12 shard=106/128 leaves=394319658 kept=64749489 noinv=40321359 frac_surv=0 uq=3058618 winII=283522 subII=21609 survivors=0 hash=f715c271c05ceb3e t=12.1s
+FAMCNT k9p12 shard=108 fam=10000 n=1
+FAMCNT k9p12 shard=108 fam=17500 n=2
+DONE k9p12 shard=108/128 leaves=116146789 kept=15612912 noinv=9853965 frac_surv=0 uq=817890 winII=28373 subII=6010 survivors=0 hash=2a5e431046170a1c t=3.4s
+DONE k9p12 shard=110/128 leaves=168323299 kept=15152586 noinv=9558403 frac_surv=0 uq=514241 winII=5299 subII=1622 survivors=0 hash=4125d4f23921d572 t=5.0s
+DONE k9p12 shard=112/128 leaves=28720704 kept=939290 noinv=601915 frac_surv=0 uq=6141 winII=0 subII=0 survivors=0 hash=ecd0c31c878ef6ce t=0.7s
+DONE k9p12 shard=114/128 leaves=13443999 kept=169000 noinv=99638 frac_surv=0 uq=0 winII=0 subII=0 survivors=0 hash=44bf010ed0d219c4 t=0.4s
+FAMCNT k9p12 shard=116 fam=37500 n=1
+DONE k9p12 shard=116/128 leaves=292211874 kept=26947681 noinv=16927428 frac_surv=0 uq=790541 winII=26677 subII=2828 survivors=0 hash=76bdbbcb55de801a t=6.9s
+DONE k9p12 shard=118/128 leaves=36660210 kept=1205030 noinv=771221 frac_surv=0 uq=12160 winII=1 subII=1 survivors=0 hash=90da814e324434f4 t=0.9s
+DONE k9p12 shard=120/128 leaves=9518476 kept=115346 noinv=69001 frac_surv=0 uq=0 winII=0 subII=0 survivors=0 hash=bc5bcb0e025272dc t=0.3s
+DONE k9p12 shard=122/128 leaves=320846995 kept=31911706 noinv=20040916 frac_surv=0 uq=1021562 winII=41332 subII=4869 survivors=0 hash=0b2fbd90aaa8418a t=8.7s
+DONE k9p12 shard=124/128 leaves=30444215 kept=892319 noinv=571785 frac_surv=0 uq=17074 winII=4 subII=4 survivors=0 hash=1b92dc3b5c668d90 t=0.9s
+FAMCNT k9p12 shard=126 fam=15000 n=1
+FAMCNT k9p12 shard=126 fam=35000 n=1
+DONE k9p12 shard=126/128 leaves=365661874 kept=46665618 noinv=28706831 frac_surv=0 uq=1385369 winII=168942 subII=4994 survivors=0 hash=67013fc1d1941600 t=10.9s
+END k9p12 w=0/2 t=496.5s

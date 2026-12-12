@@ -1,0 +1,5 @@
+BENCH u1=1000000 fam#0 S-2=0.000e0 C1(ii): nint=2 cand=4884258 work=82136223 surv=0 t=11.298s | C2(iii): nint=2 cand=983987 casc=0 work=33246582 t=0.744s
+BENCH u1=1000000 fam#1 S-2=0.000e0 C1(ii): nint=2 cand=17709689 work=81751162 surv=0 t=36.469s | C2(iii): nint=2 cand=3252217 casc=0 work=32797117 t=0.779s
+BENCH u1=1000000 fam#2 S-2=0.000e0 C1(ii): nint=2 cand=7118893 work=81847613 surv=0 t=19.455s | C2(iii): nint=2 cand=1405012 casc=0 work=33075983 t=0.868s
+MEMGUARD peak_kb=209008 killed=0 rc=0 cmd=cf1/target/release/cf1 listbench ../cfbound/fam_alive.txt 3 1000000
+BENCH u1=100000 fam#0 S-2=0.000e0 C1(ii): nint=2 cand=46604928 work=82171071 surv=0 t=94.431s | C2(iii): nint=2 cand=9399631 casc=0 work=33263724 t=1.176s

@@ -1,0 +1,1 @@
+CVAL families=335 candidates=5814201 cascade_pass=0 int_iii_integral=0 sampled_residue_checks=27555 (all residues equal)

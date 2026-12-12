@@ -1,0 +1,13 @@
+LBENCH s2=2.274e-3 fam=1 C1: nint=2 cand=4639755 work=82136019 narrow=0 kill0=0 garner_big=4639755 pass=0 exact=0 dpos=0 C2: cand=936058 work=33246476 casc=0 surv=0 h=b737894622b3b850 t=4.42s
+LBENCH s2=4.381e-4 fam=1 C1: nint=2 cand=10569699 work=81758856 narrow=0 kill0=0 garner_big=10569699 pass=0 exact=0 dpos=0 C2: cand=2018305 work=32928158 casc=0 surv=0 h=0ef25bdd236ce0b8 t=7.74s
+LBENCH s2=2.228e-4 fam=1 C1: nint=2 cand=15154301 work=81756088 narrow=0 kill0=0 garner_big=15154301 pass=0 exact=0 dpos=0 C2: cand=2803629 work=32823153 casc=0 surv=0 h=e7d6f73830778632 t=9.56s
+LBENCH s2=9.194e-5 fam=1 C1: nint=2 cand=24019029 work=81724171 narrow=0 kill0=0 garner_big=24019029 pass=0 exact=0 dpos=0 C2: cand=4347837 work=32734808 casc=0 surv=0 h=e5fd974ccf4dd61e t=13.90s
+LBENCH s2=1.492e-3 fam=1 C1: nint=2 cand=5666030 work=81956462 narrow=0 kill0=0 garner_big=5666030 pass=0 exact=0 dpos=0 C2: cand=1127293 work=33138562 casc=0 surv=0 h=64bdb9803a0beb47 t=5.94s
+LBENCH s2=4.324e-4 fam=1 C1: nint=2 cand=10648728 work=81781030 narrow=0 kill0=0 garner_big=10648728 pass=0 exact=0 dpos=0 C2: cand=2033940 work=32933273 casc=0 surv=0 h=427a85994349d203 t=8.08s
+LBENCH s2=2.199e-4 fam=1 C1: nint=2 cand=15261902 work=81733228 narrow=0 kill0=0 garner_big=15261902 pass=0 exact=0 dpos=0 C2: cand=2820086 work=32813799 casc=0 surv=0 h=f281a430d40402ca t=11.06s
+LBENCH s2=9.013e-5 fam=1 C1: nint=2 cand=24265610 work=81745830 narrow=0 kill0=0 garner_big=24265610 pass=0 exact=0 dpos=0 C2: cand=4388539 work=32740638 casc=0 surv=0 h=370a1c77b212acef t=17.04s
+LBENCH s2=1.334e-3 fam=1 C1: nint=2 cand=5977475 work=81946369 narrow=0 kill0=0 garner_big=5977475 pass=0 exact=0 dpos=0 C2: cand=1186205 work=33129337 casc=0 surv=0 h=c354b2875e44e058 t=5.95s
+LBENCH s2=4.274e-4 fam=1 C1: nint=2 cand=10707094 work=81717382 narrow=0 kill0=0 garner_big=10707094 pass=0 exact=0 dpos=0 C2: cand=2043693 work=32907914 casc=0 surv=0 h=b65bed03bc2c39bc t=7.63s
+LBENCH s2=2.167e-4 fam=1 C1: nint=2 cand=15389291 work=81742119 narrow=0 kill0=0 garner_big=15389291 pass=0 exact=0 dpos=0 C2: cand=2839230 work=32814612 casc=0 surv=0 h=5e5daa3b8c040ab9 t=11.78s
+LBENCH s2=8.786e-5 fam=1 C1: nint=2 cand=24580926 work=81719091 narrow=0 kill0=0 garner_big=24580926 pass=0 exact=0 dpos=0 C2: cand=4445734 work=32731118 casc=0 surv=0 h=ca1d4ea7af2211ee t=15.07s
+LBENCH s2=1.235e-3 fam=1 C1: nint=2 cand=6212310 work=81864526 narrow=0 kill0=0 garner_big=6212310 pass=0 exact=0 dpos=0 C2: cand=1232116 work=33092002 casc=0 surv=0 h=2b07bc770a7ab275 t=6.07s

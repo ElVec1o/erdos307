@@ -1,0 +1,4 @@
+LXCHECK fam=0 regime=0 find: cand=243118 inwin=243118 h=5ea301721cc9ee96 | f64: cand=243133 inwin=243118 h=5ea301721cc9ee96 agree=true
+LXCHECK fam=0 regime=1 find: cand=48693 inwin=48693 h=711386213e94c619 | f64: cand=48694 inwin=48693 h=711386213e94c619 agree=true
+./memguard.sh: line 12: 25607 Killed: 9               nice -n 19 "$@"
+MEMGUARD peak_kb=1003504 killed=1 rc=137 cmd=./cf2_bin lxcheck 2 20000000

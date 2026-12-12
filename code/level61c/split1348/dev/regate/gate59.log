@@ -1,0 +1,2 @@
+GATE59 families 31441  q|W convergents 276375  hits p=q' 1087  integral splits 0  (cf steps 6906430, generic 157205, fallback 0) t=3.7s
+MEMGUARD peak_kb=2480 killed=0 rc=0 cmd=../../cf2_bin gate59 ../../../cfbound/fam_alive.txt
