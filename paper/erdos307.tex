@@ -29,7 +29,7 @@
        on products of prime--reciprocal sums}
 \author{Vico Bonfioli\thanks{\texttt{vicobonfioli@gmail.com}.
   See the acknowledgments for a candid note on the use of AI assistance in this work.}}
-\date{Version 1.78.2\quad 12 December 2026}
+\date{Version 1.78.3\quad 13 December 2026}
 
 \begin{document}
 \maketitle
@@ -74,7 +74,7 @@ Level~$61$ is not closed.
 We add a parity dichotomy (a hypothetical all--odd
 cycle would need $\ge 1412$ primes, a figure others have since raised to $1414$, and have $\min(\prod P,\prod Q)>10^{2519}$), a proof that longer
 cycles with squarefree members are harder ($k=3$ already forces $361{,}139$ primes), the facts that a member
-with two primes forces $|P\cup Q|\ge1414$ and one with three forces $|P\cup Q|\ge70$, and that when one
+with two primes forces $|P\cup Q|\ge1414$ (raised to $1418$ by a note of Wang, Proposition~\ref{prop:wangtwo}) and one with three forces $|P\cup Q|\ge70$, and that when one
 member is even the number of primes $\equiv1\pmod4$ in $P\cup Q$ is $\equiv2\pmod4$, and a function--field theorem:
 over $\mathbb{F}_q[t]$ the derivative has \emph{no} cycles, so the obstruction over $\mathbb{Z}$ is
 purely archimedean. A local congruence anatomy of the cycle equation, the Erd\H{o}s--Wintner fact
@@ -4595,7 +4595,7 @@ that range is $1$ \textup{(\texttt{code/two\_member\_scan.rs})}.
 \emph{The price of dropping the member $1$.} The reduction is exact and factoring--free, but it fixes the size. Since
 $\sum_B1/b=2-4/\beta$ and $B$ consists of odd pairwise coprime integers, the reciprocal sum must
 exceed $2$, and $\sum_{3\le p\le X}1/p$ first exceeds $2$ at the $1412$nd odd prime $p=11789$
-\textup{(}sum $2.0000206\ldots$\textup{)}. Hence $|A\cup B|\ge1414$, against $60$ for the prime
+\textup{(}sum $2.0000206\ldots$\textup{)}. Hence $|A\cup B|\ge1414$ (sharpened to $1418$ by Proposition~\ref{prop:wangtwo}), against $60$ for the prime
 problem: passing from $u=1$ to $u=2$ costs a factor of $23$ in the number of members, because the
 member $1$ was carrying a full unit of mass that must now be found among odd reciprocals.
 This is the exact price of the gap on the problem page, and it is why the Sylvester descent, which
@@ -4603,6 +4603,29 @@ produces the $u=1$ family for free, does not reach $u=2$: driving $e=2\prod B-D(
 $\beta+4$ by the recursion $e\mapsto be-\prod B$ failed over $399$ seeds, the smallest $e$ reached
 being $2.7\times10^{6}$, while the products outrun any bound long before $1412$ members
 \textup{(\texttt{code/two\_side\_descent.gp})}.
+
+\begin{proposition}[A two--member side forces $1416$ members on the other side \textup{(}Wang\textup{)}]\label{prop:wangtwo}
+Let $A=\{u,v\}$ with $1<u<v$ and let $B$ be a finite set of integers greater than one, each of $A$ and $B$ pairwise
+coprime, with $\sum_{a\in A}1/a\cdot\sum_{b\in B}1/b=1$. Then $|B|\ge1416$. If $|B|=1416$, then $u=2$ and at
+least three members of $B$ exceed $10^{200}$. In particular a solution of the prime problem in which one side has
+two primes has $|P\cup Q|\ge1418$, which replaces the bound $1414$ of Proposition~\ref{prop:giant}\textup{(a)}.
+\end{proposition}
+\begin{proof}[Proof \textup{(computer--assisted; due to Han Wang)}]
+This is the proposition of Wang \cite{Wang2026note}, which we include with his permission. It starts from the reduction above ($\beta=u+v$, $D(B)=uv$) and compares every
+partial sum of $B$ with the single rational number $\alpha=\sum_{i\le1412}1/p_i$ over the first $1412$ odd primes,
+whose reduced denominator $M=\prod_{i\le1412}p_i$ has $5041$ digits and whose continued fraction has $9786$ partial
+quotients, the largest being $48329$. This gives $|\alpha-a/D|>1/(50000D^{2})$ for every fraction $a/D\ne\alpha$.
+Assume $|B|\le1416$. The cases $u\ge3$ and $u=2$ with $\beta$ odd, the parity $|B|\equiv0\pmod2$, and the exclusion of
+small composite members come from the mass bounds $S_{1416}$ and $S_{1415}$. A case analysis on the number $j\le4$ of members
+above $6\cdot10^{6}$ and the number $h$ of omitted primes among the first $1412$ gives $H<10^{e}$ and $HX<10^{f}$
+for the product $H$ of the omitted primes and $X$ of the small members above $p_{1412}$; the last two members are then
+controlled by $q<10^{6}D^{2}$ and $M<10^{6}H^{2}D$, and in every case this contradicts $M>10^{5040}$ unless at
+least three members exceed $10^{200}$. The tightest case, $j=4$, gives $M<10^{5039}$.
+We rederived the argument by hand and re--ran every numerical claim independently in PARI/GP with exact arithmetic
+\textup{(\texttt{code/wang\_two\_member\_check.gp})}; a second reader, working only from the note, found no defect.
+The note was developed by its author with an AI system and, apart from these readings, has not been refereed.
+It is not formalised in Lean.
+\end{proof}
 
 
 \emph{Where the neighbouring literature stands, and what it supplies.} Three recent items bear on the problem without deciding it, and it is worth saying exactly what each
@@ -6478,7 +6501,8 @@ $f(y_0)-T_{n-1}$ exceeds $6\times10^{-5}$ in every case, so $T_{|U|-1}>f(y_0)-10
 $|U|-1\ge n$.
 \end{proof}
 
-This sharpens Proposition~\ref{prop:split} at $k=2$ and $k=3$. The point is that the identity
+This sharpens Proposition~\ref{prop:split} at $k=2$ and $k=3$. For $k=2$ the bound $1414$ has since been raised to $1418$ by Wang (Proposition~\ref{prop:wangtwo}).
+ The point is that the identity
 $A=B/\sigma(A)$ forces one prime of the smaller member to be enormous, so that its mass is that of
 $k-1$ primes and not of $k$.
 
@@ -9055,6 +9079,7 @@ function}, MathOverflow question 323194 (2019). \texttt{https://mathoverflow.net
 Erd\H{o}s and Graham}, arXiv:2504.08023 (April 2025).
 \bibitem{StretchedEG2026} \emph{A stretched--exponential bound for an Erd\H{o}s--Graham
 unit--fraction problem}, arXiv:2607.04157 (July 2026).
+\bibitem{Wang2026note} H.~Wang, \emph{Two--member sides in Erd\H{o}s problem \#307}, unpublished note, 13 December 2026 (communicated; included with the author's permission).
 \bibitem{PortFillings2026} \emph{Port fillings for primary pseudoperfect numbers}, arXiv:2605.21518
 (May 2026).
 \bibitem{Semiprime2026} \emph{Every natural number is a sum of distinct semiprime unit fractions},

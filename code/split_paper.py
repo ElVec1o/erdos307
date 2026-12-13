@@ -40,7 +40,7 @@ $\min(\prod P,\prod Q)>5.89\times10^{58}$, for both members and without hypothes
 that no solution has $|P\cup Q|=60$, is a computer--assisted proof given in the computational
 companion. This is the first valid unconditional bound of its kind; the only prior candidate rests on an invalid step, for
 which we give an explicit model. The bound of $59$ primes holds for cycles of every period whose members are
-squarefree, which two--cycle members are. A member with two primes forces $|P\cup Q|\ge1414$ and one
+squarefree, which two--cycle members are. A member with two primes forces $|P\cup Q|\ge1414$ (raised to $1418$ by a note of Wang) and one
 with three forces $|P\cup Q|\ge70$; when one member is even, the number of primes $\equiv1\pmod4$ in
 $P\cup Q$ is $\equiv2\pmod4$. A parity dichotomy
 shows that an all--odd cycle would need at least $1412$ primes.
@@ -54,7 +54,7 @@ closes the Th\=abit--Euler programme that is the classical technique for problem
 For the coprime relaxation recorded with the problem we show that the two--member solutions
 containing the element $1$ whose other side consists of primes are exactly the primary pseudoperfect
 numbers, so that case is equivalent to Erd\H{o}s Problem~\#313 (without the restriction to primes,
-Sylvester's sequence gives infinitely many); the $1$--free case needs $1414$ members and carries an obstruction \#313 does not.
+Sylvester's sequence gives infinitely many); the $1$--free case needs $1414$ members ($1418$ after a note of Wang) and carries an obstruction \#313 does not.
 
 Much of this is formalised in Lean~4. The main library, which contains the barrier as far as
 $|P\cup Q|\ge60$, uses only the three standard axioms and no evaluation outside the kernel. The step
