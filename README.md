@@ -1,6 +1,6 @@
 # On the equation n″ = n and Erdős Problem #307
 
-**Version 1.78.3 · 13 December 2026** · Erdős #307 is **open**; this repository holds the paper, its Lean formalization, and every program behind its numbers.
+**Version 1.78.4 · 17 December 2026** · Erdős #307 is **open**; this repository holds the paper, its Lean formalization, and every program behind its numbers.
 
 **Author:** Vico Bonfioli — <vicobonfioli@gmail.com>
 
@@ -172,6 +172,7 @@ the Ufnarovski–Åhlander / Kovič `n″ = n` literature in both directions.
   certificate archives of the branches 157, 163, 167 (104.2 MB) are release assets, with SHA-256 in the repository. A
   self-contained account of the level-61 results (height bound, branches 107 to 167, two tails on opposite sides):
   `paper/level61/level61.pdf`.
+- **Three primes on one side force 211** (v1.78.4; `prop:threeplus`, computer-assisted, not formalised): Han Wang's rational comparison, adapted to the target 6/5, shows that an even member 2·3·g forces `|B| >= 208`, so a member with exactly three primes forces `|P ∪ Q| >= 211` (before: 209, `prop:three`, which stays and is in Lean). Exact sums in `code/three_plus_check.gp`; read by an independent second reader, no defect found. The same method does not improve the bounds for four to seven primes (the reference product is too short).
 - **A two-member side forces 1418 primes** (v1.78.3; `prop:wangtwo`): if one side has two members, the other has at least 1416, so `|P ∪ Q| ≥ 1418` (before: 1414). The proof is H. Wang's note "Two-member sides in Erdős problem #307" (13 December 2026), included with his permission; we rederived it and re-ran every number in GP (`code/wang_two_member_check.gp`), and a second reader found no defect. Computer-assisted, not formalised, not refereed. At equality the side has u = 2 and at least three members exceed 10^200.
 - **The sizes of the two members at level 61** (v1.78.2; `lem:l61local`, `prop:l61sides`, `cor:l61sizes`): no solution
   with `|P ∪ Q| = 61` has a member with exactly k primes for 5 ≤ k ≤ 13. With our earlier bounds for two, three and four
@@ -265,7 +266,7 @@ LICENSE        licence for the repository
 
 paper/   erdos307-core.pdf       — the paper (36 pp; the results)
          erdos307-computational.pdf — the computational companion (51 pp; certificate, split sieve, pair sector)
-         erdos307-obstructions.pdf  — the obstructions companion (38 pp; places, potentials, two closures)
+         erdos307-obstructions.pdf  — the obstructions companion (39 pp; places, potentials, two closures)
          erdos307-analytic.pdf      — the analytic companion (48 pp; density theorem, square sieve)
          erdos307.tex            — the single source both are generated from
 lean/    Lean 4 (mathlib v4.30.0) formalization of the rigidity and barrier results (core: `lean/Erdos307`; tier V2: `lean/Erdos307/Computational`, `lean/QNative`)
@@ -287,8 +288,8 @@ data/certs/   independently checkable ECPP primality certificates: the immune fa
   `lake env lean Check.lean` prints the axiom dependencies of 964 declarations across 139 of the 140 modules (the 140th, `KillData`, is
   generated data with no theorems, imported only by the second tier); run 2026-12-12 — everything there depends only on `propext, Classical.choice, Quot.sound` (no `sorryAx`), with no
   exceptions: there is no `native_decide` in the main library (the separate second tier uses it).
-  Coverage (`lean/COVERAGE.md`): 137 of 181 labelled results are *named* by a Lean file; under the strict rule (Lean proves
-  what the paper states, no unproved hypothesis) 85 of 181 are fully formalised; the others are listed there with the missing piece.
+  Coverage (`lean/COVERAGE.md`): 137 of 182 labelled results are *named* by a Lean file; under the strict rule (Lean proves
+  what the paper states, no unproved hypothesis) 85 of 182 are fully formalised; the others are listed there with the missing piece.
 - **Code:** Rust (`rustc -O -o NAME NAME.rs`) for the heavy computations, PARI/GP (`gp -q -f NAME.gp`)
   for primality and class-group work, and a few legacy Python 3 scripts (`sympy`, `numpy`).
 ### Repository provenance

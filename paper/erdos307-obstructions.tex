@@ -30,7 +30,7 @@
 \title{Obstructions for Erd\H{o}s Problem~\#307:\\ places, potentials, and two closures on the existence route}
 \author{Vico Bonfioli\thanks{\texttt{vicobonfioli@gmail.com}.
   See the acknowledgments for a candid note on the use of AI assistance in this work.}}
-\date{Version 1.78.3\quad 13 December 2026}
+\date{Version 1.78.4\quad 17 December 2026}
 
 \externaldocument[K-]{erdos307-core}
 \externaldocument[A-]{erdos307-computational}
@@ -1172,6 +1172,42 @@ and the primes of $p+2$. For $p\ge13$ one has $x\le1/2+1/13$. For $p=3,5,7,11$ t
 $1/(x+\delta)$ is $205$, $262$, $1846$ and $479$; for $p\ge13$, avoiding only $2$, it is at least
 $207$ \textup{(}each by direct summation, with a margin exceeding $10^{-7}$\textup{)}. With $\omega(B)$
 even, $|U|=\omega(B)+3\ge209$.
+\end{proof}
+
+\begin{proposition}[Three primes force $211$; computer--assisted]\label{prop:threeplus}
+If one member of a two--cycle has exactly three primes, then $|U|\ge211$.
+\end{proposition}
+\begin{proof}
+The method is the rational comparison of Proposition~\ref{K-prop:wangtwo}, applied to the target $6/5$. In the proof
+of Proposition~\ref{prop:three} an odd member gives $|U|\ge686$, and for an even member $A=2pg$ the cases $p=5,7,11$ give
+$\omega(B)\ge262,1846,479$ and $p\ge13$ gives $\omega(B)\ge207$, hence $\omega(B)\ge208$ because $\omega(B)$ is even and $|U|\ge211$.
+It remains to show $\omega(B)\ge208$ for $p=3$.
+
+Let $A=6g$, so $B=A'=5g+6$ and $B'=A=6g$. The primes of $B$ avoid $2,3,5$ (because $B\equiv1\pmod5$, $B$ is odd and $3\nmid B$), and
+$B>10^{90}$ by Theorem~\ref{K-thm:barrier}. Write $s(X)=\sum_{p\in X}1/p$. Then
+\[ s(B)=\frac{B'}{B}=\frac{6g}{5g+6}=\frac65-\frac{36}{5B}. \]
+Let $q_1<q_2<\dots$ be the primes $\ge7$, $S_n=\sum_{i\le n}1/q_i$ and $R=\{q_1,\dots,q_{205}\}$, $M=\prod R$. Direct summation gives
+$S_{204}<\tfrac65-6.7\cdot10^{-4}$, $S_{205}>\tfrac65$, $q_{205}=1283$, $M>10^{536}$, and the continued fraction of $S_{205}$ has
+maximal partial quotient $1324$. As in the proof of Proposition~\ref{K-prop:wangtwo} this gives
+\begin{equation}\label{eq:cf205}
+\bigl|S_{205}-\tfrac aD\bigr|>\frac1{1326\,D^2}\qquad(a\in\mathbb Z,\ D\ge1,\ a/D\ne S_{205}).
+\end{equation}
+Suppose $k=\omega(B)\le207$. Put $L=\tfrac65-10^{-80}$, so $s(B)>L$, and $T=10^{6}$; call a prime of $B$ \emph{large} if it exceeds $T$, and let $j$ be their number.
+Since $s(B)<S_{k-j}+j/T$ and $S_{204}+3/T<L$, we get $j\le2$ (each further large prime removes a term of at least $1/q_{207}>1/T$) and then $S_{k-j}>L-2/T>S_{204}$, so $k-j\ge205$.
+Let $F=R\setminus B$, $h=|F|$, $H=\prod F$, and let $X$ be the product of the small primes of $B$ outside $R$; there are at most $2-j+h$ of them.
+If $h\ge r$ then $s(B)<S_{205-r}+S_{207-j+r}-S_{205}+j/T$, which is below $L$ for $r=19,14,6$ when $j=0,1,2$.
+Hence $h\le18,13,5$, so $H<1283^{h}$ and $HX<1283^{h}T^{\,2-j+h}$.
+
+Start with $R\setminus F$ and all primes of $B$ outside $R$ except the $j$ large ones, then add the $j$ large ones in increasing order, one at a time; at most two primes are then still missing, and the small ones are already in the product below. With $D=5H\,Y$, where $Y$ is the product
+of the primes of $B$ outside $R$ added so far, the current sum $s_*$ satisfies
+$\tfrac65-s_*=\tfrac aD-S_{205}$ with $a=D\bigl(\tfrac65+s(F)-s(E)\bigr)\in\mathbb Z$ ($E$ the added primes outside $R$), and $\tfrac65-s_*>0$. If the least prime $q$ not yet added exists, then
+$\tfrac65-s_*\le\tfrac{36}{5B}+\tfrac2q\le\tfrac{10}q$ because $B\ge q$, and \eqref{eq:cf205} gives $q<13260\,D^2$, so
+$D_{\rm new}=Dq<10^{5}D^{3}$. At the end $B=MY/H$ and $\tfrac65-s(B)=\tfrac{36H^2}{MD}$, so \eqref{eq:cf205} gives $M<10^{5}H^{2}D$.
+Starting from $D_0=5HX$ and applying the first inequality $j$ times, then the last, we find in the worst case over $h$
+\[ \log_{10}M<5+2h\log_{10}1283+g_j\le293.6,\ 466.2,\ 472.3\qquad(j=0,1,2),\]
+where $g_j$ is the exponent of $D$ after the $j$ steps. In every case $\log_{10}M<473$, against $\log_{10}M>536$. This contradiction shows $k\ge208$, and $|U|\ge211$.
+All numerical values are exact sums or logarithms with large margins
+\textup{(\texttt{code/three\_plus\_check.gp})}.
 \end{proof}
 
 \begin{proposition}[Four primes force $66$]\label{prop:four}
