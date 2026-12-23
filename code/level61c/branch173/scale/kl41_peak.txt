@@ -1,0 +1,6 @@
+== block 26
+DONE blocks [26, 27) of 99  KL 41 LCUT 2000000000000 cores 19822  slabs 8192 nL 4659675190 nQ 447347 win 3664743 pre 48806 exact 20739 FULL 0  cpu: tq 0.0 tl 35.4 tk 0.1  wall 39.8s
+== block 52
+DONE blocks [52, 53) of 99  KL 41 LCUT 2000000000000 cores 19822  slabs 8192 nL 4704366654 nQ 1240260856 win 15007268500 pre 91476579 exact 32028332 FULL 0  cpu: tq 6.9 tl 50.0 tk 58.3  wall 119.7s
+== block 78
+DONE blocks [78, 79) of 99  KL 41 LCUT 2000000000000 cores 19822  slabs 8189 nL 4627903963 nQ 68064 win 137661 pre 908 exact 184 FULL 0  cpu: tq 0.0 tl 30.6 tk 0.0  wall 34.7s

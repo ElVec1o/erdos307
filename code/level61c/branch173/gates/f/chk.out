@@ -1,0 +1,8 @@
+  ***   syntax error, unexpected end of file, expecting ',': 
+  ***   ...,7,11,13,17,19,23,29,31,37
+  ***                               ^-
+... skipping file 'chk.gp'
+
+real	0m0.124s
+user	0m0.064s
+sys	0m0.010s

@@ -1,0 +1,38 @@
+cores (h=173) loaded: 71   M1 = 892371480  words/class 1
+GROUP 0 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 0.0s
+GROUP 1 cores 4 cand 415687 p1 99802 p2 24206 surv 0 elapsed 0.0s
+GROUP 2 cores 1 cand 103639 p1 24817 p2 6064 surv 0 elapsed 0.0s
+GROUP 3 cores 2 cand 207226 p1 49637 p2 11924 surv 0 elapsed 0.0s
+GROUP 4 cores 4 cand 414539 p1 99506 p2 24121 surv 0 elapsed 0.1s
+GROUP 5 cores 1 cand 104034 p1 25133 p2 6097 surv 0 elapsed 0.1s
+GROUP 6 cores 2 cand 207650 p1 50068 p2 12113 surv 0 elapsed 0.1s
+GROUP 7 cores 3 cand 311562 p1 74789 p2 17988 surv 0 elapsed 0.1s
+GROUP 8 cores 2 cand 207414 p1 49614 p2 12098 surv 0 elapsed 0.1s
+GROUP 9 cores 4 cand 414497 p1 99115 p2 24060 surv 0 elapsed 0.1s
+GROUP 10 cores 3 cand 311415 p1 74961 p2 18278 surv 0 elapsed 0.2s
+GROUP 11 cores 3 cand 311431 p1 74655 p2 17899 surv 0 elapsed 0.2s
+GROUP 12 cores 1 cand 103764 p1 24949 p2 6120 surv 0 elapsed 0.2s
+GROUP 13 cores 1 cand 103636 p1 24933 p2 6033 surv 0 elapsed 0.2s
+GROUP 14 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 0.2s
+GROUP 15 cores 4 cand 414840 p1 99448 p2 23977 surv 0 elapsed 0.2s
+GROUP 16 cores 4 cand 415046 p1 99628 p2 23844 surv 0 elapsed 0.2s
+GROUP 17 cores 1 cand 104002 p1 24865 p2 6184 surv 0 elapsed 0.2s
+GROUP 18 cores 3 cand 311623 p1 74753 p2 18127 surv 0 elapsed 0.3s
+GROUP 19 cores 3 cand 311835 p1 74840 p2 18099 surv 0 elapsed 0.3s
+GROUP 20 cores 0 cand 0 p1 0 p2 0 surv 0 elapsed 0.3s
+GROUP 21 cores 2 cand 207745 p1 49804 p2 12084 surv 0 elapsed 0.3s
+GROUP 22 cores 4 cand 415477 p1 99383 p2 24026 surv 0 elapsed 0.3s
+GROUP 23 cores 1 cand 103730 p1 24860 p2 6040 surv 0 elapsed 0.3s
+GROUP 24 cores 1 cand 103985 p1 24981 p2 5916 surv 0 elapsed 0.3s
+GROUP 25 cores 2 cand 207818 p1 50033 p2 12043 surv 0 elapsed 0.3s
+GROUP 26 cores 4 cand 415281 p1 99729 p2 24181 surv 0 elapsed 0.4s
+GROUP 27 cores 2 cand 207696 p1 49710 p2 12052 surv 0 elapsed 0.4s
+GROUP 28 cores 1 cand 103913 p1 24938 p2 6000 surv 0 elapsed 0.4s
+GROUP 29 cores 1 cand 103762 p1 24906 p2 6005 surv 0 elapsed 0.4s
+GROUP 30 cores 2 cand 207319 p1 49371 p2 11724 surv 0 elapsed 0.4s
+GROUP 31 cores 5 cand 518914 p1 124356 p2 30215 surv 0 elapsed 0.5s
+DONE L 24000000000 cores 71 cand 7369480 p1 1767584 p2 427518 survivors 0 elapsed 0.5s (skip 0)
+
+real	0m0.467s
+user	0m0.444s
+sys	0m0.009s

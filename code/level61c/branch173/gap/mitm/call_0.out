@@ -1,0 +1,12 @@
+cores in file (h=173) 398  selected (contain first 41 of SEQ, excl 0) 398  sources 802 slots 12832 max slots/source 16  blocks 99  band_lo 3990189269850259456  build 3.6s
+BLOCK 1 slabs 1 nL 548288 nQ 1 win 0 pre 0 exact 0 full 0 hash 0000000000000000 tq 0.0 tl 0.0 tk 0.0 wall 0.0
+BLOCK 0 slabs 2 nL 1100466 nQ 2 win 1 pre 0 exact 0 full 0 hash 0000000000000000 tq 0.0 tl 0.0 tk 0.0 wall 0.1
+BLOCK 2 slabs 33 nL 18180215 nQ 33 win 61 pre 0 exact 0 full 0 hash 0000000000000000 tq 0.0 tl 0.5 tk 0.0 wall 0.5
+BLOCK 3 slabs 41 nL 22630195 nQ 41 win 62 pre 1 exact 0 full 0 hash 0000000000000000 tq 0.0 tl 0.5 tk 0.0 wall 0.6
+BLOCK 4 slabs 260 nL 143776839 nQ 264 win 449 pre 7 exact 1 full 0 hash 31ebaa97345dd3b2 tq 0.0 tl 3.1 tk 0.0 wall 3.7
+BLOCK 5 slabs 363 nL 201050308 nQ 371 win 667 pre 17 exact 4 full 0 hash 03e9157a823c0655 tq 0.0 tl 4.1 tk 0.0 wall 4.8
+BLOCK 6 slabs 1304 nL 723514519 nQ 1405 win 2400 pre 51 exact 17 full 0 hash 72ffe78dee72b803 tq 0.0 tl 14.4 tk 0.0 wall 18.1
+BLOCK 7 slabs 1950 nL 1083513487 nQ 2194 win 3924 pre 75 exact 19 full 0 hash 38763d7fb8dafcd4 tq 0.0 tl 19.1 tk 0.0 wall 23.9
+BLOCK 8 slabs 4143 nL 2305981042 nQ 5650 win 9998 pre 183 exact 46 full 0 hash 87abd87ba298a530 tq 0.0 tl 28.5 tk 0.0 wall 46.7
+BLOCK 9 slabs 5593 nL 3117628933 nQ 9276 win 16469 pre 294 exact 82 full 0 hash be347fbe3159085e tq 0.0 tl 31.5 tk 0.0 wall 55.5
+DONE blocks [0, 10) of 99  KL 41 LCUT 2000000000000 cores 398  slabs 13690 nL 7617924292 nQ 19237 win 34031 pre 628 exact 169 FULL 0  cpu: tq 0.2 tl 101.8 tk 0.0  wall 59.0s

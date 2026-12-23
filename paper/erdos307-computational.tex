@@ -30,7 +30,7 @@
 \title{The level--$60$ computation for Erd\H{o}s Problem~\#307:\\ a certificate, a split sieve, and the pair sector}
 \author{Vico Bonfioli\thanks{\texttt{vicobonfioli@gmail.com}.
   See the acknowledgments for a candid note on the use of AI assistance in this work.}}
-\date{Version 1.78.4\quad 17 December 2026}
+\date{Version 1.78.5\quad 23 December 2026}
 
 \externaldocument[K-]{erdos307-core}
 \externaldocument[B-]{erdos307-obstructions}
@@ -59,7 +59,7 @@ enumeration and a tail sieve, one for each of two ranges of the tail. It is comp
 only partly formalised: the split enumeration is not in Lean. A part of level~$61$ is excluded as well: no
 solution of that size has its \emph{core} (the primes on the side of its largest prime, that prime
 excepted, multiplied together) in either of two explicit families; this too is computer--assisted, is not formalised, and does not close level~$61$.
-By further computations of our own, every solution with $|P\cup Q|=61$ contains every prime up to $167$, and neither
+By further computations of our own, every solution with $|P\cup Q|=61$ contains every prime up to $173$, and neither
 of its members has exactly $k$ primes for $5\le k\le13$ (the case $k=6$ by hand), so each member has between $14$
 and $47$ primes.
 A heuristic model and a breeder form for
@@ -1534,11 +1534,11 @@ Phillips \cite{Phillips2026} state that an all--odd solution needs at least $141
 the $1412$ of Theorem~\ref{K-thm:parity}; we recomputed the linear system over $\mathbb F_2$ on which
 this rests and obtain the same contradiction at $1412$. Royce \cite{Royce2026} also states that at
 level $61$ every prime up to $139$ lies in $P\cup Q$, extending the bound $73$ of
-Lemma~\ref{lem:coreforced}. We have not run his programs. His statement came first; Subsection~\ref{sec:level61height} obtains the same statement later, by our own computation and without using his, and extends it to the primes up to $167$ (Corollary~\ref{cor:l61n167}).
+Lemma~\ref{lem:coreforced}. We have not run his programs. His statement came first; Subsection~\ref{sec:level61height} obtains the same statement later, by our own computation and without using his, and extends it to the primes up to $173$ (Corollary~\ref{cor:l61n173}).
 Proposition~\ref{prop:level61cores} uses none of these statements.
 \end{remark}
 
-\subsection{Level $61$: a height bound, every prime up to $167$, and the sizes of the two members}\label{sec:level61height}
+\subsection{Level $61$: a height bound, every prime up to $173$, and the sizes of the two members}\label{sec:level61height}
 
 This subsection adds computer--assisted statements about $|U|=61$. They are independent of
 Proposition~\ref{prop:level61cores}. None closes level $61$, and none of the computer--assisted ones is formalised.
@@ -1850,6 +1850,231 @@ the brute--force test and was corrected.
 implementation. The tests of Proposition~\ref{prop:l61n149} were not all repeated in each branch. There is no test
 on a true solution, because none is known.
 
+
+\begin{proposition}[The branch omitting $173$]\label{prop:l61n173}
+No solution with $|U|=61$ contains every prime below $173$ and omits $173$.
+\end{proposition}
+
+This branch differs from those of Proposition~\ref{prop:l61branches} in one respect: for the first time there are
+$59$--sets $W$ with $S(W)>2$, so that \emph{two} primes of $U$ are not bounded by mass, and $59$--sets with $2-S(W)$
+so small that the second largest prime of $U$ is not bounded by any convenient table. The proof therefore has a
+finite part, treated as before, and a two--tail part, which is new.
+
+\emph{Notation.} $U$ contains the $39$ primes up to $167$ and $22$ primes above $173$. Let $y=\max U$,
+$M=U\setminus\{y\}$ (the core, $60$ primes), $u=\max M$ and $W=M\setminus\{u\}$ ($59$ primes). As in
+Proposition~\ref{prop:l61n149}, $F(M)=M'$, $A=F(M)+2M$, $B=F(M)-2M$; $yA+M$ and $yB+M$ are squares by (Q), and
+$S(M)+1/y>2$ by (M). The two equations of (Q) are symmetric in the primes of $U$: for \emph{any} $q\in U$ and
+$M_q=U\setminus\{q\}$, $qA(M_q)+M_q$ and $qB(M_q)+M_q$ are squares. Hence, when $S(M_q)>2$, the witness criterion of
+step~(ii) of Proposition~\ref{prop:l61n149}, Lemma~\ref{lem:l61root}, the wheel and the meet--in--the--middle apply to
+the core $M_q$ with tail $q$, whether or not $q$ is the largest prime of $U$; none of the programs assumes that the
+tail exceeds the primes of the core, and the meet--in--the--middle derives the tail from the split and has no upper
+limit on it. For a set $X$ of primes, $D(X)=\prod_{p\in X}p$, $N(X)=D(X)S(X)$, and $n_1(X)$ is the number of primes
+of $X$ congruent to $1$ modulo $4$. $T^{*}=3\times10^{7}$.
+
+\begin{lemma}[Mass]\label{lem:l61mass173}
+Let $W$ consist of the $39$ primes up to $167$ and of $20$ primes above $173$. If $S(W)>2-1/6400-10^{-8}$, then every
+prime of $W$ is at most $293$. There are exactly ten such $W$: three with $S(W)>2$,
+\[ W_1=\{p\le281\}\setminus\{173\},\qquad W_2=\{p\le283\}\setminus\{173,281\},\qquad W_3=\{p\le283\}\setminus\{173,277\}, \]
+with $S(W)-2=1.2852\times10^{-4}$, $1.0337\times10^{-4}$, $5.198\times10^{-5}$, and seven with $S(W)<2$, for which
+$1/(2-S(W))$ is $58051$, $14573$, $10664$, $35785$, $6732.006$, $18057$, $7133$ (rounded down, except the fifth).
+\end{lemma}
+\begin{proof}
+The $39$ primes up to $167$ have reciprocal sum $1.911624\ldots$, and the $19$ smallest primes above $173$
+($179,\dots,277$) have reciprocal sum $0.0849457\ldots$; together $1.9965698\ldots$, which is below $1.996571$. Let $w$ be the largest prime of $W$.
+The other $19$ primes of $W$ above $173$ contribute at most $0.0849458$, so
+$1/w>2-1/6400-10^{-8}-1.996571>0.003272$, that is $w<305.7$, and $w\le293$. There are $22$ primes from $179$ to
+$293$, hence $231$ sets to examine; the list is the result of that finite check (exact rational arithmetic in PARI/GP;
+the same ten sets are the ten places where the enumeration of step~(i) below runs off its table at $6400$, and a
+separate enumeration with candidates up to $3\times10^{6}$ finds the same ten).
+\end{proof}
+
+\begin{lemma}[The law modulo $4$ for two tails]\label{lem:l61mod4tails}
+Let $U=W\cup\{u,y\}$ be a solution with $|U|=61$. Then $n_1(W)+e\equiv2\pmod4$, where $e$ is the number of
+the primes $u$, $y$ that are $1$ modulo $4$. So $n_1(W)\equiv3\pmod4$ is impossible; $n_1(W)\equiv2$ forces
+$u\equiv y\equiv3$; $n_1(W)\equiv0$ forces $u\equiv y\equiv1\pmod4$.
+\end{lemma}
+\begin{proof} Proposition~\ref{B-prop:onemodfour} gives $n_1(U)\equiv2\pmod4$ ($2\in U$ by (P), $|U|$ odd), and
+$n_1(U)=n_1(W)+e$ with $0\le e\le2$. \end{proof}
+Here $n_1(W_1)=27$ and $n_1(W_2)=n_1(W_3)=26$. Of the seven sets with $S(W)<2$, four have $n_1=27$ (those with
+$58051$, $14573$, $35785$, $7133$) and admit no completion at all; the sets with $10664$ and $18057$ have $n_1=26$
+(both tails $3$ modulo $4$), and the set with $6732.006$ has $n_1=28$ (both tails $1$ modulo $4$).
+
+\emph{Proof of Proposition~\ref{prop:l61n173} (computer--assisted).}
+\emph{The cases.} Every solution of the branch falls in one of the following rows.
+\[
+\begin{array}{l|l|l}
+ & \text{condition} & \text{disposed of by}\\\hline
+1 & S(M)\le2-10^{-8} & y<10^{8}:\ \text{Proposition~\ref{prop:l61height}}\\
+2 & 2-10^{-8}<S(M)<2 & 77\ \text{cores: wheel beyond } 1/(2-S(M)),\ \text{or Lemma~\ref{lem:l61mod4tails}}\\
+3 & S(M)>2,\ u\le6400 & 2{,}327{,}599\ \text{cores: steps (ii)--(iv)}\\
+4 & S(M)>2,\ u>6400,\ S(W)<2 & W \text{ one of seven sets: Lemma~\ref{lem:l61mod4tails}, or } 2{,}039 \text{ cores by (iii), (iv)}\\
+5 & S(W)>2,\ W=W_1 & \text{Lemma~\ref{lem:l61mod4tails}}\\
+6 & S(W)>2,\ W\in\{W_2,W_3\},\ \min(u,y)\le T^{*} & 574{,}824\ \text{cores } W\cup\{u\}:\ \text{sieve, then (ii$''$)--(iv)}\\
+7 & S(W)>2,\ W\in\{W_2,W_3\},\ u,y>T^{*} & \text{band scan over the splits of } W
+\end{array}
+\]
+The rows are exhaustive. If $S(M)>2$ and $u>6400$ then $S(W)>2-1/u>2-1/6400$, so $W$ is one of the ten sets of
+Lemma~\ref{lem:l61mass173} (rows 4 to 7). If $2-10^{-8}<S(M)<2$ and $u>6400$, then again $W$ is one of the ten, with
+$S(W)<2$ and $1/u\in(d-10^{-8},d)$, $d=2-S(W)$; the primes in these seven intervals are $58057$, $58061$, $58067$,
+$58073$ (first set), $35797$ (fourth) and $18059$ (sixth), six cores in all. In rows 6 and 7 the two primes of
+$U$ outside $W$ are both $3$ modulo $4$ and, by the symmetry noted above, either may be taken as the tail; row 6 takes
+the smaller as the $60$th prime of the core, so that cores $W\cup\{u\}$ with $u\le T^{*}$ and an arbitrary tail suffice.
+
+\emph{(i) Enumeration; rows 1 and 2.} The cores with $S(M)>2$ and all primes at most $B$ number $949{,}989$,
+$2{,}239{,}906$, $2{,}308{,}265$, $2{,}321{,}391$, $2{,}327{,}599$ for $B=400,800,1600,3200,6400$. Two programs agree on
+these five numbers (\texttt{nearh173\_count.rs}; \texttt{final/subcrit.rs}, fixed point $2^{120}$, candidates up to
+$3\times10^{6}$, no ambiguous case), and two further enumerations (fixed point $2^{100}$ and $2^{110}$) give lists at
+$B=6400$ identical to that of the first as sets. The cores with $2-10^{-8}<S(M)<2$ are $77$: the $71$ with $u\le6400$
+of the first program and the six above; the $2^{100}$ enumeration and \texttt{subcrit.rs}, both with candidates up to
+$3\times10^{6}$, find these $77$ and no other. The $71$ have $y<2.33\times10^{10}$ and
+the wheel run on them to $2.4\times10^{10}$ leaves no candidate. Of the six, five have $n_1(W)=27$ and are excluded by
+Lemma~\ref{lem:l61mod4tails}; the sixth, $W\cup\{18059\}$ with $1/(2-S(W))=18057.1\ldots$, has $2-S(M)=5.67\times10^{-9}$,
+$y<1.763\times10^{8}$, and the wheel to $2\times10^{8}$ leaves no candidate.
+
+\emph{(ii) Row 3: witnesses below $10^{6}$.} As in step~(ii) of Proposition~\ref{prop:l61n149}: the Jacobi symbol
+disposes of $1{,}383{,}996$ of the $2{,}327{,}599$ cores and a prime factor of $AB$ below $10^{6}$ of a further
+$555{,}158$; $388{,}445$ are left. The list of the cores left was obtained by two routes, with identical results:
+\texttt{wit\_deep.gp} (PARI/GP, \texttt{kronecker} and \texttt{factor}) and \texttt{final/wit2.rs} (Rust, its own
+$576$--bit integers, a subtractive binary Jacobi symbol, residues of $A$ and $B$ from half--limbs, the symbol
+$(M\mid w)$ both by a binary algorithm and by Euler's criterion). The second route confirms every one of the
+$1{,}939{,}154$ exclusions, excludes none of the $388{,}445$ cores left, and reproduces in each of the $39$ chunks the
+number of exclusions of each kind and the largest witness used.
+The batch gcd (ii$'$) was not run in this branch.
+
+\emph{(ii$''$) Root search} (Lemma~\ref{lem:l61root}) closes $70{,}088$ of the $388{,}445$ cores of row 3, leaving
+$318{,}357$, and $114{,}908$ of the $574{,}824$ cores of row 6 ($59{,}635$ from $A$, $55{,}273$ from $B$), leaving
+$459{,}916$; no candidate gives two squares. All $45$ certificate chunks ($963{,}269$ cores) pass the separate check
+\texttt{rs\_verify.gp} ($0$ problems). The large prime cofactors are proved prime by PARI/GP's \texttt{isprime} only:
+unlike the branches $127$ to $167$, this branch has no explicit primality certificates.
+
+\emph{(iii), (iv) Small and large tails.} On the cores left, the wheel to $y\le2\times10^{12}$
+(\texttt{wheel173.rs}) leaves no candidate, and the meet--in--the--middle for $y>2\times10^{12}$ finishes every block
+with no pair satisfying all conditions: $107+99$ blocks for row 3 (\texttt{mitm\_fast} of the branch $167$,
+$39$ common primes), $99+101+48$ blocks for row 6 (\texttt{mitm173.rs}, $41$ common primes).
+
+\emph{Row 4.} For the two sets with $n_1(W)=26$ the cores $W\cup\{u\}$ with $u\equiv3\pmod4$ and $S>2$ (that is
+$u<1/(2-S(W))$) number $1{,}641$; for the set with $n_1(W)=28$ the cores with $u\equiv1\pmod4$, $179\le u<6732.006$ and
+$S>2$ number $398$. (Those with $u\le6400$ are also cores of row 3.) Wheel to $2\times10^{12}$: no candidate;
+meet--in--the--middle: $100$ and $99$ blocks, no pair. An independent enumeration confirms that every core required
+with $u>6400$ ($233+624$ and $18$) is in these lists.
+
+\emph{Row 6: the sieve on $u$.} Let $W\in\{W_2,W_3\}$, $D=D(W)$, $A_\pm=F(D)\pm2D$ (both positive, as $S(W)>2$).
+For the core $M=Du$ one has $F(M)\pm2M=uA_\pm+D$. A prime $w\le10^{8}$, $w\nmid D$, is a witness for $u$ when
+$w\mid uA_\pm+D$ for one of the signs and $(M\mid w)=-1$; then the core has no tail, by step~(ii). Of the
+$929{,}047$ primes $u\equiv3\pmod4$, $179\le u\le T^{*}$, $u\notin W$, the sieve leaves $287{,}493$ for $W_2$ and
+$287{,}331$ for $W_3$ (up to $10^{8}$: $891{,}884$ and $891{,}421$ of $2{,}880{,}918$). Two programs give the same
+survivor lists up to $10^{8}$, with no difference (\texttt{sieve/usieve.rs}: prefix products modulo $w$, class of $u$
+by Euclid's algorithm, the symbol as $(-A_\pm\mid w)$; \texttt{final/usieve2.rs}: exact $A_\pm$, $D$ reduced modulo
+$w$, Fermat inverse, the symbol as $(Du\mid w)$ by Euler's criterion). For each of the $641{,}554+641{,}716$ excluded
+$u\le T^{*}$ the second program re--derives the witness from the definition ($M$ and $F(M)$ modulo $w$ from the $60$
+primes, $w\mid F(M)\pm2M$, $(M\mid w)=-1$ by a binary Jacobi algorithm, $w$ prime by trial division): all pass.
+The $574{,}824$ cores left go through (ii$''$), (iii), (iv) above.
+
+\emph{Row 7: the band scan.} Let $W\in\{W_2,W_3\}$, $S=S(W)$, and let $r_1<r_2$ be the roots of $x^{2}-Sx+1$.
+A solution $U=W\cup\{u,y\}=P\cup Q$ induces a split $W=Z\cup Z'$ ($Z=P\cap W$). Write $D=D(Z)$, $N=N(Z)$,
+$D'=D(Z')$, $N'=N(Z')$, $a=S(Z)$, $b=S(Z')$, $\Delta=DD'-NN'$, $\varepsilon=1-ab=\Delta/(DD')=(a-r_1)(a-r_2)$.
+By rigidity (Theorem~\ref{K-thm:rigidity}), $N(P)=D(Q)$ and $N(Q)=D(P)$.
+
+\emph{Opposite sides} ($P=Z\cup\{u\}$, $Q=Z'\cup\{y\}$). The two equations $Nu+D=D'y$, $N'y+D'=Du$ give
+\begin{equation}\label{eq:l61opp}
+ u\Delta=N'D+D'^{2},\qquad y\Delta=ND'+D^{2},
+\end{equation}
+so $\Delta>0$, and $(a+1/u)(b+1/y)=1$ gives $\varepsilon=a/y+b/u+1/(uy)<(S+1/T^{*})/T^{*}$.
+
+\emph{Same side} ($P=Z\cup\{u,y\}$, $Q=Z'$; or the mirror with $Z$, $Z'$ exchanged). $N(Q)=D(P)$ reads $N'=Duy$, and
+$N(P)=D(Q)$ reads $Nuy+D(u+y)=D'$; so
+\begin{equation}\label{eq:l61same}
+ D\mid N',\qquad uy=N'/D,\qquad u+y=\Delta/D^{2},
+\end{equation}
+and $\varepsilon=b\tau$ with $\tau=1/u+1/y<2/T^{*}$, where $b$ is a root of $x^{2}-(S+\tau)x+1$. Hence
+$\varepsilon<(2/T^{*})\,r_2(S+2/T^{*})$, where $r_2(s)$ is the larger root of $x^{2}-sx+1$.
+
+\emph{The window.} With $c(S)=2r_2(S+2/T^{*})$ one has $c(W_2)=2.0204448\ldots$, $c(W_3)=2.0144813\ldots$, and
+$S+1/T^{*}<2.00011$. So in every case $0<\varepsilon<2.0206/T^{*}$. Since $\varepsilon>0$, the member of the split with
+the smaller sum, call it $Z$ again, has $x=S(Z)<r_1$, and $\varepsilon=(r_1-x)(r_2-x)<2.0206/T^{*}$ confines $x$ to
+an interval $(x_{\rm lo},r_1)$ of length about $3.3\times10^{-6}$ ($W_2$), $4.7\times10^{-6}$ ($W_3$). The scan lists
+every $Z\subset W$ whose sum, computed in fixed point $2^{-100}$ with each $1/p$ rounded down, lies in
+$[\lfloor2^{100}x_{\rm lo}\rfloor,\lfloor2^{100}r_1\rfloor]$. A computed sum is at most $59$ units below the true one;
+at the lower end this is absorbed by the margin between $2.0206$ and $c(S)$ (more than $10^{-10}$ in $x$, against
+$59\cdot2^{-100}$); at the upper end see ``edge'' below. For each listed $Z$ three tests are due: opposite sides,
+same side with the tails joined to $Z$ (A), same side with the tails joined to $Z'$ (B). 
+
+\emph{Filters.} Before the exact tests the scan discards a listed $Z$ for a given test when one of the following
+necessary conditions fails. Each is a consequence of the equations above.
+
+\emph{(F1) Two--adic conditions.} Write $t(X)$ for the sum of the primes of $X$. Let $O$ be the member of $\{P,Q\}$
+not containing $2$, and $2k$ the product of the other. By Proposition~\ref{C-prop:mod8}(a), $|O|$ is even (the
+derivative of $D(O)$ is even); the other member then has an odd number of primes, $k$ has an even number, $t(k)$ is
+even, and Proposition~\ref{C-prop:mod8}(c) gives $t(O)\equiv2k\,D(O)\equiv2+4t(k)\equiv2\pmod8$. Applied to each
+placement of the tails, with $u\equiv y\equiv3\pmod4$:
+\[
+\begin{array}{l|l|l}
+\text{test} & 2\in Z & 2\notin Z\\\hline
+\text{opposite} & |Z|\text{ even},\ t(Z)\equiv t(W)-2+y\pmod4 & |Z|\text{ odd},\ t(Z)\equiv2-u\pmod4\\
+\text{same side A} & |Z|\text{ odd},\ t(Z)\equiv t(W)-2\pmod8 & |Z|\text{ even},\ t(Z)\equiv2-(u+y)\pmod4\\
+\text{same side B} & |Z|\text{ odd},\ t(Z)\equiv t(W)-2+(u+y)\pmod4 & |Z|\text{ even},\ t(Z)\equiv2\pmod8
+\end{array}
+\]
+(only the residues of the tails modulo $4$ are known, whence modulus $4$ in four of the six entries).
+
+\emph{(F2) Residues at the primes of $W$, opposite sides.} For every $p\in W$, $p\nmid\Delta$: if $p\in Z$ then
+$p\mid D$, $p\nmid D'$, and the right side of the first equation of \eqref{eq:l61opp} is $\equiv D'^{2}\not\equiv0$;
+if $p\in Z'$ use the second. Now for $p\in Z$, $\Delta\equiv-NN'$ and $N\equiv D/p\not\equiv0$, so $p\mid\Delta$ if
+and only if $S(Z')\equiv0\pmod p$; for $p\in Z'$, if and only if $S(Z\,)\equiv0\pmod p$ (reciprocals taken modulo $p$).
+The scan computes, for the $16$ odd primes $p\le59$, $r'_p=\sum_{z\in Z,\,z\ne p}z^{-1}-[p\in Z]\,T_p\bmod p$ with
+$T_p=\sum_{z\in W,\,z\ne p}z^{-1}$, which is $-S(Z')$ or $S(Z)$ modulo $p$ in the two cases, and drops the opposite test
+when some $r'_p=0$.
+
+\emph{(F3) Residues, same side.} By \eqref{eq:l61same}, in test A every $p\in Z$ divides $N'=D'S(Z')$, that is
+$r'_p=0$; in test B every $p\in Z'$ has $r'_p=0$. The scan drops test A (B) unless $r'_p=0$ at each of the $16$ primes
+lying in $Z$ (in $Z'$). Moreover the roots of $t^{2}-(\Delta/D^{2})t+N'/D$ are real only if
+$\rho\varepsilon^{2}\ge4b$, $\rho=D'/D$ (mirror: $\varepsilon^{2}\ge4a\rho$); the scan skips the same--side tests when
+$\ln\rho$ is outside the range this allows for the largest $\varepsilon$ of the window, with a margin.
+
+\emph{Exact tests.} For a $Z$ passing the filters the program forms $\min(u,y)$ from \eqref{eq:l61opp} (or the smaller
+root in the same--side case) in floating point, with an error bound \texttt{tol}. If $\texttt{tol}\ge1/4$ the split
+is written out; all $479{,}159$ such lines ($449{,}375$ opposite, $15{,}560$ A, $14{,}224$ B) were then tested in
+exact integers in PARI/GP ($\Delta\mid N'D+D'^{2}$; or $D\mid N'$, $D^{2}\mid\Delta$ and a square discriminant, and
+the mirror): none passes. Otherwise the integer nearest to the floating value, if within \texttt{tol}, is tested
+exactly modulo $2^{61}-1$ against \eqref{eq:l61opp}; none passes. The scan ran as $128$ jobs ($64$ for each of $W_2$,
+$W_3$) with \texttt{bandscan8.rs}.
+
+\emph{Edge.} A split with $\lfloor2^{100}r_1\rfloor/2^{100}<S(Z)<r_1$ would have $\varepsilon<1.6\times10^{-32}$ and
+lies at the rounding edge of the window; its computed sum lies within $60$ units below $\lfloor2^{100}r_1\rfloor$.
+A second run over that fixed--point interval, with all filters off, lists no split at all ($0$ window entries in
+$128$ jobs), and an independent meet--in--the--middle
+(\texttt{band/edge1/mitm.rs}, scale $2^{110}$, split $15\,|\,22\,|\,22$) finds none either
+($7.47\times10^{10}$ and $7.52\times10^{10}$ pairs examined for $W_2$, $W_3$). \qed
+
+\emph{What is computer--assisted, and the limits.}
+The whole proof is computer--assisted and none of it is formalised. Proved on paper:
+Lemmas~\ref{lem:l61mass173} and~\ref{lem:l61mod4tails} (the first up to a finite exact check), the exhaustiveness of the
+rows, the window, and the necessity of (F1) to (F3). Computed: everything else. The following limits remain, beyond
+those of Proposition~\ref{prop:l61branches}, whose items (a), (b), (d), (e) apply here as well.
+\begin{itemize}
+\item[(a)] Rows 5 to 7 and the exclusions in rows 2 and 4 depend on Proposition~\ref{B-prop:onemodfour}; (F1) depends on
+ Proposition~\ref{C-prop:mod8}.
+\item[(b)] Primality of the cofactors in step (ii$''$) rests on PARI/GP's \texttt{isprime}; no explicit certificates were
+ made for this branch.
+\item[(c)] The enumeration has three implementations, the witnesses below $10^{6}$ two, the sieve on $u$ two, the
+ root--search certificates a separate checker. The wheel, the meet--in--the--middle (\texttt{mitm173.rs}: one prime of the
+ core may exceed the tables) and the band scan each have one implementation at full scale. They were compared with
+ earlier versions and reference programs on samples only (identical block lines on $107$ blocks of $537$ cores and on two
+ blocks of $3000$ cores; wheel against a direct loop on $471$ cores; $1{,}800$ planted tails and $20$ planted pairs
+ found) and, for the band scan, on slices against four earlier versions and nine planted solutions.
+\item[(d)] In the band scan, the floating--point bound \texttt{tol} ($10^{-14}$ relative plus a fixed--point term) is
+ calibrated on real data, not proved; a split whose true tail is an integer but whose floating value is further than
+ \texttt{tol} from it would be missed. The filters (F1) to (F3) are proved here as necessary conditions, and their
+ implementation was compared with an independent PARI/GP version on samples ($9{,}147$ splits, and all $245$ written
+ lines of two slices), not on every split. The bit--level code of \texttt{bandscan8.rs} has had one code reading.
+\item[(e)] The edge paragraph relies on the bound of $59$ units for the fixed--point sums, argued by hand.
+\item[(f)] The proof has had one independent reading of its case table (no gap found after the repairs recorded in
+ \texttt{code/level61c/branch173/COVERAGE.md}). The script \texttt{verify.sh} of that directory re-reads the logs and
+ recounts the chain of numbers above; it does not re-run the programs.
+\item[(g)] Nothing is claimed for the branches with least omitted prime $179$ or more. From $179$ on they contain $31{,}439$
+ two--tail families after the law modulo $4$, two of them in this branch ($31{,}441$ in all from $173$ on).
+\end{itemize}
+
 \begin{corollary}\label{cor:l61n167}
 Every solution with $|U|=61$ contains every prime up to $167$.
 \end{corollary}
@@ -1861,13 +2086,22 @@ $79\le h\le103$, no core containing every prime below $h$ and omitting $h$ has $
 against Proposition~\ref{prop:l61height}. The primes from $107$ to $139$, $157$, $163$ and $167$ are
 Proposition~\ref{prop:l61branches}; $149$ and $151$ are Propositions~\ref{prop:l61n149} and~\ref{prop:l61n151}.
 \end{proof}
+
+\begin{corollary}\label{cor:l61n173}
+Every solution with $|U|=61$ contains every prime up to $173$.
+\end{corollary}
+\begin{proof}[Proof \textup{(computer--assisted)}]
+By Corollary~\ref{cor:l61n167}, $U$ contains every prime up to $167$. If it omitted $173$, it would contain every prime
+below $173$ and omit $173$, against Proposition~\ref{prop:l61n173}.
+\end{proof}
 This uses no statement of other authors. Royce \cite{Royce2026} states, from his own branch computation and before ours, that every
 $61$--prime solution contains every prime up to $139$. We have not run his programs nor checked his tail searches;
 his statement is independent of the computation above and is not used in it. Our enumeration agrees with his counts
 $1$, $4$, $50$, $27{,}819$, $39{,}113$ at $h=107,109,113,137,139$ (we did not compare the counts at $127$ and $131$) and with his first two steps at $139$
 ($23{,}825$ cores killed by a Jacobi symbol, $6{,}272$ left after prime witnesses). Level $61$ is not closed: the
-branches with least omitted prime above $167$ are not treated, and their number of cores grows quickly
-(it almost doubles from $157$ to $163$ and grows by half from $163$ to $167$).
+branches with least omitted prime above $173$ are not treated. From $173$ on a branch contains $59$--sets of mass
+above $2$, so that two primes of $U$ are not bounded by mass: the branch $173$ has two such sets after the law modulo $4$
+(Proposition~\ref{prop:l61n173}), and the branches from $179$ on have $31{,}439$ (Remark~\ref{rem:l61modfour}).
 
 
 \begin{remark}[Two--tail supports and the law modulo $4$]\label{rem:l61modfour}

@@ -1,6 +1,6 @@
-# level61c (v1.77.9, v1.78.0, v1.78.1, v1.78.2)
+# level61c (v1.77.9, v1.78.0, v1.78.1, v1.78.2, v1.78.5)
 
-Programs and logs behind Proposition "The branch omitting 151", Remark "Two-tail supports and the law modulo 4"
+Programs and logs behind Proposition "The branch omitting 173" and Corollary "every prime up to 173" (v1.78.5), and behind Proposition "The branch omitting 151", Remark "Two-tail supports and the law modulo 4"
 and Proposition "A slice of the split 11+50" (v1.77.9), and behind Lemma "Root search", Proposition "The branches
 omitting a prime from 107 to 167", the Corollary "every prime up to 167" and Proposition "Two identities, and a bound
 on two tails on opposite sides" (v1.78.0; branch 167 and the primality certificates of the root search: v1.78.1), all in Section "Level 61" of the paper. Rust and PARI/GP.
@@ -34,6 +34,7 @@ on two tails on opposite sides" (v1.78.0; branch 167 and the primality certifica
   For 167 the tables go to 16000 in `mitm.rs`, `mitm_fast.rs` and `nearh.rs` (largest prime in a core 12619); the
   rebuilt `mitm_fast` and `nearh` are gated by `branch167/gate167.sh` (`branch167/validation/gate_*.log`: blocks of 139 and 163, the plan
   lines of 157 and 163, near.log of 163, all identical). See `branch167/README.md`.
+- `branch173/` (v1.78.5): the branch omitting 173, Proposition "The branch omitting 173" and Corollary "every prime up to 173". Not a copy of `branchtools`: the first branch with 59-sets of mass above 2, so it has its own programs (wheel, meet-in-the-middle with one prime of the core above the tables, u-sieve, band scan of the splits of W2 and W3 for both tails above 3e7, second routes for the witness step, the u-sieve and the enumeration). Completion: `tar -xzf data.tar.gz && ./verify.sh` (must print COMPLETE); file roles and limits: `branch173/README.md`, `branch173/COVERAGE.md`.
 - `branchtools/primecert/` (v1.78.1): primality certificates for the root search. Every root-search certificate of
   the branches 127 ... 167 has small factors below 10^6 and one prime cofactor of 91 to 118 digits: 71,332 cofactors
   in all. `gen.gp` / `gen_all.sh` (UNTRUSTED generator: PARI `primecert`, then Lucas steps) write

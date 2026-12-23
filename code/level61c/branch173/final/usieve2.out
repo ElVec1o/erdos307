@@ -1,0 +1,2 @@
+W2 T = 100000000 witness primes 5761396 | candidates 2880918 survivors 891884 file lines 891884 file consumed true differences 0 | u <= 30000000: candidates 929047 survivors 287493 killed 641554 directly verified 641554 bad 0 | 12s
+W3 T = 100000000 witness primes 5761396 | candidates 2880918 survivors 891421 file lines 891421 file consumed true differences 0 | u <= 30000000: candidates 929047 survivors 287331 killed 641716 directly verified 641716 bad 0 | 13s

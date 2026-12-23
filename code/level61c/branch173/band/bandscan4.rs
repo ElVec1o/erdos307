@@ -1,0 +1,137 @@
+// bandscan2.rs: bandscan with the exact path.  Lists all subsets Z of W with sigma(Z) in [xlo, xhi] (fixed point 2^100) by meet in the
+// middle (W = S1 | S2 | V), and for every hit Z (P = Z u {u}, Q = (W\Z) u {y}):
+//   eps = 1 - x x', rho = D'/D, u = (x'+rho)/eps, y = (x+1/rho)/eps   (floating point, approximate),
+//   exact:  u = (N' D + D'^2)/Delta, y = (N D' + D^2)/Delta, Delta = D D' - N N' (D = prod Z, N = sum D/z, primed = complement).
+// Screening: s = min(u, y).  tol = 1e-14 s + 1e-28/eps^2 (see note below).  tol >= 0.25: the hit is printed (NOFLOAT) for an exact check;
+// otherwise a candidate c = round(s) with |s - c| < tol is tested EXACTLY modulo q = 2^61 - 1: c Delta = N' D + D'^2 (s = u) or
+// c Delta = N D' + D^2 (s = y); a hit that passes is printed (SURV) and must be checked with big integers.  No other hit can be a solution.
+// Tolerance: floating point error of s <= 3e-15 s relative on 40 real hits (calibrate with SAMP lines); fixed-point error of x (<= 59 2^-100) gives
+// <= 1e-30/eps^2 absolute in y; both with a safety factor.
+// Input (stdin): n p1..pn / n1 n2 / xlo xhi / r1 r2 sigma (r2 = 0: eps computed directly) / stride offset maxp / ln p_i (2^100) / sampmod
+use std::io::Read;
+const SC: u32 = 100;
+const Q: u64 = (1u64 << 61) - 1;
+fn mm(a: u64, b: u64) -> u64 { ((a as u128 * b as u128) % Q as u128) as u64 }
+fn ad(a: u64, b: u64) -> u64 { let s = a + b; if s >= Q { s - Q } else { s } }
+fn sb(a: u64, b: u64) -> u64 { if a >= b { a - b } else { a + Q - b } }
+fn recip(p: u64) -> u128 { (1u128 << SC) / (p as u128) }
+struct L { k: Vec<u128>, m: Vec<u64>, l: Vec<i128>, d: Vec<u64>, nn: Vec<u64>, dc: Vec<u64>, nc: Vec<u64> }
+fn build(pr: &[u64], lnf: &[i128], shift: u32) -> L {
+    let (mut k, mut m, mut l) = (vec![0u128], vec![0u64], vec![0i128]);
+    let allp: u64 = pr.iter().fold(1u64, |a, &p| mm(a, p % Q));
+    let alln: u64 = { let (mut d, mut n) = (1u64, 0u64); for &p in pr { n = ad(mm(n, p % Q), d); d = mm(d, p % Q); } n };
+    let (mut d, mut nn, mut dc, mut nc) = (vec![1u64], vec![0u64], vec![allp], vec![alln]);
+    // note: with p added, "not chosen" entries get complement (Dc p, Nc p + Dc) -- but the complement tables above are for the FULL set of this list;
+    // we therefore build the complement of each subset directly at the end instead (below), and keep d, nn only here.
+    for (i, &p) in pr.iter().enumerate() {
+        let r = recip(p); let lp = lnf[i]; let n = k.len(); let pq = p % Q;
+        let mut nk = Vec::with_capacity(2 * n); let mut nm = Vec::with_capacity(2 * n); let mut nl = Vec::with_capacity(2 * n);
+        let mut nd = Vec::with_capacity(2 * n); let mut nnn = Vec::with_capacity(2 * n);
+        let (mut a, mut b) = (0usize, 0usize);
+        while a < n || b < n {
+            let take_old = b == n || (a < n && k[a] <= k[b] + r);
+            if take_old { nk.push(k[a]); nm.push(m[a]); nl.push(l[a]); nd.push(d[a]); nnn.push(nn[a]); a += 1; }
+            else { nk.push(k[b] + r); nm.push(m[b] | (1u64 << (shift as usize + i))); nl.push(l[b] + lp); nd.push(mm(d[b], pq)); nnn.push(ad(mm(nn[b], pq), d[b])); b += 1; }
+        }
+        k = nk; m = nm; l = nl; d = nd; nn = nnn;
+    }
+    // complement within this list: mask m (global bit positions shift..shift+len-1) -> complement mask; compute D, N of the complement directly
+    let len = pr.len(); dc.clear(); nc.clear();
+    for idx in 0..k.len() {
+        let (mut dd, mut nnx) = (1u64, 0u64);
+        for i in 0..len { if (m[idx] >> (shift as usize + i)) & 1 == 0 { let pq = pr[i] % Q; nnx = ad(mm(nnx, pq), dd); dd = mm(dd, pq); } }
+        dc.push(dd); nc.push(nnx);
+    }
+    let _ = (allp, alln);
+    L { k, m, l, d, nn, dc, nc }
+}
+fn getq(s1: &L, i: usize, s2: &L, j: usize, v: &L, bi: usize) -> (u64, u64, u64, u64) {
+    let (d1, n1v, e1, f1) = (s1.d[i], s1.nn[i], s1.dc[i], s1.nc[i]);
+    let (d2, n2v, e2, f2) = (s2.d[j], s2.nn[j], s2.dc[j], s2.nc[j]);
+    let (d3, n3v, e3, f3) = (v.d[bi], v.nn[bi], v.dc[bi], v.nc[bi]);
+    let dd = mm(mm(d1, d2), d3);
+    let nn = ad(ad(mm(mm(n1v, d2), d3), mm(mm(d1, n2v), d3)), mm(mm(d1, d2), n3v));
+    let dcc = mm(mm(e1, e2), e3);
+    let ncc = ad(ad(mm(mm(f1, e2), e3), mm(mm(e1, f2), e3)), mm(mm(e1, e2), f3));
+    (dd, nn, dcc, ncc)
+}
+// same side: both free primes on one side.  y_small = 2 xo / (eps + sqrt(eps^2 - 4 xo/rh)); returns (y_small, tol)
+fn same_cand(eps: f64, xo: f64, rh: f64) -> (f64, f64) {
+    let arg = eps * eps - 4.0 * xo / rh; let a = if arg > 0.0 { arg } else { 0.0 }; let sq = a.sqrt(); let ys = 2.0 * xo / (eps + sq);
+    let tol = 1e-14 * ys + 1e-28 / (eps * eps) + if a > 0.0 { ys * 1e-13 * (4.0 * xo / rh) / (eps * sq * 2.0) } else { 1e30 };
+    (ys, tol)
+}
+fn main() {
+    let mut s = String::new(); std::io::stdin().read_to_string(&mut s).unwrap();
+    let mut it = s.split_whitespace();
+    let n: usize = it.next().unwrap().parse().unwrap();
+    let w: Vec<u64> = (0..n).map(|_| it.next().unwrap().parse().unwrap()).collect();
+    let n1: usize = it.next().unwrap().parse().unwrap(); let n2: usize = it.next().unwrap().parse().unwrap();
+    let xlo: u128 = it.next().unwrap().parse().unwrap(); let xhi: u128 = it.next().unwrap().parse().unwrap();
+    let r1: u128 = it.next().unwrap().parse().unwrap(); let r2: u128 = it.next().unwrap().parse().unwrap(); let sg: u128 = it.next().unwrap().parse().unwrap();
+    let stride: usize = it.next().unwrap().parse().unwrap(); let off: usize = it.next().unwrap().parse().unwrap(); let maxp: usize = it.next().unwrap().parse().unwrap();
+    let lnf: Vec<i128> = (0..n).map(|_| it.next().unwrap().parse().unwrap()).collect();
+    let sampmod: u64 = it.next().unwrap().parse().unwrap();
+    let s1 = build(&w[..n1], &lnf[..n1], 0); let s2 = build(&w[n1..n1 + n2], &lnf[n1..n1 + n2], n1 as u32); let v = build(&w[n1 + n2..], &lnf[n1 + n2..], (n1 + n2) as u32);
+    let ltot: i128 = lnf.iter().sum();
+    let sc = (2f64).powi(SC as i32); let sgf = sg as f64 / sc;
+    let (n2l, lo, hi) = (s2.k.len(), xlo as i128, xhi as i128);
+    let (mut hits, mut fpass, mut modq, mut nofloat, mut big, mut bcount, mut nonpos) = (0u64, 0u64, 0u64, 0u64, 0u64, 0u64, 0u64);
+    let (mut sfa, mut sfb, mut sna, mut snb, mut ssa, mut ssb) = (0u64, 0u64, 0u64, 0u64, 0u64, 0u64);
+    let t0 = std::time::Instant::now(); let mut printed = 0usize;
+    let mut bi = off;
+    while bi < v.k.len() {
+        let b = v.k[bi] as i128; bcount += 1;
+        let (lo_b, hi_b) = (lo - b, hi - b);
+        let (mut jhi, mut jlo) = (n2l, n2l);
+        for i in 0..s1.k.len() {
+            let a1 = s1.k[i] as i128; let thi = hi_b - a1; if thi < 0 { break; } let tlo = lo_b - a1;
+            while jhi > 0 && (s2.k[jhi - 1] as i128) > thi { jhi -= 1; }
+            while jlo > 0 && (s2.k[jlo - 1] as i128) >= tlo { jlo -= 1; }
+            let mut j = jlo;
+            while j < jhi {
+                let x = s1.k[i] + s2.k[j] + v.k[bi]; hits += 1;
+                if maxp == usize::MAX { println!("ALL {}", s1.m[i] | s2.m[j] | v.m[bi]); }
+                let eps = if r2 != 0 { ((r1 - x) as f64 / sc) * ((r2 - x) as f64 / sc) } else { let xf = x as f64 / sc; 1.0 - xf * (sgf - xf) };
+                let xf = x as f64 / sc; let xp = sg as f64 / sc - xf;
+                let lnd = s1.l[i] + s2.l[j] + v.l[bi];
+                let rho = ((ltot - 2 * lnd) as f64 / sc).exp();
+                if !(eps > 0.0) { nonpos += 1; j += 1; continue; }
+                let u = (xp + rho) / eps; let y = (xf + 1.0 / rho) / eps;
+                let (sm, is_u) = if u < y { (u, true) } else { (y, false) };
+                if (printed < maxp && maxp != usize::MAX) || (sampmod > 0 && (hits % sampmod == 0 || eps < 1e-12)) {
+                    if printed < maxp || sampmod > 0 { printed += 1; println!("SAMP mask {} eps {:.17e} u {:.17e} y {:.17e}", s1.m[i] | s2.m[j] | v.m[bi], eps, u, y); } }
+                if sm >= 1e9 { big += 1; }
+                let tol = 1e-14 * sm + 1e-28 / (eps * eps);
+                if tol >= 0.25 { nofloat += 1; println!("NOFLOAT mask {} eps {:.17e}", s1.m[i] | s2.m[j] | v.m[bi], eps); }
+                else if sm >= 0.5 { let c = sm.round(); if (sm - c).abs() < tol { fpass += 1;
+                    let cq = (c as u64) % Q;
+                    let (d1, n1v, e1, f1) = (s1.d[i], s1.nn[i], s1.dc[i], s1.nc[i]);
+                    let (d2, n2v, e2, f2) = (s2.d[j], s2.nn[j], s2.dc[j], s2.nc[j]);
+                    let (d3, n3v, e3, f3) = (v.d[bi], v.nn[bi], v.dc[bi], v.nc[bi]);
+                    let dd = mm(mm(d1, d2), d3);
+                    let nn = ad(ad(mm(mm(n1v, d2), d3), mm(mm(d1, n2v), d3)), mm(mm(d1, d2), n3v));
+                    let dcc = mm(mm(e1, e2), e3);
+                    let ncc = ad(ad(mm(mm(f1, e2), e3), mm(mm(e1, f2), e3)), mm(mm(e1, e2), f3));
+                    let delta = sb(mm(dd, dcc), mm(nn, ncc));
+                    let lhs = mm(cq, delta);
+                    let rhs = if is_u { ad(mm(ncc, dd), mm(dcc, dcc)) } else { ad(mm(nn, dcc), mm(dd, dd)) };
+                    if lhs == rhs { modq += 1; println!("SURV mask {} cand {} {} eps {:.9e}", s1.m[i] | s2.m[j] | v.m[bi], c, if is_u { "u" } else { "y" }, eps); } } }
+                if rho * eps * eps >= 4.0 * xp * (1.0 - 1e-6) { sfa += 1; let (ys, tl) = same_cand(eps, xp, rho);
+                    if tl >= 0.25 { sna += 1; println!("SAMENOFLOAT A mask {} eps {:.9e}", s1.m[i] | s2.m[j] | v.m[bi], eps); }
+                    else if ys >= 0.5 { let c = ys.round(); if (ys - c).abs() < tl { let cq = (c as u64) % Q; let (dd, nn, dcc, ncc) = getq(&s1, i, &s2, j, &v, bi); let _ = nn;
+                        let delta = sb(mm(dd, dcc), mm(nn, ncc)); let t = ad(sb(mm(mm(dd, dd), mm(cq, cq)), mm(delta, cq)), mm(dd, ncc));
+                        if t == 0 { ssa += 1; println!("SAMESURV A mask {} cand {} eps {:.9e}", s1.m[i] | s2.m[j] | v.m[bi], c, eps); } } } }
+                if eps * eps >= 4.0 * xf * rho * (1.0 - 1e-6) { sfb += 1; let (ys, tl) = same_cand(eps, xf, 1.0 / rho);
+                    if tl >= 0.25 { snb += 1; println!("SAMENOFLOAT B mask {} eps {:.9e}", s1.m[i] | s2.m[j] | v.m[bi], eps); }
+                    else if ys >= 0.5 { let c = ys.round(); if (ys - c).abs() < tl { let cq = (c as u64) % Q; let (dd, nn, dcc, ncc) = getq(&s1, i, &s2, j, &v, bi);
+                        let delta = sb(mm(dd, dcc), mm(nn, ncc)); let t = ad(sb(mm(mm(dcc, dcc), mm(cq, cq)), mm(delta, cq)), mm(dcc, nn));
+                        if t == 0 { ssb += 1; println!("SAMESURV B mask {} cand {} eps {:.9e}", s1.m[i] | s2.m[j] | v.m[bi], c, eps); } } } }
+                j += 1;
+            }
+        }
+        bi += stride;
+    }
+    let el = t0.elapsed().as_secs_f64();
+    println!("RESULT blocks {} hits {} floatpass {} modq {} nofloat {} big {} nonpos {} sameA(disc) {} sameA(nofloat) {} sameA(surv) {} sameB(disc) {} sameB(nofloat) {} sameB(surv) {} secs {:.2} hits/s {:.3e}", bcount, hits, fpass, modq, nofloat, big, nonpos, sfa, sna, ssa, sfb, snb, ssb, el, hits as f64 / el);
+}

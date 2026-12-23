@@ -1,0 +1,281 @@
+== full 00 05:43
+cores 96000  closed 19220 (witness 0, roots 19220)  open 76780  problems 0
+VERIFIED
+
+real	17m15.919s
+user	30m2.179s
+sys	0m38.185s
+== full 01 06:00
+cores 96000  closed 19257 (witness 0, roots 19257)  open 76743  problems 0
+VERIFIED
+
+real	16m10.302s
+user	29m49.136s
+sys	0m28.961s
+== full 03 06:17
+cores 96000  closed 19444 (witness 0, roots 19444)  open 76556  problems 0
+VERIFIED
+
+real	16m15.800s
+user	28m45.117s
+sys	0m35.830s
+== full 04 06:33
+cores 96000  closed 18961 (witness 0, roots 18961)  open 77039  problems 0
+VERIFIED
+
+real	18m6.856s
+user	31m11.039s
+sys	0m37.627s
+== generic 01 06:51
+cores 9142  closed 1633 (witness 0, roots 1633)  open 7509  problems 0
+VERIFIED
+
+real	1m35.568s
+user	2m30.915s
+sys	0m3.116s
+== generic 02 06:53
+cores 13231  closed 2389 (witness 0, roots 2389)  open 10842  problems 0
+VERIFIED
+
+real	2m17.326s
+user	3m51.228s
+sys	0m3.931s
+== generic 03 06:55
+cores 10285  closed 1868 (witness 0, roots 1868)  open 8417  problems 0
+VERIFIED
+
+real	1m55.863s
+user	3m2.867s
+sys	0m3.705s
+== generic 04 06:57
+cores 7544  closed 1398 (witness 0, roots 1398)  open 6146  problems 0
+VERIFIED
+
+real	1m8.608s
+user	2m1.724s
+sys	0m2.233s
+== generic 05 06:58
+cores 8528  closed 1561 (witness 0, roots 1561)  open 6967  problems 0
+VERIFIED
+
+real	1m21.398s
+user	2m18.442s
+sys	0m2.795s
+== generic 06 06:59
+cores 9316  closed 1651 (witness 0, roots 1651)  open 7665  problems 0
+VERIFIED
+
+real	1m39.243s
+user	2m37.361s
+sys	0m3.647s
+== generic 07 07:01
+cores 8728  closed 1583 (witness 0, roots 1583)  open 7145  problems 0
+VERIFIED
+
+real	1m42.883s
+user	2m45.452s
+sys	0m4.414s
+== generic 08 07:03
+cores 12065  closed 2150 (witness 0, roots 2150)  open 9915  problems 0
+VERIFIED
+
+real	2m16.260s
+user	3m39.248s
+sys	0m5.216s
+== generic 09 07:05
+cores 13477  closed 2407 (witness 0, roots 2407)  open 11070  problems 0
+VERIFIED
+
+real	2m43.808s
+user	4m7.097s
+sys	0m7.013s
+== generic 10 07:08
+cores 12928  closed 2283 (witness 0, roots 2283)  open 10645  problems 0
+VERIFIED
+
+real	2m1.672s
+user	3m21.172s
+sys	0m4.282s
+== generic 11 07:10
+cores 9036  closed 1650 (witness 0, roots 1650)  open 7386  problems 0
+VERIFIED
+
+real	1m34.909s
+user	2m45.077s
+sys	0m2.327s
+== generic 12 07:11
+cores 9128  closed 1606 (witness 0, roots 1606)  open 7522  problems 0
+VERIFIED
+
+real	1m29.776s
+user	2m43.134s
+sys	0m2.055s
+== generic 13 07:13
+cores 8174  closed 1470 (witness 0, roots 1470)  open 6704  problems 0
+VERIFIED
+
+real	1m22.155s
+user	2m24.655s
+sys	0m2.254s
+== generic 14 07:14
+cores 8848  closed 1585 (witness 0, roots 1585)  open 7263  problems 0
+VERIFIED
+
+real	2m3.966s
+user	2m45.333s
+sys	0m4.008s
+== generic 15 07:16
+cores 9906  closed 1740 (witness 0, roots 1740)  open 8166  problems 0
+VERIFIED
+
+real	1m52.912s
+user	2m53.022s
+sys	0m3.528s
+== generic 16 07:18
+cores 8357  closed 1515 (witness 0, roots 1515)  open 6842  problems 0
+VERIFIED
+
+real	1m39.955s
+user	2m28.226s
+sys	0m3.982s
+== generic 17 07:20
+cores 10727  closed 1967 (witness 0, roots 1967)  open 8760  problems 0
+VERIFIED
+
+real	1m54.868s
+user	3m1.463s
+sys	0m3.952s
+== generic 18 07:22
+cores 12730  closed 2319 (witness 0, roots 2319)  open 10411  problems 0
+VERIFIED
+
+real	2m19.055s
+user	3m50.632s
+sys	0m4.303s
+== generic 20 07:24
+cores 14102  closed 2545 (witness 0, roots 2545)  open 11557  problems 0
+VERIFIED
+
+real	2m2.018s
+user	3m30.158s
+sys	0m3.582s
+== generic 21 07:26
+cores 8216  closed 1494 (witness 0, roots 1494)  open 6722  problems 0
+VERIFIED
+
+real	1m16.473s
+user	2m17.758s
+sys	0m2.024s
+== generic 22 07:27
+cores 8667  closed 1507 (witness 0, roots 1507)  open 7160  problems 0
+VERIFIED
+
+real	1m8.024s
+user	2m1.287s
+sys	0m2.150s
+== generic 23 07:28
+cores 8837  closed 1664 (witness 0, roots 1664)  open 7173  problems 0
+VERIFIED
+
+real	1m21.989s
+user	2m24.991s
+sys	0m2.547s
+== generic 24 07:30
+cores 8698  closed 1559 (witness 0, roots 1559)  open 7139  problems 0
+VERIFIED
+
+real	1m13.748s
+user	2m7.918s
+sys	0m2.511s
+== generic 25 07:31
+cores 9955  closed 1844 (witness 0, roots 1844)  open 8111  problems 0
+VERIFIED
+
+real	1m37.759s
+user	2m52.888s
+sys	0m2.430s
+== generic 26 07:33
+cores 13045  closed 2287 (witness 0, roots 2287)  open 10758  problems 0
+VERIFIED
+
+real	2m3.034s
+user	3m47.449s
+sys	0m2.708s
+== generic 27 07:35
+cores 11837  closed 2137 (witness 0, roots 2137)  open 9700  problems 0
+VERIFIED
+
+real	1m57.510s
+user	3m32.015s
+sys	0m2.742s
+== generic 28 07:37
+cores 10776  closed 1955 (witness 0, roots 1955)  open 8821  problems 0
+VERIFIED
+
+real	1m45.250s
+user	3m12.927s
+sys	0m2.293s
+== generic 29 07:38
+cores 12455  closed 2334 (witness 0, roots 2334)  open 10121  problems 0
+VERIFIED
+
+real	2m9.951s
+user	3m58.018s
+sys	0m2.694s
+== generic 30 07:41
+cores 11698  closed 2129 (witness 0, roots 2129)  open 9569  problems 0
+VERIFIED
+
+real	1m59.496s
+user	3m37.426s
+sys	0m2.539s
+== generic 31 07:43
+cores 10537  closed 1896 (witness 0, roots 1896)  open 8641  problems 0
+VERIFIED
+
+real	1m42.184s
+user	3m10.235s
+sys	0m2.156s
+== generic 32 07:44
+cores 8100  closed 1455 (witness 0, roots 1455)  open 6645  problems 0
+VERIFIED
+
+real	1m17.321s
+user	2m24.553s
+sys	0m1.641s
+== generic 33 07:46
+cores 9112  closed 1651 (witness 0, roots 1651)  open 7461  problems 0
+VERIFIED
+
+real	1m28.810s
+user	2m46.303s
+sys	0m1.954s
+== generic 34 07:47
+cores 8097  closed 1399 (witness 0, roots 1399)  open 6698  problems 0
+VERIFIED
+
+real	1m16.462s
+user	2m22.204s
+sys	0m1.597s
+== generic 35 07:48
+cores 8696  closed 1585 (witness 0, roots 1585)  open 7111  problems 0
+VERIFIED
+
+real	1m21.386s
+user	2m32.932s
+sys	0m1.723s
+== generic 36 07:50
+cores 8522  closed 1558 (witness 0, roots 1558)  open 6964  problems 0
+VERIFIED
+
+real	1m19.564s
+user	2m30.046s
+sys	0m1.673s
+== generic 37 07:51
+cores 8330  closed 1538 (witness 0, roots 1538)  open 6792  problems 0
+VERIFIED
+
+real	1m18.982s
+user	2m28.889s
+sys	0m1.704s
+ALLDONE Wed Dec 23 07:52:51 +07 2026
