@@ -1,0 +1,20 @@
+# branch179 state (notes appended by the queue)
+- 2026-12-24 02:34 branch179 prep: generic cores 3871701, 65 chunks of 60000, sorted-list md5 bfbf3eb382346c7dabcfdb0c64e06f5e
+- 2026-12-24 03:16 branch179 stage A done: open 557088 of 3871701; after wit_deep 680799
+- 2026-12-24 06:59 branch179 tails MERGED into qunits.sh (gates passed: filters on/off 0 violations, class plants 32/32, mitm unit RSS ~2.1 GB at 1e5 cores); old workers retire after their unit, new ones load the tails units; backup q/qunits.sh.before_tails
+- 2026-12-24 07:35 branch179 Cgate passed: mitm_fast = mitm173 at KL=41 on 300 generic cores (blocks 3, 12), plants 20 of 20
+- 2026-12-24 07:36 branch179 tails: Tprep: families recounted (GP exact and famcount): 13 with S > 2 (8 live), 24 near (15 live); binaries built
+- 2026-12-24 07:36 branch179 tails: Tsv_F1: step-1 DONE cls 1 T 6000000 u in [181, 3000030] cand 108257 surv 40206; middle DONE cls 1 T 6000000 u in [3000031, 6000000] cand 98047 surv 36604
+- 2026-12-24 07:36 branch179 tails: Tsv_F4: step-1 DONE cls 1 T 6000000 u in [181, 3000030] cand 108257 surv 39333; middle DONE cls 1 T 6000000 u in [3000031, 6000000] cand 98047 surv 35538
+- 2026-12-24 07:36 branch179 tails: Tsv_F5: step-1 DONE cls 1 T 6000000 u in [181, 3000030] cand 108257 surv 38758; middle DONE cls 1 T 6000000 u in [3000031, 6000000] cand 98047 surv 35241
+- 2026-12-24 07:36 branch179 tails: Tsv_F7: step-1 DONE cls 1 T 6000000 u in [181, 3000030] cand 108257 surv 39311; middle DONE cls 1 T 6000000 u in [3000031, 6000000] cand 98047 surv 35789
+- 2026-12-24 07:36 branch179 tails: Tsv_F9: step-1 DONE cls 1 T 6000000 u in [181, 3000030] cand 108257 surv 38886; middle DONE cls 1 T 6000000 u in [3000031, 6000000] cand 98047 surv 35605
+- 2026-12-24 07:37 branch179 tails: Tsv_F12: step-1 DONE cls 1 T 6000000 u in [181, 3000030] cand 108257 surv 39940; middle DONE cls 1 T 6000000 u in [3000031, 6000000] cand 98047 surv 35878
+- 2026-12-24 07:37 branch179 tails: Tsv_F13: step-1 DONE cls 1 T 6000000 u in [181, 3000030] cand 108257 surv 40287; middle DONE cls 1 T 6000000 u in [3000031, 6000000] cand 98047 surv 36425
+- 2026-12-24 07:37 branch179 tails: Tsv_F10: step-1 DONE cls 0 T 6000000 u in [181, 3000030] cand 216758 surv 78867; middle DONE cls 0 T 6000000 u in [3000031, 6000000] cand 196031 surv 71383
+- 2026-12-24 07:37 branch179 tails: Tsv_nc:  near-critical cores (u > 6400)
+- 2026-12-24 07:40 branch179 Cprep: open 557088 = KL41 556328 (two files) + KL39 rest 760
+- 2026-12-24 17:07 branch179 tails: T1Cprep: 290668 open step-1 cores (all groups) in 3 files, blocks 100 101 97 
+- 2026-12-25 07:41 branch179 generic part DONE: stage C all blocks FULL 0; wheel groups survivors 0 (32 of 32)
+- 2026-12-25 09:33 branch179 tails: tails DONE: step 1, middle, band, edge, near-critical, subcritical all passed
+- 2026-12-25 release v1.78.6: VERIFICATION.md (recount 76 PASS, rs_verify 65/65, mod-4 law 0 mismatches) = CHECKED, computer-assisted, not formalised. Sliver check added (VERIFICATION section 4): 26 cores with u > 6400 and 2 - 1e-8 < S(M) < 2 all excluded (mod-4 law or the 1e10 height bound). Large raw data stay out of git (see .gitignore).

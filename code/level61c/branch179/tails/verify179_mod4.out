@@ -1,0 +1,44 @@
+FAM1 S>2 1/|2-S|=3102 n1=28 n1 mod 4=0 e-needed=2 uy mod 8=5 class (1,1)
+FAM2 S>2 1/|2-S|=3365 n1=27 n1 mod 4=3 e-needed=none uy mod 8=7 class DEAD
+FAM3 S>2 1/|2-S|=4069 n1=27 n1 mod 4=3 e-needed=none uy mod 8=3 class DEAD
+FAM4 S>2 1/|2-S|=5664 n1=28 n1 mod 4=0 e-needed=2 uy mod 8=1 class (1,1)
+FAM5 S>2 1/|2-S|=6030 n1=28 n1 mod 4=0 e-needed=2 uy mod 8=1 class (1,1)
+FAM6 S>2 1/|2-S|=7226 n1=27 n1 mod 4=3 e-needed=none uy mod 8=3 class DEAD
+FAM7 S>2 1/|2-S|=7991 n1=28 n1 mod 4=0 e-needed=2 uy mod 8=5 class (1,1)
+FAM8 S>2 1/|2-S|=10001 n1=27 n1 mod 4=3 e-needed=none uy mod 8=7 class DEAD
+FAM9 S>2 1/|2-S|=18668 n1=28 n1 mod 4=0 e-needed=2 uy mod 8=1 class (1,1)
+FAM10 S>2 1/|2-S|=22118 n1=29 n1 mod 4=1 e-needed=1 uy mod 8=7 class (1,3)
+FAM11 S>2 1/|2-S|=47873 n1=27 n1 mod 4=3 e-needed=none uy mod 8=7 class DEAD
+FAM12 S>2 1/|2-S|=49849 n1=28 n1 mod 4=0 e-needed=2 uy mod 8=5 class (1,1)
+FAM13 S>2 1/|2-S|=56257 n1=28 n1 mod 4=0 e-needed=2 uy mod 8=5 class (1,1)
+FAM lines 13 live 8 dead 5 mismatches 0
+NEAR1 S<2 1/|2-S|=135599 n1=27 n1 mod 4=3 e-needed=none uy mod 8=7 class DEAD
+NEAR2 S<2 1/|2-S|=47603 n1=27 n1 mod 4=3 e-needed=none uy mod 8=3 class DEAD
+NEAR3 S<2 1/|2-S|=32785 n1=27 n1 mod 4=3 e-needed=none uy mod 8=3 class DEAD
+NEAR4 S<2 1/|2-S|=31919 n1=28 n1 mod 4=0 e-needed=2 uy mod 8=1 class (1,1)
+NEAR5 S<2 1/|2-S|=28406 n1=27 n1 mod 4=3 e-needed=none uy mod 8=7 class DEAD
+NEAR6 S<2 1/|2-S|=24065 n1=28 n1 mod 4=0 e-needed=2 uy mod 8=5 class (1,1)
+NEAR7 S<2 1/|2-S|=17969 n1=26 n1 mod 4=2 e-needed=0 uy mod 8=1 class (3,3)
+NEAR8 S<2 1/|2-S|=17017 n1=27 n1 mod 4=3 e-needed=none uy mod 8=3 class DEAD
+NEAR9 S<2 1/|2-S|=14917 n1=29 n1 mod 4=1 e-needed=1 uy mod 8=7 class (1,3)
+NEAR10 S<2 1/|2-S|=13812 n1=27 n1 mod 4=3 e-needed=none uy mod 8=7 class DEAD
+NEAR11 S<2 1/|2-S|=12214 n1=28 n1 mod 4=0 e-needed=2 uy mod 8=1 class (1,1)
+NEAR12 S<2 1/|2-S|=10847 n1=28 n1 mod 4=0 e-needed=2 uy mod 8=5 class (1,1)
+NEAR13 S<2 1/|2-S|=10759 n1=28 n1 mod 4=0 e-needed=2 uy mod 8=1 class (1,1)
+NEAR14 S<2 1/|2-S|=10251 n1=26 n1 mod 4=2 e-needed=0 uy mod 8=5 class (3,3)
+NEAR15 S<2 1/|2-S|=9055 n1=28 n1 mod 4=0 e-needed=2 uy mod 8=1 class (1,1)
+NEAR16 S<2 1/|2-S|=8467 n1=27 n1 mod 4=3 e-needed=none uy mod 8=3 class DEAD
+NEAR17 S<2 1/|2-S|=7799 n1=28 n1 mod 4=0 e-needed=2 uy mod 8=5 class (1,1)
+NEAR18 S<2 1/|2-S|=7504 n1=28 n1 mod 4=0 e-needed=2 uy mod 8=5 class (1,1)
+NEAR19 S<2 1/|2-S|=7375 n1=27 n1 mod 4=3 e-needed=none uy mod 8=3 class DEAD
+NEAR20 S<2 1/|2-S|=7253 n1=27 n1 mod 4=3 e-needed=none uy mod 8=3 class DEAD
+NEAR21 S<2 1/|2-S|=7210 n1=28 n1 mod 4=0 e-needed=2 uy mod 8=1 class (1,1)
+NEAR22 S<2 1/|2-S|=6965 n1=28 n1 mod 4=0 e-needed=2 uy mod 8=1 class (1,1)
+NEAR23 S<2 1/|2-S|=6564 n1=28 n1 mod 4=0 e-needed=2 uy mod 8=5 class (1,1)
+NEAR24 S<2 1/|2-S|=6418 n1=28 n1 mod 4=0 e-needed=2 uy mod 8=1 class (1,1)
+NEAR lines 24 live 15 dead 9 mismatches 0
+live.txt: ["1 4 5 7 9 10 12 13 "]
+
+real	0m0.031s
+user	0m0.017s
+sys	0m0.005s

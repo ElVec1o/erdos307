@@ -1,0 +1,25 @@
+cores in file (h=179) 760  selected (contain first 39 of SEQ, excl 0) 760  sources 1526 slots 250112 max slots/source 512  blocks 83  band_lo 4035225266123964416  build 1.7s
+BLOCK 40 slabs 8192 nL 1176405552 nQ 109868314 win 416573510 pre 2712845 exact 1091482 full 0 hash 7000d5099c7e13af tq 3.7 tl 22.7 tk 3.3 wall 29.7
+DONE blocks [40, 41) of 83  KL 39 LCUT 2000000000000 cores 760  slabs 8192 nL 1176405552 nQ 109868314 win 416573510 pre 2712845 exact 1091482 FULL 0  cpu: tq 3.7 tl 22.7 tk 3.3  wall 31.4s
+cores in file (h=179) 760  selected (contain first 39 of SEQ, excl 0) 760  sources 1526 slots 250112 max slots/source 512  blocks 83  band_lo 4035225266123964416  build 1.5s
+BLOCK 41 slabs 8192 nL 1176423796 nQ 109409537 win 419111084 pre 2674666 exact 1043668 full 0 hash 5788be7533cb8dfe tq 3.6 tl 21.6 tk 3.2 wall 28.4
+DONE blocks [41, 42) of 83  KL 39 LCUT 2000000000000 cores 760  slabs 8192 nL 1176423796 nQ 109409537 win 419111084 pre 2674666 exact 1043668 FULL 0  cpu: tq 3.6 tl 21.6 tk 3.2  wall 29.9s
+cores in file (h=179) 760  selected (contain first 39 of SEQ, excl 0) 760  sources 1526 slots 250112 max slots/source 512  blocks 83  band_lo 4035225266123964416  build 1.5s
+BLOCK 42 slabs 8192 nL 1176396980 nQ 110034950 win 416123173 pre 2605634 exact 984652 full 0 hash 83c7ed0c200676c6 tq 3.6 tl 22.6 tk 3.2 wall 29.5
+DONE blocks [42, 43) of 83  KL 39 LCUT 2000000000000 cores 760  slabs 8192 nL 1176396980 nQ 110034950 win 416123173 pre 2605634 exact 984652 FULL 0  cpu: tq 3.6 tl 22.6 tk 3.2  wall 31.0s
+cores in file (h=179) 760  selected (contain first 39 of SEQ, excl 0) 760  sources 1526 slots 250112 max slots/source 512  blocks 83  band_lo 4035225266123964416  build 1.5s
+BLOCK 43 slabs 8192 nL 1176317828 nQ 110630093 win 406664833 pre 2511064 exact 914929 full 0 hash e16a7d933ccd548b tq 3.6 tl 22.8 tk 3.1 wall 29.5
+DONE blocks [43, 44) of 83  KL 39 LCUT 2000000000000 cores 760  slabs 8192 nL 1176317828 nQ 110630093 win 406664833 pre 2511064 exact 914929 FULL 0  cpu: tq 3.6 tl 22.8 tk 3.1  wall 31.0s
+cores in file (h=179) 760  selected (contain first 39 of SEQ, excl 0) 760  sources 1526 slots 250112 max slots/source 512  blocks 83  band_lo 4035225266123964416  build 1.4s
+BLOCK 44 slabs 8192 nL 1176201584 nQ 111928028 win 392113468 pre 2382806 exact 836995 full 0 hash 2f8a9af6df367e29 tq 2.8 tl 18.2 tk 2.4 wall 23.4
+DONE blocks [44, 45) of 83  KL 39 LCUT 2000000000000 cores 760  slabs 8192 nL 1176201584 nQ 111928028 win 392113468 pre 2382806 exact 836995 FULL 0  cpu: tq 2.8 tl 18.2 tk 2.4  wall 24.9s
+cores in file (h=179) 760  selected (contain first 39 of SEQ, excl 0) 760  sources 1526 slots 250112 max slots/source 512  blocks 83  band_lo 4035225266123964416  build 2.1s
+BLOCK 45 slabs 8192 nL 1176045595 nQ 112496249 win 372008640 pre 2235788 exact 755568 full 0 hash d9c47b2a4097b2fc tq 4.0 tl 25.4 tk 3.1 wall 32.6
+DONE blocks [45, 46) of 83  KL 39 LCUT 2000000000000 cores 760  slabs 8192 nL 1176045595 nQ 112496249 win 372008640 pre 2235788 exact 755568 FULL 0  cpu: tq 4.0 tl 25.4 tk 3.1  wall 34.7s
+cores in file (h=179) 760  selected (contain first 39 of SEQ, excl 0) 760  sources 1526 slots 250112 max slots/source 512  blocks 83  band_lo 4035225266123964416  build 1.6s
+BLOCK 46 slabs 8192 nL 1175837305 nQ 112803937 win 347891423 pre 2067954 exact 673440 full 0 hash 41ed693f544b47e2 tq 3.5 tl 21.1 tk 2.5 wall 27.2
+DONE blocks [46, 47) of 83  KL 39 LCUT 2000000000000 cores 760  slabs 8192 nL 1175837305 nQ 112803937 win 347891423 pre 2067954 exact 673440 FULL 0  cpu: tq 3.5 tl 21.1 tk 2.5  wall 28.8s
+cores in file (h=179) 760  selected (contain first 39 of SEQ, excl 0) 760  sources 1526 slots 250112 max slots/source 512  blocks 83  band_lo 4035225266123964416  build 1.6s
+BLOCK 47 slabs 8192 nL 1175588689 nQ 111618530 win 319861678 pre 1890433 exact 590554 full 0 hash 0ebe336a55311ad6 tq 3.6 tl 22.4 tk 2.5 wall 28.5
+DONE blocks [47, 48) of 83  KL 39 LCUT 2000000000000 cores 760  slabs 8192 nL 1175588689 nQ 111618530 win 319861678 pre 1890433 exact 590554 FULL 0  cpu: tq 3.6 tl 22.4 tk 2.5  wall 30.1s
+FULL 0 (per-block calls, blocks 40..48)

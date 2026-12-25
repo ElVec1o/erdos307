@@ -1,4 +1,4 @@
-# level61c (v1.77.9, v1.78.0, v1.78.1, v1.78.2, v1.78.5)
+# level61c (v1.77.9, v1.78.0, v1.78.1, v1.78.2, v1.78.5, v1.78.6)
 
 Programs and logs behind Proposition "The branch omitting 173" and Corollary "every prime up to 173" (v1.78.5), and behind Proposition "The branch omitting 151", Remark "Two-tail supports and the law modulo 4"
 and Proposition "A slice of the split 11+50" (v1.77.9), and behind Lemma "Root search", Proposition "The branches
@@ -92,3 +92,6 @@ core lists (`near_cores.txt.sup`, `near_cores.txt`, `cores.txt`), the survivor l
 certificates (`rs/`), the batch-gcd certificates (`bg/`), the wheel and mitm logs (`logs/`) and the cross-check logs.
 To re-check a branch: `cd branch<h> && tar -xzf data.tar.gz && ./verify.sh` (branch 157: `./verify_full.sh`).
 The binaries are not shipped; build them from the `.rs` sources with `rustc -C opt-level=3 -C target-cpu=native`.
+
+- `branch179/` (v1.78.6): the branch omitting 179, Proposition "The branch omitting 179" and Corollary "every prime up to 179". The programs, scripts, the checks (`VERIFICATION.md`: recount from the raw files, `rs_verify` on all 65 chunks, the law modulo 4 on the 37 families) and the small logs are in the tree; the large raw data (generic core list of 1 GB, certificates, chunk files, about 2 GB) are not, and the runs can be repeated with `qctl.sh`. Computer-assisted, not formalised, one implementation of each full-scale program. `tails/sliver179.gp` recomputes the near-critical cores with u above 6400 and 2 - 1e-8 < S(M) < 2.
+- `height1e10/` (v1.78.6): Proposition "A height bound at level 61, second form" (largest prime above 1e10): the two join programs (`hgtA2.rs`, `hgtb2.rs`), their lists of the 873 supports passing (L) (`A10.txt`, `B10.txt`, identical), the exact test (`qexact.gp`, `qexact_1e10.log`), run scripts and logs; checksums in `SHA256SUMS`.

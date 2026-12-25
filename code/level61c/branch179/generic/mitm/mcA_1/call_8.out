@@ -1,0 +1,25 @@
+cores in file (h=179) 278164  selected (contain first 41 of SEQ, excl 0) 278164  sources 559371 slots 44642432 max slots/source 512  blocks 96  band_lo 3999196469105000448  build 22.3s
+BLOCK 8 slabs 8071 nL 4498499494 nQ 38399 win 78011 pre 1499 exact 411 full 0 hash 0b2a8efe251a640b tq 3.2 tl 27.5 tk 0.1 wall 30.9
+DONE blocks [8, 9) of 96  KL 41 LCUT 2000000000000 cores 278164  slabs 8071 nL 4498499494 nQ 38399 win 78011 pre 1499 exact 411 FULL 0  cpu: tq 3.2 tl 27.5 tk 0.1  wall 53.2s
+cores in file (h=179) 278164  selected (contain first 41 of SEQ, excl 0) 278164  sources 559371 slots 44642432 max slots/source 512  blocks 96  band_lo 3999196469105000448  build 19.3s
+BLOCK 9 slabs 8192 nL 4572801884 nQ 95867 win 197921 pre 3788 exact 1097 full 0 hash 8e1e1ab6829c53b4 tq 2.2 tl 15.7 tk 0.0 wall 18.0
+DONE blocks [9, 10) of 96  KL 41 LCUT 2000000000000 cores 278164  slabs 8192 nL 4572801884 nQ 95867 win 197921 pre 3788 exact 1097 FULL 0  cpu: tq 2.2 tl 15.7 tk 0.0  wall 37.3s
+cores in file (h=179) 278164  selected (contain first 41 of SEQ, excl 0) 278164  sources 559371 slots 44642432 max slots/source 512  blocks 96  band_lo 3999196469105000448  build 19.0s
+BLOCK 10 slabs 8192 nL 4579521240 nQ 217542 win 459900 pre 8633 exact 2543 full 0 hash d3a1111ad33fdddd tq 2.7 tl 20.7 tk 0.1 wall 23.6
+DONE blocks [10, 11) of 96  KL 41 LCUT 2000000000000 cores 278164  slabs 8192 nL 4579521240 nQ 217542 win 459900 pre 8633 exact 2543 FULL 0  cpu: tq 2.7 tl 20.7 tk 0.1  wall 42.6s
+cores in file (h=179) 278164  selected (contain first 41 of SEQ, excl 0) 278164  sources 559371 slots 44642432 max slots/source 512  blocks 96  band_lo 3999196469105000448  build 52.4s
+BLOCK 11 slabs 8192 nL 4586060293 nQ 479255 win 1035523 pre 19109 exact 5677 full 0 hash d50f8d4764c20f8f tq 5.6 tl 55.9 tk 0.8 wall 64.5
+DONE blocks [11, 12) of 96  KL 41 LCUT 2000000000000 cores 278164  slabs 8192 nL 4586060293 nQ 479255 win 1035523 pre 19109 exact 5677 FULL 0  cpu: tq 5.6 tl 55.9 tk 0.8  wall 116.9s
+cores in file (h=179) 278164  selected (contain first 41 of SEQ, excl 0) 278164  sources 559371 slots 44642432 max slots/source 512  blocks 96  band_lo 3999196469105000448  build 17.5s
+BLOCK 12 slabs 8192 nL 4592435969 nQ 1000394 win 2207241 pre 39797 exact 12094 full 0 hash f8245da92b8a4da0 tq 3.0 tl 25.0 tk 0.4 wall 28.6
+DONE blocks [12, 13) of 96  KL 41 LCUT 2000000000000 cores 278164  slabs 8192 nL 4592435969 nQ 1000394 win 2207241 pre 39797 exact 12094 FULL 0  cpu: tq 3.0 tl 25.0 tk 0.4  wall 46.1s
+cores in file (h=179) 278164  selected (contain first 41 of SEQ, excl 0) 278164  sources 559371 slots 44642432 max slots/source 512  blocks 96  band_lo 3999196469105000448  build 25.5s
+BLOCK 13 slabs 8192 nL 4598641325 nQ 2008771 win 4535988 pre 81292 exact 25534 full 0 hash 0688a93d837a615b tq 4.1 tl 35.8 tk 0.9 wall 41.4
+DONE blocks [13, 14) of 96  KL 41 LCUT 2000000000000 cores 278164  slabs 8192 nL 4598641325 nQ 2008771 win 4535988 pre 81292 exact 25534 FULL 0  cpu: tq 4.1 tl 35.8 tk 0.9  wall 67.0s
+cores in file (h=179) 278164  selected (contain first 41 of SEQ, excl 0) 278164  sources 559371 slots 44642432 max slots/source 512  blocks 96  band_lo 3999196469105000448  build 35.3s
+BLOCK 14 slabs 8192 nL 4604662103 nQ 3877405 win 8975748 pre 156346 exact 50638 full 0 hash fc2f2904d60bd966 tq 8.1 tl 60.4 tk 4.1 wall 73.4
+DONE blocks [14, 15) of 96  KL 41 LCUT 2000000000000 cores 278164  slabs 8192 nL 4604662103 nQ 3877405 win 8975748 pre 156346 exact 50638 FULL 0  cpu: tq 8.1 tl 60.4 tk 4.1  wall 108.8s
+cores in file (h=179) 278164  selected (contain first 41 of SEQ, excl 0) 278164  sources 559371 slots 44642432 max slots/source 512  blocks 96  band_lo 3999196469105000448  build 26.7s
+BLOCK 15 slabs 8192 nL 4610518290 nQ 7218689 win 17158996 pre 295574 exact 97811 full 0 hash a6bdc9cf959f4b85 tq 11.6 tl 72.8 tk 7.3 wall 92.4
+DONE blocks [15, 16) of 96  KL 41 LCUT 2000000000000 cores 278164  slabs 8192 nL 4610518290 nQ 7218689 win 17158996 pre 295574 exact 97811 FULL 0  cpu: tq 11.6 tl 72.8 tk 7.3  wall 119.2s
+FULL 0 (per-block calls, blocks 8..16)

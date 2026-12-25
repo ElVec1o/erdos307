@@ -1,0 +1,24 @@
+# not in git: compiled programs (rebuild: rustc -O), the queue state, and the large raw data (about 2 GB; the runs are repeatable with qctl.sh)
+/mitm173
+/mitm_opt
+/mitm_tail
+/wheel179
+/nearh179_count
+/q/
+/generic/generic_cores.txt
+/generic/open_all.txt
+/generic/rs/
+/generic/mcA_0
+/generic/mcA_1
+/generic/mcR_0
+/tails/bin/
+/tails/usieve179
+/tails/s1/
+/tails/mid/
+/tails/mitm/
+/tails/band/
+/tails/sub/
+/tails/w/
+*.part
+*.pid
+.DS_Store

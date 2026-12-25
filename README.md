@@ -1,6 +1,6 @@
 # On the equation n″ = n and Erdős Problem #307
 
-**Version 1.78.5 · 23 December 2026** · Erdős #307 is **open**; this repository holds the paper, its Lean formalization, and every program behind its numbers.
+**Version 1.78.6 · 25 December 2026** · Erdős #307 is **open**; this repository holds the paper, its Lean formalization, and every program behind its numbers.
 
 **Author:** Vico Bonfioli — <vicobonfioli@gmail.com>
 
@@ -172,6 +172,7 @@ the Ufnarovski–Åhlander / Kovič `n″ = n` literature in both directions.
   certificate archives of the branches 157, 163, 167 (104.2 MB) are release assets, with SHA-256 in the repository. A
   self-contained account of the level-61 results (height bound, branches 107 to 167, two tails on opposite sides):
   `paper/level61/level61.pdf`.
+- **Every prime up to 179 at level 61, and a height bound** (v1.78.6, computer-assisted, not formalised; `prop:l61n179`, `cor:l61n179`, `prop:l61height1e10`): the branch with least omitted prime 179 has no solution, so every solution with `|P ∪ Q| = 61` contains every prime up to 179. There are 13 59-sets of mass above 2 (8 live after the law modulo 4) and 24 near-critical ones (15 live); the generic part (3,871,701 cores) and the two-tail part (sieve on the smaller tail up to 6e6, a scan of all splits for both tails above it) are closed by the machinery of the branch 173. Separately, no solution with `|P ∪ Q| = 61` has largest prime at most 1e10 (two independent join programs agree on 873 supports passing the Legendre condition, all excluded by the square conditions). Limits: single implementations of the core enumeration, the wheel, the meet-in-the-middle and the band scan at full scale; PARI `isprime` without certificates; no independent reading of the case table yet; the independent edge check of the branch 173 was not ported. Branches from 181 on are not treated. Level 61 is not closed. Code: `code/level61c/branch179/` (`VERIFICATION.md`, `STATE.md`, `tails/README.md`) and `code/level61c/height1e10/`.
 - **Every prime up to 173 at level 61** (v1.78.5, computer-assisted, not formalised; `prop:l61n173`, `lem:l61mass173`, `lem:l61mod4tails`, `cor:l61n173`): the branch with least omitted prime 173 has no solution, so every solution with `|P ∪ Q| = 61` contains every prime up to 173. It is the first branch with two primes not bounded by mass: three 59-sets of mass above 2 exist, one dies by the law modulo 4 (`prop:onemodfour`), and the other two (W2, W3, both free tails 3 mod 4) are closed by a sieve on the smaller tail up to 3e7 and a scan of all splits of W for both tails above 3e7. The finite part has 2,327,599 cores with mass above 2 (two routes for the witness step, three enumerations of the cores); 77 cores with 2 - 1e-8 < S < 2, and 2,039 cores of two near-critical 59-sets. Limits: primality in the root search rests on PARI `isprime` in this branch (no explicit certificates); the wheel, the meet-in-the-middle and the band scan have one implementation each at full scale, compared with earlier programs on samples and plants only; the band scan uses a calibrated floating-point screen (bounded in the paper to first order). Branches from 179 on are not treated. Level 61 is not closed. Code: `code/level61c/branch173/` (`README.md`, `COVERAGE.md`, `verify.sh`).
 - **Three primes on one side force 211** (v1.78.4; `prop:threeplus`, computer-assisted, not formalised): Han Wang's rational comparison, adapted to the target 6/5, shows that an even member 2·3·g forces `|B| >= 208`, so a member with exactly three primes forces `|P ∪ Q| >= 211` (before: 209, `prop:three`, which stays and is in Lean). Exact sums in `code/three_plus_check.gp`; read by an independent second reader, no defect found. The same method does not improve the bounds for four to seven primes (the reference product is too short).
 - **A two-member side forces 1418 primes** (v1.78.3; `prop:wangtwo`): if one side has two members, the other has at least 1416, so `|P ∪ Q| ≥ 1418` (before: 1414). The proof is H. Wang's note "Two-member sides in Erdős problem #307" (13 December 2026), included with his permission; we rederived it and re-ran every number in GP (`code/wang_two_member_check.gp`), and a second reader found no defect. Computer-assisted, not formalised, not refereed. At equality the side has u = 2 and at least three members exceed 10^200.
@@ -266,7 +267,7 @@ LICENSE        licence for the repository
 .gitignore     excludes private/, which never ships
 
 paper/   erdos307-core.pdf       — the paper (36 pp; the results)
-         erdos307-computational.pdf — the computational companion (55 pp; certificate, split sieve, pair sector)
+         erdos307-computational.pdf — the computational companion (57 pp; certificate, split sieve, pair sector)
          erdos307-obstructions.pdf  — the obstructions companion (39 pp; places, potentials, two closures)
          erdos307-analytic.pdf      — the analytic companion (48 pp; density theorem, square sieve)
          erdos307.tex            — the single source both are generated from
@@ -289,8 +290,8 @@ data/certs/   independently checkable ECPP primality certificates: the immune fa
   `lake env lean Check.lean` prints the axiom dependencies of 964 declarations across 139 of the 140 modules (the 140th, `KillData`, is
   generated data with no theorems, imported only by the second tier); run 2026-12-12 — everything there depends only on `propext, Classical.choice, Quot.sound` (no `sorryAx`), with no
   exceptions: there is no `native_decide` in the main library (the separate second tier uses it).
-  Coverage (`lean/COVERAGE.md`): 137 of 186 labelled results are *named* by a Lean file; under the strict rule (Lean proves
-  what the paper states, no unproved hypothesis) 85 of 186 are fully formalised; the others are listed there with the missing piece.
+  Coverage (`lean/COVERAGE.md`): 137 of 189 labelled results are *named* by a Lean file; under the strict rule (Lean proves
+  what the paper states, no unproved hypothesis) 85 of 189 are fully formalised; the others are listed there with the missing piece.
 - **Code:** Rust (`rustc -O -o NAME NAME.rs`) for the heavy computations, PARI/GP (`gp -q -f NAME.gp`)
   for primality and class-group work, and a few legacy Python 3 scripts (`sympy`, `numpy`).
 ### Repository provenance

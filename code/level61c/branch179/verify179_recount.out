@@ -1,0 +1,104 @@
+PASS generic cores lines: 3871701
+PASS generic sorted md5: bfbf3eb382346c7dabcfdb0c64e06f5e
+PASS sorted md5 vs STATE.md: bfbf3eb382346c7dabcfdb0c64e06f5e
+PASS rs: open total over 65 chunks: 557088
+PASS open_all lines: 557088
+PASS open_all duplicate lines: 0
+PASS open_all lines not in generic_cores: 0
+PASS open_all == cat rs/*.open: 192acc78aaed39c8a0cdb93ee568201a
+PASS wit_deep survivors == sum s1 lines: 680799
+PASS wheel groups DONE survivors 0: 32
+PASS wheel: sum of group cores = open_all (partition, each core in one group): 557088
+PASS plan mcA_0: 101
+PASS mcA_0: 101 of 101 block lines present
+PASS mcA_0 call files: 13
+PASS plan mcA_1: 96
+PASS mcA_1: 96 of 96 block lines present
+PASS mcA_1 call files: 12
+PASS plan mcR_0: 83
+PASS mcR_0: 83 of 83 block lines present
+PASS mcR_0 call files: 11
+PASS mcA_0+mcA_1+mcR_0 cores: 557088
+PASS union of mitm files == open_all (sorted md5): c3bec6d46edc7a6039d1baf13d7f1f7c
+generic BLOCK 'full' fields all 0: 0 nonzero; distinct hash fields: 0000000000000000 0025e20a4e4a2c77 008eefdf739ed0c5 00df28536957ce0b 012b94c88fcc348d 017cb5243e63a57d 0335110ef01e65ab 03ab3667903700ec 03d7becc1bd76e7c 0514ce9388a56693 054123f2fea1344c 0574c823e5070b8f 0688a93d837a615b 07f1048cf852d7cc 089d075a3799b9ec 0a2b1eaba46fffab 0b2a8efe251a640b 0cb31d15626d9f6d 0ebe336a55311ad6 0f121d194c4cbe3d 0fb2043998ea5d7a 0fde5ccbb69c5a02 10b4f009aaf973e4 114e215b47c137a1 12074d32357223ce 165f7a87f6afb24a 1818783a31179c45 1848fbff2cb0787c 1995c4c513b5c701 1a40528851d17729 1bf45b7c990a0ba2 1db7d9a862af2564 1e64b0b3c0c6da69 20de7aa0d20f2ee6 210f6e4256c4e402 23a435234692b294 267e03a8f68220ce 298130bdc31a0238 2ad3ee28b90acca7 2ae32015bcf56cb6 2b28ff5eaa1c8d9c 2d42d9d0b45c0cd4 2f52c9373abf108e 2f8a9af6df367e29 30f9f0fa296bb0f9 329bf292b50eff6f 33bab5bee0b1b43c 343f07bca8f3a0bb 359b930ba6c3015e 35fa3f792b463bd2 36cb701562aae884 36fb07cdef0900e8 37fa82dd209dcaca 3888df2f47bded6c 39d73b21f4d3f888 3ac7d5a5116b0e7f 3ae39b5ddaa8326a 3c2eb84e6b0baf20 3d1cdded246f352c 3dc18b3ec87348fe 3e03e4c853706e6e 3f7a440179a94594 407af0c745a169b6 41ed693f544b47e2 43965329c6dd9522 43bd65737711fb03 4461848fcccdf2cf 45962c2ed84147bc 46ced81aba6833ee 4801587f594703c3 4870aefc55863d4f 49a1d6166a44ef2d 4a4033ddf21e3fa2 4a4fd555f3e095b9 4a72cf2dc5cd5e11 4a95d3337083c269 4be6aff78b318b3c 4d5770b750382649 4db056dc539dfc18 4f923693eeefda38 4f99ae4962d0fe67 4ffac1303010a6c2 51365a650e7f24d1 530a53a6d36135a0 5371fe6770cf4f1f 54c95dd384b42a87 5653dd0c3202a238 5788be7533cb8dfe 57e878f2b94a8ca7 58736e2d9497bac6 595428533ae08e77 59a682c1af0c3822 5a3b59c1de921c94 5a888e93cee3fd25 5b8309eb6d770ced 5bd167ecb6d871b3 5f13a4dea935909d 5f9f1a2d0f359998 621c25dcc99daa80 63b09ba44fc0d411 6404976b47fb58b6 64ab19936c3109fc 65024e0f0573bd88 6506036c20cc1a6f 6507c9f1aa176229 653e6cef7dc1131a 654deb9e0ea128d1 66c64701240bd8c3 68109f6322a1156c 6824be80f2f0fb97 6a6dc35673f9458f 6aad2058f9faba29 6b2b951e2a2fe2b4 6b5b91f466bccd9d 6be01838628961e1 6d6da23e5958ed34 6e59581c955c5078 6f0e11276a2205df 6f5a55b745cb7dd0 7000d5099c7e13af 709b867ea53b0e79 70abd591b18abcc1 70dfa0413f79c06c 711a12bc00dc9a57 72ac4589071c8817 72ac8a9111524b75 7334451af3b0148d 73a1bf710130191c 7546b1fcc39b8dda 785b0a5808572cce 79ff88d8857a33d8 7d89e2ad85033c59 7fbe8f9316621866 8180f06973407584 81cd000e77721375 82e8c66dffbcffae 83c7ed0c200676c6 83f983c122971884 84cd3f93b35664c1 84e06e603e42ae27 85575a49926d37d4 8689bece5b6dc85e 87767d9a7b6de67f 879e27da48046939 880d928003db2f2e 880fb0b903f4f93e 888264fd570abca3 8979536e7440af80 89aa0e6fa5a74039 8b6ba4bfe1a5cde0 8c04d742f1dc0759 8e1e1ab6829c53b4 8e43407d2ef3d8eb 8f721fcd8542d054 8f954b4e6f968416 8facab67920f46d6 8fc61eefa89cc541 8ffc65572e8434fa 91bb9a1866534bd8 92b3bb0d8b6bf371 941093c6ce73ec8e 941e1dd43fecc06e 94c6364bdeba00e1 96486a8b1698c232 97c90f7b7ecc6c36 9b36ea76fa133484 9c2636f90bf9b5c1 9e59a74e564a3757 9e73fb14253eae1b 9f19b0ccce423f50 a07e690ffaf8f2d9 a217437a3988753e a244d543cfd3895e a27889cbe40c3897 a3ac430cb971ffbc a3b3f95c35b743fa a3dd79582cedeb02 a49f05b5bf1025d7 a6bdc9cf959f4b85 a82a0d017b620b55 a9ba614a56baa1d3 a9f5d56cbe364d88 aa5530c998b707d3 ab0e5bedc3c7b231 ab0f787748598a15 ab163aa68df3785a ad6d0036a6b95209 ad729c0edcc0f18c add36b9991498235 ae3699879fc8b4f3 b1027beb908815ae b177e2c7f219593e b1d2d2ebe6c81a91 b2307fb79c128afe b396d590b2012e87 b3e7541d0451208a b65688fd3155576b b703d504ee0a7eef b73a06404b7dbdbd bbd1998d628bc802 bc2233e88f088bb9 bd626994c5e00ea3 befea7874e008ad5 bf9281a23c118d0f c0b3c8bca9f10d25 c39d73cf326393b2 c481ddc1dbc3fccf c481f19fad8221e7 c4f5b6e9aa24b905 c5bceef031dd63cc c5bea30582165ddf c606bc9c0b8ad746 c63aa3a5326be85d c79dce981f272b34 c7b7bcb322fb5c9d c8e78beb7c3d0241 c9e6da1f95273c5b caf49ec48ac51bf9 cb341ec5ffc8bba5 cb9bc9b245d8db07 cc0edc37c8df5e51 cd3168f599c1437f cdce3c24488e6f98 cf7c7dbd1d01c761 d055a64bf2da08c1 d1629a8406ad6f03 d1e8e21f8d23c442 d280b657f9be51d1 d3a1111ad33fdddd d50807ce56685766 d50f8d4764c20f8f d5189459e0d75f6d d880acde2d55f42a d984e4bfd6bd1027 d9c47b2a4097b2fc da371b96f7c051dc dc9465ae47eea548 dd47b077f172e5d9 dda9ab94ca5083f0 ddcbb897ba4f7c5f de3f018b8e4813b7 df7dc647ab3ff95c e16a7d933ccd548b e224accb614024f0 e412fbc4989835ea e64d239ddc812b0e e9be61fa31fb26d3 ec43e248917dd728 eef6daab21a3fd07 f1a98d4f91d2edf0 f27bc99f658a4f72 f2922ed384c468ff f4758be9093c92fb f65f8d10bf6e6b01 f6726e2d827a4356 f694e04187ad6a81 f8245da92b8a4da0 f95cd7a5074dc89f fa34f5d8c97859ae fc2f2904d60bd966 fd48e02f4af2b0f0 fdbbbd2509c83b2c ff7aa27091b83237 
+generic: total blocks 280 ; call files 36 ; times.log ALL DONE: 1
+PASS tails s1/F1: 21 chunks, 40206 cores = cores.txt.n
+PASS tails s1/F1 sv.log surv 40206 == cores
+   s1/F1: wit_deep survivors 40206 open 32696
+PASS tails s1/F4: 20 chunks, 39333 cores = cores.txt.n
+PASS tails s1/F4 sv.log surv 39333 == cores
+   s1/F4: wit_deep survivors 39333 open 32111
+PASS tails s1/F5: 20 chunks, 38758 cores = cores.txt.n
+PASS tails s1/F5 sv.log surv 38758 == cores
+   s1/F5: wit_deep survivors 38758 open 31348
+PASS tails s1/F7: 20 chunks, 39311 cores = cores.txt.n
+PASS tails s1/F7 sv.log surv 39311 == cores
+   s1/F7: wit_deep survivors 39311 open 31920
+PASS tails s1/F9: 20 chunks, 38886 cores = cores.txt.n
+PASS tails s1/F9 sv.log surv 38886 == cores
+   s1/F9: wit_deep survivors 38886 open 31644
+PASS tails s1/F10: 40 chunks, 78867 cores = cores.txt.n
+PASS tails s1/F10 sv.log surv 78867 == cores
+   s1/F10: wit_deep survivors 78867 open 64257
+PASS tails s1/F12: 20 chunks, 39940 cores = cores.txt.n
+PASS tails s1/F12 sv.log surv 39940 == cores
+   s1/F12: wit_deep survivors 39940 open 32426
+PASS tails s1/F13: 21 chunks, 40287 cores = cores.txt.n
+PASS tails s1/F13 sv.log surv 40287 == cores
+   s1/F13: wit_deep survivors 40287 open 32770
+PASS tails s1/nc: 1 chunks, 1843 cores = cores.txt.n
+   s1/nc: wit_deep survivors 1843 open 1496
+PASS tails step-1 open total: 290668
+PASS mf files lines: 290668
+PASS mf union == concatenated s1 opens: 8a6bd706070d7a9d9dd780adcbd0ba0a
+PASS mitm/open_all == mf: 8a6bd706070d7a9d9dd780adcbd0ba0a
+PASS tails mf_0: 100 of 100 blocks FULL 0
+PASS tails mf_0 call files: 13
+   mf_0 cores in file: cores in file (h=179) 100000  selected (contain first 41 of SEQ, excl 0) 100000  sources 200000 slots 3200000 max slots/source 16  blocks 100  band_lo 3981182070595518464  build 7.8s
+PASS tails mf_1: 101 of 101 blocks FULL 0
+PASS tails mf_1 call files: 13
+   mf_1 cores in file: cores in file (h=179) 100000  selected (contain first 41 of SEQ, excl 0) 100000  sources 200000 slots 4212608 max slots/source 32  blocks 101  band_lo 3981182070595518464  build 7.6s
+PASS tails mf_2: 97 of 97 blocks FULL 0
+PASS tails mf_2 call files: 13
+   mf_2 cores in file: cores in file (h=179) 90668  selected (contain first 41 of SEQ, excl 0) 90668  sources 181502 slots 3965984 max slots/source 32  blocks 97  band_lo 3999196469105000448  build 6.1s
+tails mitm hash fields distinct: 0000000000000000 00438c096a9cb80e 011db14a19f10617 0240782da2301289 02be96413bebcf38 03b9553eaf622143 045376937019b170 0b53e38846857236 0e3bf1ea77596d32 0ea572e0687848cf 0ea8eec1710216fa 0f16538327e199a1 0f2888b50fa40c07 104661a7780315ff 11d3c217d2ef5636 13aeab422beea3dc 148f4f946c94697c 14a90bb513d445b1 14fec4fde2e025a8 150a8a5da4d09962 1530e79eb256fe1f 16000795dca4f506 16bfeea85c08fa20 1749852a609063b0 17e611fbac8e03ab 1833d91c9a81000f 1a4ff81b2ee09164 1b1e5128af963725 1c157b1ea0a51ceb 1f815981c2a4f651 200416fc9e635312 200eeff0a4e80089 20ca6d71511095ea 21583b9d133edf61 217006fd4bd3cdbe 21e85c3dd8abd446 221fe7649fde557c 239984e40b8da96e 25f13382b8e5e823 266bb499ff393b14 27684ef2ad295083 2886658816bf5ced 294613b75f49076a 2bb5bad9da930031 2cc62b286b8af61e 2ceb88e18430c107 2dc72930e489eb2d 2dd2958ceb73e9bb 3045c4de95de3880 336961e2e1ffedd2 33b92e6de2a98fa0 34302165e426c38a 34c0fca0aac02323 351a08b8c57c1693 36abab2a8340728e 370b37f5d9ff004d 376de65efab56941 37a6e2f0f340f57d 388eead082e17489 398e67e454e11283 3a6527e2a5445197 3c7336d068a117fb 3c858526e421b022 3ee5d0da7f629255 3eed3d4a156a79d2 41f0d193b82e06df 4240681046a9a1fa 4502ee4025dbb05c 455d11ed2e3b2a27 481b75b167468498 48829f903feb58bd 48a8f6cc8f83ec0c 48d1c5558b82ed94 4a1bce13e0fa2f87 4c037ccc1c4bc857 4c9265c064330da6 4e619237ff7a0972 4f3f77529fd5e7d5 4f544b9b569e50ba 4fafad460e50e1f8 50b085083eaf229d 514ec0d45b9020ba 52c6597b31109ccc 533f82bb5940e53f 5420fa4cae9d3076 543edba87371cf50 562a57906c7383fe 5687ac62ab5c1685 57e60fd2fb19966c 5818bfa05a845a9f 58253a5893052a27 582e897133b387a6 5bbe0175413424b5 5d378c9bcaed15c7 5dd0d0c35fdd96d8 5ddc0cd4e37e4963 5e147af1986dde69 5eb53321455817fa 5ed8fe18600103be 60723d8a2f0f45d9 61693052fbae7278 61a6b098ebb89900 61ef710355fc31f0 6333d238bea70850 6390eb92ca53aad3 63cb681f7c0819c7 650194e47bc91f29 678206196022c2c4 6a4bb59bee7cf8b9 6ab8a3cf71718a02 6aba7354ac6c0cb2 6b08a73812b1c4f7 6be18c46186c2902 6c45cec5d29055f0 6d205e566935fcec 6d4e0fa2bec7be7b 6e837c1183464b6c 6f5716e142abfe0e 6ff147a78e2b77b7 7164de76fbc63a1d 71b5ccabee9f1bdb 73e82ead24c73b88 75fd3d0f14f8d125 78279db3cb434f52 798f6fb7b0b8249d 7a11e620da0193d8 7a704c8493368494 7ba86d8205e506f4 7bf04a365fde00e6 7c4132f2ce32eb4b 7ca80366233464cc 7ea5c5810b033610 7f0e1e16cdb8e05a 807e1a27689c0343 81203bacb0684e18 815fbc84bf7b54d3 82f0b21cf0b5b56f 8552a5e57b7f5295 86c793248dbac495 883fb6966bf829d7 88532ef2f83796f8 89329a49ce88164e 8af22c966652cbee 8d8dfbf5918d4999 8daae05389cef32b 8de5641dd04d4704 909b248a4098a21b 91611c530d2f0f26 9201a527d7e5be1d 94456f33d5184c5b 945d159d540ddd58 9a7a8a7768d9db06 9aed344c23051ea2 9b5c16d127720685 a057823ba019a730 a0deb5370af9013a a1e7037d1356f8b1 a2b5f6d6bddda4ba a3f19da76a61d010 a4049aa904aaa2e9 a780845629d49529 a79bd7b7e67f19a3 a934811c5b63f66c a96b617571d82b82 a9cae3c02224595d ae445453d02e7534 ae84d8941d4bdd89 af0cdb1a4e45a19c afbdd006c5798d64 afd817fc567d6fa9 b1cc4d9d87a4629e b4e091511e01746c b526b325baf58148 b5760d7d21a752be b5fd4ad1936f1532 b60a319fbd96bed8 b70c0be900956715 b801dd694d79c87c b826c38aec0c0424 b8a8554b9fdf3acc bac12285fb38b3e1 bc547dacdfb39356 bc83e89b78c00ac5 bdd9eb2ff2f49db9 c14b9c2b9c1a9391 c25f0a7bfba6b209 c2852c9cb6f49d55 c287e6197e55276d c2c6004c83957c3f c2f383b66901ef06 c42d6e781f0adba4 c46d025fc83c9252 c4a5d5e684404150 c5515bd6d7f16651 c55d9998113de9b1 c5c175157174716e c68c42f7cde9a06b c6aa8666a99e2dbd c6d14bfbe76dadf1 c6f5d575f95132e5 c7b2ae5f8cfff872 c9a8ff1388e5a4dd ca00287681577d18 cab0036bd5e4ed43 cac2df77f3ce6d65 cae2aca216cfad7d cbf654826b5d9507 cc7ff3ac9c577a5a cd966cf3d6b0d9aa cee3696f5b5e8eab cef9177c5da60d19 d054d31232cb898e d09615634f194dbf d14729d08f553d5f d1fd3d647eb29db4 d31a6bdb2a5adbaf d3b2283d5c332d47 d5019596e10c238a d5e7d35de7ced296 d694152b1671b348 d7cc761df47a422f d82ef3e1eb77abfd d8c320ed9d51c88e d97cd9da4c5b77c6 da12cda79b7c5ef7 da6b11cadf1072b0 dc1277d99d7e9f45 dc921714c7b69c8d de05be281c5225bd df4bac03e2b83b7d df6fe657bd93c229 df9b76299cabc6f1 e0512eaa6261019e e1a42881be66c266 e4240ff373351b5e e4b7ac1868d943d1 e4dbf254d5756777 e5a88c3a6b94f7f9 e5cc7ec92a9116ff e6693c13bfb0b58e e6c293adde0d7314 e72a99a61bc0f603 e7b3904e88dff9d3 e961ada05970b27d ea4b4dbbd89ac108 eac0976dca9bbbd4 eb4800a93bcdd670 eb4ccf6d79482b38 ebefca8ca9ed1be9 ebf42fe5895c2f09 ecb4192093606a90 ecce8d6c09d10b2a ece95e0a80e24ad1 ee4bccc8aae03146 efea1afdf02b54ad f043d18654694e5e f129b2b13b6e2e5a f2d486aed41e6bd7 f4aad611d99ab79c f5140c0461caf732 f656cf0370ffc377 f6daf6c65cb3f280 f7951cd82397a18f f8490e83c319a5a3 f8579d4c9f6cf502 f914e20cfe4d28e2 faeeb86ed2f094d4 fb2db745502efa33 fe14ae14f08a23f7 fe1761e4870a5d00 fe21d93c9cf7c8aa ffe7dc74f940a801 
+PASS tails mid/F1: 19 chunks, 36604 cores
+PASS tails mid/F4: 18 chunks, 35538 cores
+PASS tails mid/F5: 18 chunks, 35241 cores
+PASS tails mid/F7: 18 chunks, 35789 cores
+PASS tails mid/F9: 18 chunks, 35605 cores
+PASS tails mid/F10: 36 chunks, 71383 cores
+PASS tails mid/F12: 18 chunks, 35878 cores
+PASS tails mid/F13: 19 chunks, 36425 cores
+PASS band F1 edge 64 RESULT
+PASS band F1: 64/64 offsets .in/.res/.ex consistent
+   band F1: SURV/hit lines in res: 0
+PASS band F4 edge 64 RESULT
+PASS band F4: 64/64 offsets .in/.res/.ex consistent
+   band F4: SURV/hit lines in res: 0
+PASS band F5 edge 64 RESULT
+PASS band F5: 64/64 offsets .in/.res/.ex consistent
+   band F5: SURV/hit lines in res: 0
+PASS band F7 edge 64 RESULT
+PASS band F7: 64/64 offsets .in/.res/.ex consistent
+   band F7: SURV/hit lines in res: 0
+PASS band F9 edge 64 RESULT
+PASS band F9: 64/64 offsets .in/.res/.ex consistent
+   band F9: SURV/hit lines in res: 0
+PASS band F10 edge 64 RESULT
+PASS band F10: 64/64 offsets .in/.res/.ex consistent
+   band F10: SURV/hit lines in res: 0
+PASS band F12 edge 64 RESULT
+PASS band F12: 64/64 offsets .in/.res/.ex consistent
+   band F12: SURV/hit lines in res: 0
+PASS band F13 edge 64 RESULT
+PASS band F13: 64/64 offsets .in/.res/.ex consistent
+   band F13: SURV/hit lines in res: 0
+PASS subcritical: 99 cores, survivors 0
+PASS sub groups: 32
+TOTAL failures: 0
+ALLPASS
+
+real	1m2.156s
+user	0m23.787s
+sys	0m32.033s

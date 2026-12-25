@@ -1,0 +1,2 @@
+enumeration F=173 nf=40 nk=39 X=10000000000 mod4=1 mod8=0 leaves=737458509 supercritical=49958 (n1 mod4 = 0,1,2,3: [12699, 6466, 12274, 18519]) dead_by_mod4=18519 subcritical=737408551 stored=0 t=38.1s
+DONE mode=runs X=10000000000 F=173 mod4=1 shard=0/1 cap=16000000 W_stored=0 blocks=15 probes=74483897985 bithits=2170917527 fpass=278648384 keyhits=2056086 f128=0 full=0 qalive=0 tprobe=0.0s ns/probe(stored W only)=0.00 maxrss=909MB t=2716.9s
