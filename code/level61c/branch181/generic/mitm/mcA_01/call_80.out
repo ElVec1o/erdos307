@@ -1,0 +1,25 @@
+cores in file (h=181) 209529  selected (contain first 41 of SEQ, excl 0) 209529  sources 420994 slots 32905024 max slots/source 512  blocks 98  band_lo 3990189269850259456  build 9.0s
+BLOCK 80 slabs 8192 nL 4619268718 nQ 20062464 win 52703564 pre 364365 exact 81919 full 0 hash 32e86116dffb015b tq 2.2 tl 24.1 tk 0.6 wall 27.0
+DONE blocks [80, 81) of 98  KL 41 LCUT 2000000000000 cores 209529  slabs 8192 nL 4619268718 nQ 20062464 win 52703564 pre 364365 exact 81919 FULL 0  cpu: tq 2.2 tl 24.1 tk 0.6  wall 35.9s
+cores in file (h=181) 209529  selected (contain first 41 of SEQ, excl 0) 209529  sources 420994 slots 32905024 max slots/source 512  blocks 98  band_lo 3990189269850259456  build 8.9s
+BLOCK 81 slabs 8192 nL 4613683418 nQ 11730936 win 30037077 pre 209278 exact 47586 full 0 hash 1959ec347d291fa0 tq 1.6 tl 19.5 tk 0.3 wall 21.4
+DONE blocks [81, 82) of 98  KL 41 LCUT 2000000000000 cores 209529  slabs 8192 nL 4613683418 nQ 11730936 win 30037077 pre 209278 exact 47586 FULL 0  cpu: tq 1.6 tl 19.5 tk 0.3  wall 30.4s
+cores in file (h=181) 209529  selected (contain first 41 of SEQ, excl 0) 209529  sources 420994 slots 32905024 max slots/source 512  blocks 98  band_lo 3990189269850259456  build 8.7s
+BLOCK 82 slabs 8192 nL 4607935340 nQ 6555117 win 16398768 pre 114956 exact 26469 full 0 hash 92fbf5c0d95835da tq 1.0 tl 16.9 tk 0.2 wall 18.2
+DONE blocks [82, 83) of 98  KL 41 LCUT 2000000000000 cores 209529  slabs 8192 nL 4607935340 nQ 6555117 win 16398768 pre 114956 exact 26469 FULL 0  cpu: tq 1.0 tl 16.9 tk 0.2  wall 26.9s
+cores in file (h=181) 209529  selected (contain first 41 of SEQ, excl 0) 209529  sources 420994 slots 32905024 max slots/source 512  blocks 98  band_lo 3990189269850259456  build 8.8s
+BLOCK 83 slabs 8192 nL 4602003342 nQ 3600415 win 8794307 pre 61911 exact 14345 full 0 hash 252a2dedf3c7195b tq 0.7 tl 15.8 tk 0.1 wall 16.6
+DONE blocks [83, 84) of 98  KL 41 LCUT 2000000000000 cores 209529  slabs 8192 nL 4602003342 nQ 3600415 win 8794307 pre 61911 exact 14345 FULL 0  cpu: tq 0.7 tl 15.8 tk 0.1  wall 25.4s
+cores in file (h=181) 209529  selected (contain first 41 of SEQ, excl 0) 209529  sources 420994 slots 32905024 max slots/source 512  blocks 98  band_lo 3990189269850259456  build 8.7s
+BLOCK 84 slabs 8192 nL 4595900535 nQ 1868487 win 4467536 pre 31896 exact 7441 full 0 hash 9e2e1de85c8772e9 tq 0.5 tl 14.6 tk 0.1 wall 15.2
+DONE blocks [84, 85) of 98  KL 41 LCUT 2000000000000 cores 209529  slabs 8192 nL 4595900535 nQ 1868487 win 4467536 pre 31896 exact 7441 FULL 0  cpu: tq 0.5 tl 14.6 tk 0.1  wall 23.8s
+cores in file (h=181) 209529  selected (contain first 41 of SEQ, excl 0) 209529  sources 420994 slots 32905024 max slots/source 512  blocks 98  band_lo 3990189269850259456  build 8.5s
+BLOCK 85 slabs 8192 nL 4589617379 nQ 956243 win 2234859 pre 16250 exact 3874 full 0 hash 9e0b12d0b1de4b1f tq 0.4 tl 13.8 tk 0.1 wall 14.3
+DONE blocks [85, 86) of 98  KL 41 LCUT 2000000000000 cores 209529  slabs 8192 nL 4589617379 nQ 956243 win 2234859 pre 16250 exact 3874 FULL 0  cpu: tq 0.4 tl 13.8 tk 0.1  wall 22.8s
+cores in file (h=181) 209529  selected (contain first 41 of SEQ, excl 0) 209529  sources 420994 slots 32905024 max slots/source 512  blocks 98  band_lo 3990189269850259456  build 8.8s
+BLOCK 86 slabs 8192 nL 4583170550 nQ 456448 win 1047651 pre 7535 exact 1757 full 0 hash 724bf2d6b03f5ff0 tq 0.3 tl 11.7 tk 0.0 wall 12.0
+DONE blocks [86, 87) of 98  KL 41 LCUT 2000000000000 cores 209529  slabs 8192 nL 4583170550 nQ 456448 win 1047651 pre 7535 exact 1757 FULL 0  cpu: tq 0.3 tl 11.7 tk 0.0  wall 20.8s
+cores in file (h=181) 209529  selected (contain first 41 of SEQ, excl 0) 209529  sources 420994 slots 32905024 max slots/source 512  blocks 98  band_lo 3990189269850259456  build 9.4s
+BLOCK 87 slabs 8192 nL 4576553805 nQ 214827 win 482551 pre 3493 exact 848 full 0 hash f6755c586cabdae0 tq 0.2 tl 9.6 tk 0.0 wall 9.8
+DONE blocks [87, 88) of 98  KL 41 LCUT 2000000000000 cores 209529  slabs 8192 nL 4576553805 nQ 214827 win 482551 pre 3493 exact 848 FULL 0  cpu: tq 0.2 tl 9.6 tk 0.0  wall 19.3s
+FULL 0 (per-block calls, blocks 80..88)

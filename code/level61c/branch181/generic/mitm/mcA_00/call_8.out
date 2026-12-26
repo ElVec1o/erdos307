@@ -1,0 +1,25 @@
+cores in file (h=181) 209529  selected (contain first 41 of SEQ, excl 0) 209529  sources 420908 slots 19625520 max slots/source 128  blocks 104  band_lo 3963167672086036480  build 11.2s
+BLOCK 8 slabs 6527 nL 3614663667 nQ 13970 win 24265 pre 475 exact 108 full 0 hash 6f0514feae69f29b tq 0.1 tl 11.1 tk 0.0 wall 11.2
+DONE blocks [8, 9) of 104  KL 41 LCUT 2000000000000 cores 209529  slabs 6527 nL 3614663667 nQ 13970 win 24265 pre 475 exact 108 FULL 0  cpu: tq 0.1 tl 11.1 tk 0.0  wall 22.4s
+cores in file (h=181) 209529  selected (contain first 41 of SEQ, excl 0) 209529  sources 420908 slots 19625520 max slots/source 128  blocks 104  band_lo 3963167672086036480  build 11.0s
+BLOCK 9 slabs 7997 nL 4435993615 nQ 35147 win 61829 pre 1220 exact 314 full 0 hash ca4ec2260219a333 tq 0.1 tl 10.7 tk 0.0 wall 10.9
+DONE blocks [9, 10) of 104  KL 41 LCUT 2000000000000 cores 209529  slabs 7997 nL 4435993615 nQ 35147 win 61829 pre 1220 exact 314 FULL 0  cpu: tq 0.1 tl 10.7 tk 0.0  wall 21.9s
+cores in file (h=181) 209529  selected (contain first 41 of SEQ, excl 0) 209529  sources 420908 slots 19625520 max slots/source 128  blocks 104  band_lo 3963167672086036480  build 9.2s
+BLOCK 10 slabs 8189 nL 4549841725 nQ 79265 win 141536 pre 2732 exact 708 full 0 hash 4a0cdf5b3850e336 tq 0.1 tl 10.4 tk 0.0 wall 10.5
+DONE blocks [10, 11) of 104  KL 41 LCUT 2000000000000 cores 209529  slabs 8189 nL 4549841725 nQ 79265 win 141536 pre 2732 exact 708 FULL 0  cpu: tq 0.1 tl 10.4 tk 0.0  wall 19.8s
+cores in file (h=181) 209529  selected (contain first 41 of SEQ, excl 0) 209529  sources 420908 slots 19625520 max slots/source 128  blocks 104  band_lo 3963167672086036480  build 8.9s
+BLOCK 11 slabs 8192 nL 4558738475 nQ 175779 win 320210 pre 6252 exact 1629 full 0 hash 5fca73c0daa15777 tq 0.1 tl 11.1 tk 0.0 wall 11.3
+DONE blocks [11, 12) of 104  KL 41 LCUT 2000000000000 cores 209529  slabs 8192 nL 4558738475 nQ 175779 win 320210 pre 6252 exact 1629 FULL 0  cpu: tq 0.1 tl 11.1 tk 0.0  wall 20.2s
+cores in file (h=181) 209529  selected (contain first 41 of SEQ, excl 0) 209529  sources 420908 slots 19625520 max slots/source 128  blocks 104  band_lo 3963167672086036480  build 8.9s
+BLOCK 12 slabs 8192 nL 4565800411 nQ 370209 win 689860 pre 13131 exact 3559 full 0 hash 5430882c219209d1 tq 0.2 tl 12.1 tk 0.0 wall 12.4
+DONE blocks [12, 13) of 104  KL 41 LCUT 2000000000000 cores 209529  slabs 8192 nL 4565800411 nQ 370209 win 689860 pre 13131 exact 3559 FULL 0  cpu: tq 0.2 tl 12.1 tk 0.0  wall 21.3s
+cores in file (h=181) 209529  selected (contain first 41 of SEQ, excl 0) 209529  sources 420908 slots 19625520 max slots/source 128  blocks 104  band_lo 3963167672086036480  build 10.3s
+BLOCK 13 slabs 8192 nL 4572690275 nQ 741821 win 1408294 pre 26546 exact 7401 full 0 hash 5c8b356612bf8988 tq 0.3 tl 13.1 tk 0.1 wall 13.5
+DONE blocks [13, 14) of 104  KL 41 LCUT 2000000000000 cores 209529  slabs 8192 nL 4572690275 nQ 741821 win 1408294 pre 26546 exact 7401 FULL 0  cpu: tq 0.3 tl 13.1 tk 0.1  wall 23.7s
+cores in file (h=181) 209529  selected (contain first 41 of SEQ, excl 0) 209529  sources 420908 slots 19625520 max slots/source 128  blocks 104  band_lo 3963167672086036480  build 10.2s
+BLOCK 14 slabs 8192 nL 4579412075 nQ 1456860 win 2826430 pre 52570 exact 15090 full 0 hash 35e89a5210098cb1 tq 0.4 tl 15.8 tk 0.1 wall 16.3
+DONE blocks [14, 15) of 104  KL 41 LCUT 2000000000000 cores 209529  slabs 8192 nL 4579412075 nQ 1456860 win 2826430 pre 52570 exact 15090 FULL 0  cpu: tq 0.4 tl 15.8 tk 0.1  wall 26.5s
+cores in file (h=181) 209529  selected (contain first 41 of SEQ, excl 0) 209529  sources 420908 slots 19625520 max slots/source 128  blocks 104  band_lo 3963167672086036480  build 9.1s
+BLOCK 15 slabs 8192 nL 4585960977 nQ 2703302 win 5365998 pre 98149 exact 29179 full 0 hash 7780c77c22cc479a tq 0.6 tl 17.9 tk 0.2 wall 18.7
+DONE blocks [15, 16) of 104  KL 41 LCUT 2000000000000 cores 209529  slabs 8192 nL 4585960977 nQ 2703302 win 5365998 pre 98149 exact 29179 FULL 0  cpu: tq 0.6 tl 17.9 tk 0.2  wall 27.8s
+FULL 0 (per-block calls, blocks 8..16)

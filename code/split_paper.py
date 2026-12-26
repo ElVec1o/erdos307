@@ -97,7 +97,7 @@ enumeration and a tail sieve, one for each of two ranges of the tail. It is comp
 only partly formalised: the split enumeration is not in Lean. A part of level~$61$ is excluded as well: no
 solution of that size has its \emph{core} (the primes on the side of its largest prime, that prime
 excepted, multiplied together) in either of two explicit families; this too is computer--assisted, is not formalised, and does not close level~$61$.
-By further computations of our own, every solution with $|P\cup Q|=61$ contains every prime up to $179$, and neither
+By further computations of our own, every solution with $|P\cup Q|=61$ contains every prime up to $181$, and neither
 of its members has exactly $k$ primes for $5\le k\le13$ (the case $k=6$ by hand), so each member has between $14$
 and $47$ primes.
 A heuristic model and a breeder form for

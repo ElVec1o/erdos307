@@ -1,0 +1,25 @@
+cores in file (h=181) 209529  selected (contain first 41 of SEQ, excl 0) 209529  sources 420908 slots 19625520 max slots/source 128  blocks 104  band_lo 3963167672086036480  build 9.3s
+BLOCK 24 slabs 8192 nL 4637092049 nQ 202860716 win 512568409 pre 7866291 exact 2939467 full 0 hash 1edfc465547b7c59 tq 13.8 tl 60.8 tk 8.0 wall 82.6
+DONE blocks [24, 25) of 104  KL 41 LCUT 2000000000000 cores 209529  slabs 8192 nL 4637092049 nQ 202860716 win 512568409 pre 7866291 exact 2939467 FULL 0  cpu: tq 13.8 tl 60.8 tk 8.0  wall 91.9s
+cores in file (h=181) 209529  selected (contain first 41 of SEQ, excl 0) 209529  sources 420908 slots 19625520 max slots/source 128  blocks 104  band_lo 3963167672086036480  build 9.7s
+BLOCK 25 slabs 8192 nL 4641902701 nQ 289040080 win 755065913 pre 11279944 exact 4318106 full 0 hash 57ced38a8aa17426 tq 18.0 tl 64.2 tk 11.7 wall 94.0
+DONE blocks [25, 26) of 104  KL 41 LCUT 2000000000000 cores 209529  slabs 8192 nL 4641902701 nQ 289040080 win 755065913 pre 11279944 exact 4318106 FULL 0  cpu: tq 18.0 tl 64.2 tk 11.7  wall 103.7s
+cores in file (h=181) 209529  selected (contain first 41 of SEQ, excl 0) 209529  sources 420908 slots 19625520 max slots/source 128  blocks 104  band_lo 3963167672086036480  build 9.2s
+BLOCK 26 slabs 8192 nL 4646537280 nQ 402572707 win 1089713061 pre 15828556 exact 6188575 full 0 hash 1c94a1a96b004224 tq 24.9 tl 66.1 tk 15.9 wall 107.0
+DONE blocks [26, 27) of 104  KL 41 LCUT 2000000000000 cores 209529  slabs 8192 nL 4646537280 nQ 402572707 win 1089713061 pre 15828556 exact 6188575 FULL 0  cpu: tq 24.9 tl 66.1 tk 15.9  wall 116.1s
+cores in file (h=181) 209529  selected (contain first 41 of SEQ, excl 0) 209529  sources 420908 slots 19625520 max slots/source 128  blocks 104  band_lo 3963167672086036480  build 9.9s
+BLOCK 27 slabs 8192 nL 4650998229 nQ 549966327 win 1544857189 pre 21805824 exact 8715481 full 0 hash 64fb95e2b79f297e tq 32.8 tl 67.6 tk 22.1 wall 122.5
+DONE blocks [27, 28) of 104  KL 41 LCUT 2000000000000 cores 209529  slabs 8192 nL 4650998229 nQ 549966327 win 1544857189 pre 21805824 exact 8715481 FULL 0  cpu: tq 32.8 tl 67.6 tk 22.1  wall 132.4s
+cores in file (h=181) 209529  selected (contain first 41 of SEQ, excl 0) 209529  sources 420908 slots 19625520 max slots/source 128  blocks 104  band_lo 3963167672086036480  build 9.3s
+BLOCK 28 slabs 8192 nL 4655282289 nQ 735693244 win 2149427872 pre 29454634 exact 12001265 full 0 hash 73f5f561ce0313ec tq 42.4 tl 68.7 tk 30.5 wall 141.6
+DONE blocks [28, 29) of 104  KL 41 LCUT 2000000000000 cores 209529  slabs 8192 nL 4655282289 nQ 735693244 win 2149427872 pre 29454634 exact 12001265 FULL 0  cpu: tq 42.4 tl 68.7 tk 30.5  wall 150.9s
+cores in file (h=181) 209529  selected (contain first 41 of SEQ, excl 0) 209529  sources 420908 slots 19625520 max slots/source 128  blocks 104  band_lo 3963167672086036480  build 9.2s
+BLOCK 29 slabs 8192 nL 4659395731 nQ 966280011 win 2942074929 pre 39106076 exact 16240456 full 0 hash 360454a7a438b4d1 tq 54.2 tl 69.9 tk 40.4 wall 164.5
+DONE blocks [29, 30) of 104  KL 41 LCUT 2000000000000 cores 209529  slabs 8192 nL 4659395731 nQ 966280011 win 2942074929 pre 39106076 exact 16240456 FULL 0  cpu: tq 54.2 tl 69.9 tk 40.4  wall 173.7s
+cores in file (h=181) 209529  selected (contain first 41 of SEQ, excl 0) 209529  sources 420908 slots 19625520 max slots/source 128  blocks 104  band_lo 3963167672086036480  build 10.0s
+BLOCK 30 slabs 8192 nL 4663338708 nQ 1244518621 win 3958354262 pre 50976279 exact 21561275 full 0 hash 19e71de499307d8f tq 64.9 tl 71.9 tk 53.9 wall 190.7
+DONE blocks [30, 31) of 104  KL 41 LCUT 2000000000000 cores 209529  slabs 8192 nL 4663338708 nQ 1244518621 win 3958354262 pre 50976279 exact 21561275 FULL 0  cpu: tq 64.9 tl 71.9 tk 53.9  wall 200.7s
+cores in file (h=181) 209529  selected (contain first 41 of SEQ, excl 0) 209529  sources 420908 slots 19625520 max slots/source 128  blocks 104  band_lo 3963167672086036480  build 10.0s
+BLOCK 31 slabs 8192 nL 4667097663 nQ 1574971991 win 5245759369 pre 65365786 exact 28107510 full 0 hash f10d273339203887 tq 84.7 tl 73.0 tk 67.3 wall 225.1
+DONE blocks [31, 32) of 104  KL 41 LCUT 2000000000000 cores 209529  slabs 8192 nL 4667097663 nQ 1574971991 win 5245759369 pre 65365786 exact 28107510 FULL 0  cpu: tq 84.7 tl 73.0 tk 67.3  wall 235.1s
+FULL 0 (per-block calls, blocks 24..32)

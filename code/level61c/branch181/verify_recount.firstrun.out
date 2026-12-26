@@ -1,0 +1,177 @@
+H=181 CORE_N=60 CANDB=6400
+PASS stage0 H: 181
+PASS stage0 CORE_N: 60
+PASS stage0 CANDB: 6400
+PASS generic cores lines = stage0 NSUP: 4537145
+PASS generic_cores md5 (file order) = stage0 SUPMD5: b22177540335a3680f5ec9e794eca88b
+FAIL generic sorted md5 = generic/sorted.md5: got 6e3e329f58706cbe0c571fc7a3c25a66 expected b22177540335a3680f5ec9e794eca88b
+PASS every core line has 60 primes (awk NF): 0
+PASS STATE prep line: cores: 4537145
+PASS STATE prep line: chunks: 76
+PASS rs chunk files present: 76
+rs: s1 total 767180 cert total 138594 open total 628586 over 76 chunks
+PASS STATE Cprep line open total: 628586
+PASS open_all lines: 628586
+PASS open_all duplicate lines: 0
+PASS open_all lines not in generic_cores: 0
+PASS open_all == cat rs/*.open: 7cc37490d1ac923601ece119856ee6fe
+PASS chunk lines: every s1 core is a generic core (cat rs/*.s1 vs generic_cores subset): 0
+PASS wit_deep survivors == sum s1 lines: 767180
+PASS wheel groups DONE survivors 0 (of 32): 32
+PASS wheel: sum of group cores = open total (partition): 628586
+wheel skip fields:    1 0    1 1    1 2    1 3    1 4    1 5    1 6    1 7    1 8    1 9    1 10    1 11    1 12    1 13    1 14    1 15    1 16    1 17    1 18    1 19    1 20    1 21    1 22    1 23    1 24    1 25    1 26    1 27    1 28    1 29    1 30    1 31 
+PASS plan mcA_00 (STATE Cprep blocks field 1): 104
+PASS mcA_00: 104 of 104 block lines present
+PASS mcA_00 b*.line files: 104
+PASS mcA_00 call files: 13
+PASS mcA_00 'cores in file' header = file lines: 209529
+PASS plan mcA_01 (STATE Cprep blocks field 2): 98
+PASS mcA_01: 98 of 98 block lines present
+PASS mcA_01 b*.line files: 98
+PASS mcA_01 call files: 13
+PASS mcA_01 'cores in file' header = file lines: 209529
+PASS plan mcA_02 (STATE Cprep blocks field 3): 96
+PASS mcA_02: 96 of 96 block lines present
+PASS mcA_02 b*.line files: 96
+PASS mcA_02 call files: 12
+PASS mcA_02 'cores in file' header = file lines: 209528
+PASS mitm files cores total: 628586
+PASS union of mitm files == open_all (sorted md5): 1bc90a351362729205571df3cce3588b
+generic BLOCK 'full' fields nonzero: 0; distinct hash fields: 279
+generic: total blocks 298 ; call files 38 ; times.log ALL DONE: 1
+PASS live families (live.txt) vs mod4 files: 12
+PASS tails s1/F2: 20 chunks, 39275 cores = cores.txt.n
+PASS tails s1/F2 core md5 file: 7d56b571890ade67101a699e4722f387
+PASS tails s1/F2 sv.log surv 39275 == cores
+   s1/F2: wit_deep survivors 39275 open 31897
+PASS tails s1/F3: 20 chunks, 39603 cores = cores.txt.n
+PASS tails s1/F3 core md5 file: b60024050504fdc4ab4410a8dce4abbc
+PASS tails s1/F3 sv.log surv 39603 == cores
+   s1/F3: wit_deep survivors 39603 open 32293
+PASS tails s1/F6: 20 chunks, 39995 cores = cores.txt.n
+PASS tails s1/F6 core md5 file: 0ba1ae86d0669eb238702ee7107d360d
+PASS tails s1/F6 sv.log surv 39995 == cores
+   s1/F6: wit_deep survivors 39995 open 32446
+PASS tails s1/F8: 20 chunks, 39302 cores = cores.txt.n
+PASS tails s1/F8 core md5 file: 0f559ce71249f5090dd31909f4ece8f8
+PASS tails s1/F8 sv.log surv 39302 == cores
+   s1/F8: wit_deep survivors 39302 open 32042
+PASS tails s1/F10: 20 chunks, 39690 cores = cores.txt.n
+PASS tails s1/F10 core md5 file: 549565a6d96e452260bb22de1c9acfaa
+PASS tails s1/F10 sv.log surv 39690 == cores
+   s1/F10: wit_deep survivors 39690 open 32250
+PASS tails s1/F11: 20 chunks, 39475 cores = cores.txt.n
+PASS tails s1/F11 core md5 file: 89390a67cf4512db0b5399aa9c66b378
+PASS tails s1/F11 sv.log surv 39475 == cores
+   s1/F11: wit_deep survivors 39475 open 32102
+PASS tails s1/F14: 20 chunks, 38260 cores = cores.txt.n
+PASS tails s1/F14 core md5 file: d95cd729e09065a1b3ddc73c9a323234
+PASS tails s1/F14 sv.log surv 38260 == cores
+   s1/F14: wit_deep survivors 38260 open 31044
+PASS tails s1/F15: 20 chunks, 39777 cores = cores.txt.n
+PASS tails s1/F15 core md5 file: 3e49545e537cdedefe7a935656742e6a
+PASS tails s1/F15 sv.log surv 39777 == cores
+   s1/F15: wit_deep survivors 39777 open 32239
+PASS tails s1/F16: 20 chunks, 39644 cores = cores.txt.n
+PASS tails s1/F16 core md5 file: e7a82d939696a3f8416098d742d1b8dc
+PASS tails s1/F16 sv.log surv 39644 == cores
+   s1/F16: wit_deep survivors 39644 open 32161
+PASS tails s1/F18: 20 chunks, 39041 cores = cores.txt.n
+PASS tails s1/F18 core md5 file: 255d0ec26dc3cd5293abb925fd5f53ff
+PASS tails s1/F18 sv.log surv 39041 == cores
+   s1/F18: wit_deep survivors 39041 open 31703
+PASS tails s1/F20: 40 chunks, 78964 cores = cores.txt.n
+PASS tails s1/F20 core md5 file: 77428833cf1d6609f28400055cf3f372
+PASS tails s1/F20 sv.log surv 78964 == cores
+   s1/F20: wit_deep survivors 78964 open 64127
+PASS tails s1/F21: 20 chunks, 38774 cores = cores.txt.n
+PASS tails s1/F21 core md5 file: 0158f4d59e673776e189b19fc98717ca
+PASS tails s1/F21 sv.log surv 38774 == cores
+   s1/F21: wit_deep survivors 38774 open 31396
+PASS tails s1/nc: 4 chunks, 6259 cores = cores.txt.n
+PASS tails s1/nc core md5 file: 70d1f14791df3f9b36e670266556be4c
+   s1/nc: wit_deep survivors 6259 open 5003
+PASS STATE T1Cprep open total: 420703
+PASS tails step-1 open total: 420703
+PASS mf union == concatenated s1 opens (same order): d44157d69ccdb7e19ff7abd199960520
+PASS mitm/open_all == mf: d44157d69ccdb7e19ff7abd199960520
+PASS tails plan mf_0 (STATE T1Cprep blocks field 1): 104
+PASS tails mf_0: 104 of 104 blocks FULL 0
+PASS tails mf_0 k files: 104
+PASS tails mf_0 call files: 13
+PASS tails mf_0 'cores in file' = file lines: 100000
+PASS tails plan mf_1 (STATE T1Cprep blocks field 2): 104
+PASS tails mf_1: 104 of 104 blocks FULL 0
+PASS tails mf_1 k files: 104
+PASS tails mf_1 call files: 13
+PASS tails mf_1 'cores in file' = file lines: 100000
+PASS tails plan mf_2 (STATE T1Cprep blocks field 3): 100
+PASS tails mf_2: 100 of 100 blocks FULL 0
+PASS tails mf_2 k files: 100
+PASS tails mf_2 call files: 13
+PASS tails mf_2 'cores in file' = file lines: 100000
+PASS tails plan mf_3 (STATE T1Cprep blocks field 4): 104
+PASS tails mf_3: 104 of 104 blocks FULL 0
+PASS tails mf_3 k files: 104
+PASS tails mf_3 call files: 13
+PASS tails mf_3 'cores in file' = file lines: 100000
+PASS tails plan mf_4 (STATE T1Cprep blocks field 5): 53
+PASS tails mf_4: 53 of 53 blocks FULL 0
+PASS tails mf_4 k files: 53
+PASS tails mf_4 call files: 7
+PASS tails mf_4 'cores in file' = file lines: 20703
+tails mitm distinct hash fields: 425; nonzero full: 0
+PASS tails mid/F2: 18 chunks, 35659 cores
+PASS tails mid/F3: 18 chunks, 35458 cores
+PASS tails mid/F6: 18 chunks, 35968 cores
+PASS tails mid/F8: 18 chunks, 35199 cores
+PASS tails mid/F10: 18 chunks, 35949 cores
+PASS tails mid/F11: 18 chunks, 35731 cores
+PASS tails mid/F14: 18 chunks, 34672 cores
+PASS tails mid/F15: 18 chunks, 35874 cores
+PASS tails mid/F16: 18 chunks, 35770 cores
+PASS tails mid/F18: 18 chunks, 34959 cores
+PASS tails mid/F20: 36 chunks, 71476 cores
+PASS tails mid/F21: 18 chunks, 34974 cores
+PASS band F2 edge 64 RESULT
+PASS band F2: 64/64 offsets .in/.res/.ex consistent
+   band F2: SURV/hit lines in res: 0
+PASS band F3 edge 64 RESULT
+PASS band F3: 64/64 offsets .in/.res/.ex consistent
+   band F3: SURV/hit lines in res: 0
+PASS band F6 edge 64 RESULT
+PASS band F6: 64/64 offsets .in/.res/.ex consistent
+   band F6: SURV/hit lines in res: 0
+PASS band F8 edge 64 RESULT
+PASS band F8: 64/64 offsets .in/.res/.ex consistent
+   band F8: SURV/hit lines in res: 0
+PASS band F10 edge 64 RESULT
+PASS band F10: 64/64 offsets .in/.res/.ex consistent
+   band F10: SURV/hit lines in res: 0
+PASS band F11 edge 64 RESULT
+PASS band F11: 64/64 offsets .in/.res/.ex consistent
+   band F11: SURV/hit lines in res: 0
+PASS band F14 edge 64 RESULT
+PASS band F14: 64/64 offsets .in/.res/.ex consistent
+   band F14: SURV/hit lines in res: 0
+PASS band F15 edge 64 RESULT
+PASS band F15: 64/64 offsets .in/.res/.ex consistent
+   band F15: SURV/hit lines in res: 0
+PASS band F16 edge 64 RESULT
+PASS band F16: 64/64 offsets .in/.res/.ex consistent
+   band F16: SURV/hit lines in res: 0
+PASS band F18 edge 64 RESULT
+PASS band F18: 64/64 offsets .in/.res/.ex consistent
+   band F18: SURV/hit lines in res: 0
+PASS band F20 edge 64 RESULT
+PASS band F20: 64/64 offsets .in/.res/.ex consistent
+   band F20: SURV/hit lines in res: 0
+PASS band F21 edge 64 RESULT
+PASS band F21: 64/64 offsets .in/.res/.ex consistent
+   band F21: SURV/hit lines in res: 0
+PASS band families dirs: 12
+PASS subcritical: 125 cores, survivors 0; cores 125 max ymax+1 LIM 21928882514
+PASS sub groups: 32
+DONE L 21928882514 cores 125 cand 11851853 p1 2845676 p2 688568 survivors 0 elapsed 0.8s (skip 0)
+PASS tails/DONE exists: 1
+TOTAL failures: 1

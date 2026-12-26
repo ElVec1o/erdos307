@@ -33,8 +33,8 @@ authors:
   - family-names: Bonfioli
     given-names: Vico
     email: vicobonfioli@gmail.com
-version: 1.78.6
-date-released: '2026-12-25'
+version: 1.78.7
+date-released: '2026-12-26'
 type: software
 license: MIT
 repository-code: "https://github.com/ElVec1o/erdos307"

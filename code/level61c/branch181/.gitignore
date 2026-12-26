@@ -1,0 +1,20 @@
+# not in git: compiled programs (rebuild: rustc -O), the queue state, and the large raw data (about 4 GB; the runs are repeatable with qctl.sh)
+/bin/
+/q/
+/generic/generic_cores.txt
+/generic/open_all.txt
+/generic/rs/
+/generic/chunks/
+/generic/mcA_00
+/generic/mcA_01
+/generic/mcA_02
+/stage0/near.txt.sup
+/tails/s1/
+/tails/mid/
+/tails/mitm/
+/tails/band/
+/tails/sub/
+/tails/w/
+*.part
+*.pid
+.DS_Store

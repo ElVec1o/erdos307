@@ -29,7 +29,7 @@
        on products of prime--reciprocal sums}
 \author{Vico Bonfioli\thanks{\texttt{vicobonfioli@gmail.com}.
   See the acknowledgments for a candid note on the use of AI assistance in this work.}}
-\date{Version 1.78.6\quad 25 December 2026}
+\date{Version 1.78.7\quad 26 December 2026}
 
 \begin{document}
 \maketitle
@@ -67,7 +67,7 @@ Proposition~\ref{prop:level60closed}).
 Part of level~$61$ is also excluded, by a computer--assisted argument: no solution of that size has its \emph{core} in either of two explicit families, the core being the
 product of the primes on the side of the largest prime, that prime excepted; other cores are not treated.
 By our own branch computations, also computer--assisted, every solution with $|P\cup Q|=61$ contains every prime up
-to $179$ (Corollary~\ref{cor:l61n179}), and, by further computer--assisted runs (the case $k=6$ by hand), neither
+to $181$ (Corollary~\ref{cor:l61n181}), and, by further computer--assisted runs (the case $k=6$ by hand), neither
 member of such a solution has exactly $k$ primes for $5\le k\le13$ (Proposition~\ref{prop:l61sides}); with our
 bounds for two, three and four primes, each member has between $14$ and $47$ primes (Corollary~\ref{cor:l61sizes}).
 Level~$61$ is not closed.
@@ -2348,11 +2348,11 @@ Phillips \cite{Phillips2026} state that an all--odd solution needs at least $141
 the $1412$ of Theorem~\ref{thm:parity}; we recomputed the linear system over $\mathbb F_2$ on which
 this rests and obtain the same contradiction at $1412$. Royce \cite{Royce2026} also states that at
 level $61$ every prime up to $139$ lies in $P\cup Q$, extending the bound $73$ of
-Lemma~\ref{lem:coreforced}. We have not run his programs. His statement came first; Subsection~\ref{sec:level61height} obtains the same statement later, by our own computation and without using his, and extends it to the primes up to $179$ (Corollary~\ref{cor:l61n179}).
+Lemma~\ref{lem:coreforced}. We have not run his programs. His statement came first; Subsection~\ref{sec:level61height} obtains the same statement later, by our own computation and without using his, and extends it to the primes up to $181$ (Corollary~\ref{cor:l61n181}).
 Proposition~\ref{prop:level61cores} uses none of these statements.
 \end{remark}
 
-\subsection{Level $61$: a height bound, every prime up to $179$, and the sizes of the two members}\label{sec:level61height}
+\subsection{Level $61$: a height bound, every prime up to $181$, and the sizes of the two members}\label{sec:level61height}
 
 This subsection adds computer--assisted statements about $|U|=61$. They are independent of
 Proposition~\ref{prop:level61cores}. None closes level $61$, and none of the computer--assisted ones is formalised.
@@ -2885,7 +2885,7 @@ those of Proposition~\ref{prop:l61branches}, whose items (a), (b), (d), (e) appl
 \item[(f)] The proof has had one independent reading of its case table (no gap found after the repairs recorded in
  \texttt{code/level61c/branch173/COVERAGE.md}). The script \texttt{verify.sh} of that directory re-reads the logs and
  recounts the chain of numbers above; it does not re-run the programs.
-\item[(g)] The branch $179$ is Proposition~\ref{prop:l61n179}; nothing is claimed for the branches with least omitted prime $181$ or more.
+\item[(g)] The branches $179$ and $181$ are Propositions~\ref{prop:l61n179} and~\ref{prop:l61n181}; nothing is claimed for the branches with least omitted prime $191$ or more.
 
 \end{itemize}
 
@@ -2913,9 +2913,9 @@ $61$--prime solution contains every prime up to $139$. We have not run his progr
 his statement is independent of the computation above and is not used in it. Our enumeration agrees with his counts
 $1$, $4$, $50$, $27{,}819$, $39{,}113$ at $h=107,109,113,137,139$ (we did not compare the counts at $127$ and $131$) and with his first two steps at $139$
 ($23{,}825$ cores killed by a Jacobi symbol, $6{,}272$ left after prime witnesses). Level $61$ is not closed: the
-branches with least omitted prime above $179$ are not treated (Corollary~\ref{cor:l61n179}). From $173$ on a branch contains $59$--sets of mass
+branches with least omitted prime above $181$ are not treated (Corollary~\ref{cor:l61n181}). From $173$ on a branch contains $59$--sets of mass
 above $2$, so that two primes of $U$ are not bounded by mass: the branch $173$ has two such sets after the law modulo $4$
-(Proposition~\ref{prop:l61n173}), the branch $179$ has eight (Proposition~\ref{prop:l61n179}), and the branches from $181$ on remain (Remark~\ref{rem:l61modfour}).
+(Proposition~\ref{prop:l61n173}), the branch $179$ has eight (Proposition~\ref{prop:l61n179}), the branch $181$ has twelve (Proposition~\ref{prop:l61n181}), and the branches from $191$ on remain (Remark~\ref{rem:l61modfour}).
 
 
 
@@ -2990,7 +2990,7 @@ $0$ violations; $32$ of $32$ class plants; $20$ of $20$ plants in the meet--in--
 of the meet--in--the--middle were checked present and identical between the block files and the call logs, not recomputed. The independent
 meet--in--the--middle used for the edge of the branch $173$ was not ported. (d$'$) Primality of cofactors in the root search rests on PARI/GP's
 \texttt{isprime} (no certificates). (e$'$) Bookkeeping was recounted from the raw files by a separate script (\texttt{VERIFICATION.md}: $76$ checks, $0$
-failures; the law modulo $4$ applied to the $37$ families with $0$ mismatches); the proof has not had an independent reading of its case table. Nothing is claimed for the branches with least omitted prime $181$ or more.
+failures; the law modulo $4$ applied to the $37$ families with $0$ mismatches); the proof has not had an independent reading of its case table. The branch $181$ is Proposition~\ref{prop:l61n181}; nothing is claimed for the branches with least omitted prime $191$ or more.
 
 \begin{corollary}\label{cor:l61n179}
 Every solution with $|U|=61$ contains every prime up to $179$.
@@ -2999,7 +2999,7 @@ Every solution with $|U|=61$ contains every prime up to $179$.
 By Corollary~\ref{cor:l61n173}, $U$ contains every prime up to $173$. If it omitted $179$, it would contain every prime
 below $179$ and omit $179$, against Proposition~\ref{prop:l61n179}.
 \end{proof}
-Level $61$ is not closed: the branches with least omitted prime above $179$ are not treated.
+Level $61$ is not closed: the branches with least omitted prime above $181$ are not treated (Corollary~\ref{cor:l61n181}).
 
 \begin{proposition}[A height bound at level $61$, second form]\label{prop:l61height1e10}
 No solution with $|U|=61$ has $\max U\le10^{10}$.
@@ -3016,6 +3016,79 @@ For each of the $873$, PARI/GP (\texttt{qexact.gp}, from the definitions) confir
 \end{proof}
 \emph{Limits.} This rests on Corollary~\ref{cor:l61n173} and Lemma~\ref{lem:l61mod4tails} and so on every limit of Proposition~\ref{prop:l61n173}. Each of the two programs
 was run once at full scale; they differ in the join and in the filters but share the enumeration idea and the final test, and no test on a true solution exists.
+
+\begin{proposition}[The branch omitting $181$]\label{prop:l61n181}
+No solution with $|U|=61$ contains every prime below $181$ and omits $181$.
+\end{proposition}
+
+The proof follows that of Proposition~\ref{prop:l61n179}, with other numbers; only what differs is stated. Here $U$
+contains the $41$ primes up to $179$ and $20$ primes above $181$ (the least is $191$); $y=\max U$, $M=U\setminus\{y\}$, $u=\max M$,
+$W=M\setminus\{u\}=\{p\le179\}\cup F$ with $F$ a set of $18$ primes above $181$, and $T^{*}=6\times10^{6}$. Lemma~\ref{lem:l61mod4tails} applies
+unchanged. This proof uses Proposition~\ref{prop:l61height1e10} (row $2'$).
+
+\emph{The families.} The $59$--sets $W$ with $S(W)>2$ are $21$, and those with $2-1/6400<S(W)<2$ are $30$. Both lists are
+computed twice: in exact rational arithmetic (\texttt{tails/fam.gp}, a pruned depth--first search, with a bound on the largest prime
+of $W$ from the $17$ smallest primes above $181$) and by an independent fixed--point search over the primes up to
+$4000$ without that bound (\texttt{tails/src/famcount.rs}); the two agree set by set. By Lemma~\ref{lem:l61mod4tails}, $9$ of the $21$
+($n_1(W)=27$) and $12$ of the $30$ admit no completion; the other $12$ and $18$ are \emph{live}. For the $12$ live sets with $S(W)>2$, $n_1(W)\equiv2\pmod4$ for
+ten (both free primes $\equiv3\pmod4$), $n_1(W)\equiv0$ for one (both $\equiv1$) and $n_1(W)\equiv1$ for one (one free prime of each class).
+
+\emph{The cases.} Every solution of the branch falls in one of the rows of Proposition~\ref{prop:l61n179}, with these numbers.
+\[
+\begin{array}{l|l|l}
+ & \text{condition} & \text{disposed of by}\\\hline
+1 & S(M)\le2-10^{-8} & y<10^{8}:\ \text{Proposition~\ref{prop:l61height}}\\
+2 & 2-10^{-8}<S(M)<2,\ u\le6400 & 125\ \text{cores: wheel to } 21{,}928{,}882{,}514\\
+2' & 2-10^{-8}<S(M)<2,\ u>6400 & 43\ \text{cores: Lemma~\ref{lem:l61mod4tails}, or Proposition~\ref{prop:l61height1e10}}\\
+3 & S(M)>2,\ u\le6400 & 4{,}537{,}145\ \text{cores: witnesses, root search, wheel, meet--in--the--middle}\\
+4 & S(M)>2,\ u>6400,\ S(W)<2 & 18\ \text{live sets: } 6{,}259\ \text{cores, the same steps}\\
+5 & S(W)>2,\ u\le3{,}000{,}030 & 12\ \text{live sets: sieve on } u,\ \text{then the same steps}\\
+6 & S(W)>2,\ 3{,}000{,}030<u\le T^{*},\ 1/u+1/y\ge2/T^{*} & \text{sieve on } u,\ \text{then wheel to } y\le3.0001\times10^{11}\\
+7 & S(W)>2,\ 1/u+1/y<2/T^{*} & \text{band scan over the splits of } W
+\end{array}
+\]
+The rows are exhaustive for the reason given for Proposition~\ref{prop:l61n173}: if $S(M)>2$ and $u>6400$ then
+$S(W)>2-1/6400$, so $W$ is one of the $51$ sets above (rows 4 to 7). In row 2$'$, the primes $u>6400$ with $2-10^{-8}<S(W)+1/u<2$ for
+some one of the $30$ near sets $W$ number $43$ (\texttt{tails/sliver.gp}, exact rationals); each has $y\le1/(2-S(M))\le2{,}692{,}953{,}577<10^{10}$. Of these, $24$ are excluded by
+Lemma~\ref{lem:l61mod4tails} (with $u$ fixed modulo $4$, no class of $y$ gives $n_1(W)+e\equiv2\pmod4$), and the other $19$ (with $y\le1{,}669{,}904{,}055$) by Proposition~\ref{prop:l61height1e10}; none is left open.
+
+\emph{Rows 2, 3 and 4.} The $4{,}537{,}145$ cores of row 3 (md5 of the list $\texttt{b2217754}\dots$, in
+\texttt{stage0/COUNT}) were enumerated by one program (\texttt{nearh\_count.rs}, candidates up to $6400$, as for the
+branch $179$); witnesses below $10^{6}$ (\texttt{wit\_deep.gp}) leave $767{,}180$, and the root search of
+Lemma~\ref{lem:l61root} closes $138{,}594$ of these, leaving $628{,}586$ ($76$ certificate chunks, all verified by
+\texttt{rs\_verify.gp}, $0$ problems). On these the wheel for $y\le2\times10^{12}$ ($32$ groups) leaves no
+candidate, and the meet--in--the--middle (\texttt{mitm\_tail.rs}) for $y>2\times10^{12}$ finishes all $298$ blocks ($104+98+96$) with no pair. The $125$ cores of
+row 2 have $y\le1/(2-S(M))<21{,}928{,}882{,}514$ (the exact maximum, computed in GP), and the wheel to $21{,}928{,}882{,}514$ leaves none. The $6{,}259$ cores of row 4
+are the cores $W\cup\{u\}$ with $W$ a live set of $S(W)<2$ and $6400<u<1/(2-S(W))$; they pass through the same steps with the cores of row 5.
+
+\emph{Rows 5 and 6: the sieve on $u$.} For each of the $12$ live sets $W$ with $S(W)>2$, the sieve of
+Proposition~\ref{prop:l61n173} (\texttt{tails/src/usieve.rs}, with the class of $u$ modulo $4$
+fixed by $n_1(W)$ or left free for the set with one free prime of each class) leaves $38{,}260$ to $39{,}995$ primes $u\le3{,}000{,}030$ for each
+of the eleven sets with the class of $u$ fixed and $78{,}964$ for the other, and
+$34{,}672$ to $35{,}968$ and $71{,}476$ primes $u\in(3{,}000{,}030,T^{*}]$ (the middle range). The cores of rows 4 and 5 left after witnesses and root search
+number $420{,}703$; the wheel to $2\times10^{12}$ leaves no candidate and the meet--in--the--middle finishes all
+$465$ blocks ($104+104+100+104+53$) with no pair. The cores of row 6 go through witnesses and root search, and then the wheel to the bound above, which leaves no candidate.
+
+\emph{Row 7: the band scan.} Exactly as for the branch $179$ (\texttt{tails/mkband.gp}, \texttt{tails/src/bandscan30.rs}, split $21\,|\,23$, stride $64$): $12$ sets $\times\,64$ offsets, $0$ hits and
+$0$ survivors, every written line rechecked in exact integers (\texttt{tails/exact.gp}); the sliver below the top of the window (the
+edge) was rescanned with all filters off for each set and the $64$ offsets: no hit and no survivor. \qed
+
+\emph{Checks and limits.} The limits (a$'$) to (e$'$) of Proposition~\ref{prop:l61n179} apply here, with these changes. The programs are
+those of the branch $179$ made to read the branch from one file (\texttt{H.conf}) and to stop on any input of the wrong size or branch; \texttt{mitm\_tail.rs} replaces \texttt{mitm173.rs} and \texttt{mitm\_opt.rs}. Before the full run it was compared with
+\texttt{mitm\_fast} of the branch $167$ (identical block lines on $300$ generic cores), with plants ($20$ of $20$ found, in the wheel and the meet--in--the--middle, on generic and on two--tail cores) and, for the band scan, with
+plants ($48$ of $48$ without filters, $48$ of $48$ class--correct plants kept, all class and residue mutants dropped, filters on and off: $0$ violations). Bookkeeping was recounted from the raw files by a separate script
+(\texttt{VERIFICATION.md}: $145$ checks, $0$ failures; \texttt{rs\_verify.gp} on $76$ of $76$ chunks; the law modulo $4$ applied to the $51$ families with $0$ mismatches, the law itself being taken from Lemma~\ref{lem:l61mod4tails}). The block hashes were checked present and equal, not recomputed.
+The enumeration of the cores of rows 2 to 4 has one implementation; the wheel, the meet--in--the--middle and the band scan have one implementation each at full scale; primality of cofactors rests on PARI/GP's \texttt{isprime}; the proof has not had an independent reading of its case table; and it depends on
+Proposition~\ref{prop:l61height1e10} for $19$ cores of row 2$'$. Nothing is claimed for the branches with least omitted prime $191$ or more.
+
+\begin{corollary}\label{cor:l61n181}
+Every solution with $|U|=61$ contains every prime up to $181$.
+\end{corollary}
+\begin{proof}[Proof \textup{(computer--assisted)}]
+By Corollary~\ref{cor:l61n179}, $U$ contains every prime up to $179$. If it omitted $181$, it would contain every prime
+below $181$ and omit $181$, against Proposition~\ref{prop:l61n181}.
+\end{proof}
+Level $61$ is not closed: the branches with least omitted prime above $181$ are not treated.
 
 \begin{remark}[Two--tail supports and the law modulo $4$]\label{rem:l61modfour}
 In the proof of Proposition~\ref{prop:l61height}, call a supercritical $W$ (of $59$ primes, $S(W)>2$) a
