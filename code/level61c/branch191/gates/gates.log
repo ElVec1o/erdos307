@@ -1,0 +1,82 @@
+== loud stops (wrong h, wrong core size, mixed lines) ==
+PASS synj2 on h=181 cores with BRANCH_H=191 stops loudly (rc 101: thread 'main' (211023048) panicked at synj2.rs:55:29:)
+PASS mitm_tail on h=181 cores with BRANCH_H=191 stops loudly (rc 101: thread 'main' (211023061) panicked at mitm_tail.rs:56:9:)
+PASS wheel on h=181 cores with BRANCH_H=191 stops loudly (rc 101: thread 'main' (211023075) panicked at wheel.rs:42:9:)
+PASS BRANCH_H=181 on the 191 cores: synj2 stops
+PASS BRANCH_H=181 on the 191 cores: mitm_tail stops
+PASS BRANCH_H=181 on a 191 W file: usieve_prod stops (usieve_prod: W must be 59 ascending primes without h = 181)
+PASS BRANCH_H unset: synj2 stops
+PASS BRANCH_H unset: mitm_tail stops
+PASS CORE_N=61: synj2 stops
+PASS CORE_N=61: mitm_tail stops
+PASS mixed-size line: synj2 stops
+PASS mixed-size line: mitm_tail stops
+PASS folder not named branch191 stops in hconf.sh
+PASS H.conf H=181 in branch181x folder gives K=19 (derive works; the Rust tools then refuse 191 files)
+== synj2 (stage B engine) ==
+PASS synj2 plants 60/60 at h=191, 300 cores, L 3e6
+PASS brute-force identity (      56 survivors)
+PASS pi(1e8) - 40 = 5761415 primes tested (h=191 key primes are the 41 odd primes below 191)
+PASS two ranges [1,5e7] + [5e7+1,1e8] = 3001094 + 2760321 = 5761415 (tiling rule used by Bs units)
+== usieve_prod (S2) vs usieve (old bound); T=1e9 survivors subset ==
+PASS usieve_prod T=6e6 byte-identical to usieve (old) on F1, u in [193, 3000901]:    39563 survivors
+PASS T=1e9 survivors subset of T=6e6 survivors: 29716 of 39563 (F1, DONE cls 1 T 1000000000 u in [193, 3000901] cand 108283 surv 29716)
+== tails step 1 without wit_deep: rs_run on the chunk = wit_deep + rs_run ==
+PASS mkcores 400 tails cores
+PASS open set identical with and without wit_deep (325 open of 400; wit_deep survivors 400); rs DONE: 1
+== mitm_tail at LCUT=8e12 (plants, plan, range call with threads) ==
+plan 300 cores at LIM 2e12: blocks 109
+plan 300 cores at LIM 8e12: blocks 109
+PASS mitm_tail LIM 8e12 NT 2: plants PLANT found 20 of 20 (filter off, flavor 0)
+PASS range call blocks 3..5 with NT 2: 2 BLOCK lines, FULL 0
+PASS range call (NT 2) BLOCK lines = two single-block calls (NT 1), hash included
+== queue (mini, sample of 20000 real h=191 cores): fault -> retry x2 -> ALARM; pause; kill/restart ==
+PASS injected failure: unit retried (try 1,2) then ALARM after 3 failures: Mon Dec 28 00:27:11 +07 2026 unit Bs_00 failed 3 times (see q/retry/Bs_00.log.*) retry-count 3
+PASS after ALARM every worker exited (live workers 0 after 601 s; supervisor alive: no)
+hconf: WARNING H_OVERRIDE=191 replaces H.conf (H=191); tests only
+hconf: WARNING H_OVERRIDE=191 replaces H.conf (H=191); tests only
+PASS pause: running units drained, none new start (done       19 ->       19 over 45 s, claims 0, queue not finished)
+hconf: WARNING H_OVERRIDE=191 replaces H.conf (H=191); tests only
+PASS kill: claims cleared,       19 units done are kept
+PASS restart after kill: queue runs to Cfin AND Tfin (tails units enabled) (      55 units done); tail of log: 2026-12-28 01:07:49 done Tfin in 0s
+PASS units done: A 4/4, Bs 4/4, C 4; Bfin: ranges 4 tile [1, 1000000000], cores 1445, primes tested 50847494, survivors 0
+PASS queue call_0 (after kill/restart, NT 2) BLOCK lines = direct NT 1 call
+G1b chunk 00: g1 DONE cores 472 X 3000000 closed: wit 48 J 0 A 1 B 2 open 421 HIT 0 wall 0 s; verify: g1_verify: 51 certificates (wit 48 J 0 A/B 3), bad 0
+open_all     1445 of 20000; C times.log:
+ALL DONE Mon Dec 28 01:06:24 +07 2026
+hconf: WARNING H_OVERRIDE=191 replaces H.conf (H=191); tests only
+branch H=191: units done 55 of 55 (units of stage C appear after Cprep, tails units after Tprep)
+  prep: 1/1
+  Tprep: 1/1
+  Tsv_: 2/2
+  TB_: 4/4
+  TE_: 1/1
+  A_: 4/4
+  Afin: 1/1
+  Bs_: 4/4
+  Bfin: 1/1
+  Cgate: 1/1
+== tails units through the queue (TEST_LIVE=1: family F1, T*_F = 3.5e6, U1_F = 1750307; G2 passes of 2 files of 1000 cores; H1=1) ==
+PASS tails unit Tprep done
+PASS tails unit Tsv_F1 done
+PASS tails unit Tsv_nc done
+PASS tails unit Tgate done
+PASS tails unit T1Cprep done
+PASS tails unit Tsub done
+PASS tails unit Tfin done
+PASS tails units T1A_*: 11 done
+PASS tails units T1S_*: 4 done
+PASS tails units T1C_*: 10 done
+PASS tails units TB_F1_*: 4 done
+PASS tails units TE_F1*: 1 done
+PASS F1 stamps (step 1, band) = table row 3500000 1750307
+PASS STATE: Tgate passed line
+- 2026-12-28 00:25 h191 tails: Tprep: families recounted (GP exact and famcount): 104 with S > 2 (61 live), 113 near (68 live); stage0 truncated loops 217 agree; U1 default 3000901 (S4), per-family T*/U1 table frozen, 61 rows; binaries built
+- 2026-12-28 00:26 h191 tails: Tsv_F1: step-1 (u <= U1_F = 1750307, T*_F = 3500000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 1750307] cand 65752 surv 18009
+- 2026-12-28 00:56 h191 tails: T1Cprep: 14068 open step-1 cores (all groups) in 5 files, 5 G2 pass(es) of at most 2 files, KL 41, H1 1, LIM 1000000000, blocks 106 67 67 67 67 
+- 2026-12-28 00:57 h191 tails: Tgate passed: mitm_g2h1 H1=0 == mitm_tail (blocks 3, 12), H1=1 == old join + mod-8 predicate (n8/hash8), plants 20 of 20, on 300 tails open cores, KL 41, LIM 1000000000
+FAIL tails T1C unit failed once (injected one-shot, armed from the start, fires at the first T1C run call) and was retried to success: unit [T1C_p00_000] done yes, retry log: mitm_g2h1 p00 blocks 0..4 failed 
+-- verify_recount.sh on the mini folder (test knobs TEST_LIVE, TEST_MAXBLK exported) --
+40
+TOTAL: FAIL 0
+SUMMARY PASS 46 FAIL 1

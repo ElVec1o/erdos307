@@ -1,0 +1,9 @@
+FILEINFO 0 tails/gate.part/g.txt cores 300 selected 300
+MEM model bytes: list 672661504 cores 418800 (300 cores) slots+sources 158400 total 0.67 GB  H1 false files 1
+cores in file (h=191) 300  selected (contain first 41 of SEQ, excl 0) 300  sources 600 slots 9600 max slots/source 16  blocks 106  band_lo 3954160472831295488  build 2.2s
+BLOCK 12 slabs 6827 nL 3799220692 nQ 14107 win 5758 pre 123 exact 23 full 0 hash 230dd653469904cd tq 0.0 tl 9.1 tk 0.0 wall 9.2
+BF 12 0 exact 23 full 0 hash 230dd653469904cd
+BF8 12 0 n8 11 hash8 f73ca39cff153232
+ENDBLK 12
+DONE blocks [12, 13) of 106  KL 41 LCUT 8000000000000 cores 300  slabs 6827 nL 3799220692 nQ 14107 win 5758 pre 123 exact 23 FULL 0  cpu: tq 0.0 tl 9.1 tk 0.0  wall 11.3s
+DONEF file 0 exact 23 full 0 hash 230dd653469904cd n8 11 hash8 f73ca39cff153232

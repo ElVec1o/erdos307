@@ -1,0 +1,87 @@
+# STATE of branch191 (log; newest last)
+- 2026-12-27 built as a parameterised clone of branch181 with plan-A pieces; NOT launched.  Source: build191/PLAN.md.
+- 2026-12-27 gates.sh run at tiny sizes; see READY.md
+- 2026-12-27 15:10 integration: S3 (per-family T*, table capped F101-F104 at 1.2e7), G2+H1 (tails T1C passes via bin/mitm_g2h1, Tgate, generic stays mitm_tail), guard 8 GB, verify_recount ported.  Backup ../branch191.pre_integration.  qlist: see gates/qlist.out.  NOT launched, no commit.  BLOCKER: synj2 u16 cores cannot read tails cores (T1S); see READY.md A-D.
+- 2026-12-27 15:5x synj2 wide cores: u32 core storage (bound 2^32), gates_wide.sh 27/27, dumpc option, mutants 7-9; gates.sh queue mini edited (worker-exit poll, one G2 pass, one-shot fault after Tgate); full gates.sh run IN PROGRESS (gates/gates.log); gates_alarm.sh not yet run; NOT launched, no commit.  See READY.md update.
+- 2026-12-27 21:15 wide cores + queue mini to Tfin + verify_recount 40/0 + g2_check rename bug fixed + loud plan failures + source-count pass sizing (gates_srccap 8/8); gates.sh run 7 pending (the one-shot retry line); NOT launched, no commit.  READY.md rewritten.
+- 2026-12-27 23:00 one-shot wrapper final fix (matches every run call except Tgate sample), hand-validated; synj2 bench 750k cores 74-81 ns/prime, RSS 0.21 GB; gates.sh last full run PASS 46 FAIL 1 (the one-shot line only); no commit, not launched.
+- 2026-12-27 23:20 F104 probe (probe_f104/RESULTS.txt): band offset 31 CPU 0.0633 core-h at T*=2e7, 0.0918 at 1.2e7, 0.257 at 6e6; Tsv_F104 at U1 1e7 47 s.
+- 2026-12-27 band model refit: Tprep awk parse fix (S-2 'mant E-n') + BAND_GT6E6=0.70 for T>6e6; qlist 191 TOTAL 177.8 -> 166.5 core-h (ESTIMATE); old output gates/qlist.out.before_band_refit, new gates/qlist.out.refit; tails/bandplan.txt is regenerated at Tprep (not touched).
+- 2026-12-27 23:5x plan B quiet bench (build191/gonogo/bench_quiet/RESULTS.txt): KL44 block CPU 349 s (list 337) vs 1841 loaded; tq 0.14 ms/core; B about 128 core-h only if the 2^20 source packing is widened.
+- 2026-12-28 run 8: gates.sh 46/1 (predicate of the one-shot line was wrong, fixed and re-evaluated on the mini: pass), srccap 8/8: all gates pass; one-shot T1C retry confirmed end to end.  Not launched, no commit.
+- 2026-12-28 07:03 h191 tails: Tprep: families recounted (GP exact and famcount): 104 with S > 2 (61 live), 113 near (68 live); stage0 truncated loops 217 agree; U1 default 3000901 (S4), per-family T*/U1 table frozen, 61 rows; binaries built
+- 2026-12-28 07:04 h191 tails: Tsv_F1: step-1 (u <= U1_F = 1750307, T*_F = 3500000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 1750307] cand 65752 surv 18009
+- 2026-12-28 07:04 h191 tails: Tsv_F4: step-1 (u <= U1_F = 2000401, T*_F = 4000000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 2000401] cand 74408 surv 20828
+- 2026-12-28 07:05 h191 tails: Tsv_F5: step-1 (u <= U1_F = 2000401, T*_F = 4000000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 2000401] cand 74408 surv 20457
+- 2026-12-28 15:26 h191 prep: generic cores 9454471, 95 chunks of 100000, md5 6ee0ecfae111387f88f5155951a32df0
+- 2026-12-28 15:26 h191 tails: Tsv_F7: step-1 (u <= U1_F = 2000401, T*_F = 4000000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 2000401] cand 74408 surv 20899
+- 2026-12-28 15:26 h191 tails: Tsv_F9: step-1 (u <= U1_F = 2250507, T*_F = 4500000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 2250507] cand 82955 surv 23110
+- 2026-12-28 15:27 h191 tails: Tsv_F10: step-1 (u <= U1_F = 2250507, T*_F = 4500000, witnesses <= 1000000000) DONE cls 0 T 1000000000 u in [193, 2250507] cand 166048 surv 46669
+- 2026-12-28 15:27 h191 tails: Tsv_F12: step-1 (u <= U1_F = 2250507, T*_F = 4500000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 2250507] cand 82955 surv 22424
+- 2026-12-28 15:28 h191 tails: Tsv_F13: step-1 (u <= U1_F = 2250507, T*_F = 4500000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 2250507] cand 82955 surv 22619
+- 2026-12-28 15:28 h191 tails: Tsv_F17: step-1 (u <= U1_F = 2250507, T*_F = 4500000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 2250507] cand 82955 surv 22589
+- 2026-12-28 15:29 h191 tails: Tsv_F19: step-1 (u <= U1_F = 2250507, T*_F = 4500000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 2250507] cand 82955 surv 22605
+- 2026-12-28 15:29 h191 tails: Tsv_F20: step-1 (u <= U1_F = 2250507, T*_F = 4500000, witnesses <= 1000000000) DONE cls 3 T 1000000000 u in [193, 2250507] cand 83091 surv 22511
+- 2026-12-28 15:30 h191 tails: Tsv_F24: step-1 (u <= U1_F = 2250507, T*_F = 4500000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 2250507] cand 82955 surv 22987
+- 2026-12-28 15:30 h191 tails: Tsv_F22: step-1 (u <= U1_F = 2250507, T*_F = 4500000, witnesses <= 1000000000) DONE cls 0 T 1000000000 u in [193, 2250507] cand 166048 surv 46989
+- 2026-12-28 15:31 h191 tails: Tsv_F25: step-1 (u <= U1_F = 2500626, T*_F = 5000000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 2500626] cand 91420 surv 25040
+- 2026-12-28 15:31 h191 tails: Tsv_F26: step-1 (u <= U1_F = 2500626, T*_F = 5000000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 2500626] cand 91420 surv 25320
+- 2026-12-28 15:32 h191 tails: Tsv_F27: step-1 (u <= U1_F = 2500626, T*_F = 5000000, witnesses <= 1000000000) DONE cls 3 T 1000000000 u in [193, 2500626] cand 91624 surv 25105
+- 2026-12-28 15:32 h191 tails: Tsv_F28: step-1 (u <= U1_F = 2500626, T*_F = 5000000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 2500626] cand 91420 surv 24365
+- 2026-12-28 15:33 h191 tails: Tsv_F30: step-1 (u <= U1_F = 2500626, T*_F = 5000000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 2500626] cand 91420 surv 25063
+- 2026-12-28 15:33 h191 tails: Tsv_F31: step-1 (u <= U1_F = 2500626, T*_F = 5000000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 2500626] cand 91420 surv 25432
+- 2026-12-28 15:34 h191 tails: Tsv_F34: step-1 (u <= U1_F = 2500626, T*_F = 5000000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 2500626] cand 91420 surv 25293
+- 2026-12-28 15:34 h191 tails: Tsv_F35: step-1 (u <= U1_F = 2500626, T*_F = 5000000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 2500626] cand 91420 surv 25956
+- 2026-12-28 15:35 h191 tails: Tsv_F36: step-1 (u <= U1_F = 2500626, T*_F = 5000000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 2500626] cand 91420 surv 24206
+- 2026-12-28 15:35 h191 tails: Tsv_F37: step-1 (u <= U1_F = 2500626, T*_F = 5000000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 2500626] cand 91420 surv 25136
+- 2026-12-28 15:35 h191 tails: Tsv_F39: step-1 (u <= U1_F = 2500626, T*_F = 5000000, witnesses <= 1000000000) DONE cls 3 T 1000000000 u in [193, 2500626] cand 91624 surv 24903
+- 2026-12-28 15:35 h191 tails: Tsv_F40: step-1 (u <= U1_F = 2750757, T*_F = 5500000, witnesses <= 1000000000) DONE cls 0 T 1000000000 u in [193, 2750757] cand 199982 surv 55506
+- 2026-12-28 15:36 h191 tails: Tsv_F46: step-1 (u <= U1_F = 2750757, T*_F = 5500000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 2750757] cand 99907 surv 27674
+- 2026-12-28 15:36 h191 tails: Tsv_F47: step-1 (u <= U1_F = 2750757, T*_F = 5500000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 2750757] cand 99907 surv 27447
+- 2026-12-28 15:37 h191 tails: Tsv_F48: step-1 (u <= U1_F = 2750757, T*_F = 5500000, witnesses <= 1000000000) DONE cls 3 T 1000000000 u in [193, 2750757] cand 100073 surv 27200
+- 2026-12-28 15:37 h191 tails: Tsv_F49: step-1 (u <= U1_F = 2750757, T*_F = 5500000, witnesses <= 1000000000) DONE cls 0 T 1000000000 u in [193, 2750757] cand 199982 surv 54408
+- 2026-12-28 15:38 h191 tails: Tsv_F50: step-1 (u <= U1_F = 2750757, T*_F = 5500000, witnesses <= 1000000000) DONE cls 3 T 1000000000 u in [193, 2750757] cand 100073 surv 28002
+- 2026-12-28 15:38 h191 tails: Tsv_F53: step-1 (u <= U1_F = 2750757, T*_F = 5500000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 2750757] cand 99907 surv 28003
+- 2026-12-28 15:39 h191 tails: Tsv_F54: step-1 (u <= U1_F = 2750757, T*_F = 5500000, witnesses <= 1000000000) DONE cls 0 T 1000000000 u in [193, 2750757] cand 199982 surv 54965
+- 2026-12-28 15:39 h191 tails: Tsv_F58: step-1 (u <= U1_F = 3000901, T*_F = 6000000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 3000901] cand 108283 surv 30576
+- 2026-12-28 15:40 h191 tails: Tsv_F59: step-1 (u <= U1_F = 3000901, T*_F = 6000000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 3000901] cand 108283 surv 29679
+- 2026-12-28 15:40 h191 tails: Tsv_F60: step-1 (u <= U1_F = 3000901, T*_F = 6000000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 3000901] cand 108283 surv 29602
+- 2026-12-28 15:41 h191 tails: Tsv_F62: step-1 (u <= U1_F = 3000901, T*_F = 6000000, witnesses <= 1000000000) DONE cls 0 T 1000000000 u in [193, 3000901] cand 216809 surv 59073
+- 2026-12-28 15:41 h191 tails: Tsv_F63: step-1 (u <= U1_F = 3000901, T*_F = 6000000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 3000901] cand 108283 surv 29520
+- 2026-12-28 15:42 h191 tails: Tsv_F64: step-1 (u <= U1_F = 3000901, T*_F = 6000000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 3000901] cand 108283 surv 30179
+- 2026-12-28 15:42 h191 tails: Tsv_F65: step-1 (u <= U1_F = 3000901, T*_F = 6000000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 3000901] cand 108283 surv 30167
+- 2026-12-28 15:42 h191 tails: Tsv_F66: step-1 (u <= U1_F = 3000901, T*_F = 6000000, witnesses <= 1000000000) DONE cls 3 T 1000000000 u in [193, 3000901] cand 108524 surv 29272
+- 2026-12-28 15:42 h191 tails: Tsv_F67: step-1 (u <= U1_F = 3251057, T*_F = 6500000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 3251057] cand 116715 surv 32220
+- 2026-12-28 15:43 h191 tails: Tsv_F70: step-1 (u <= U1_F = 3251057, T*_F = 6500000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 3251057] cand 116715 surv 31669
+- 2026-12-28 15:43 h191 tails: Tsv_F71: step-1 (u <= U1_F = 3251057, T*_F = 6500000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 3251057] cand 116715 surv 31512
+- 2026-12-28 15:44 h191 tails: Tsv_F73: step-1 (u <= U1_F = 3251057, T*_F = 6500000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 3251057] cand 116715 surv 31452
+- 2026-12-28 15:44 h191 tails: Tsv_F75: step-1 (u <= U1_F = 3501226, T*_F = 7000000, witnesses <= 1000000000) DONE cls 0 T 1000000000 u in [193, 3501226] cand 250156 surv 67732
+- 2026-12-28 15:45 h191 tails: Tsv_F77: step-1 (u <= U1_F = 3501226, T*_F = 7000000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 3501226] cand 125006 surv 34366
+- 2026-12-28 15:45 h191 tails: Tsv_F78: step-1 (u <= U1_F = 3501226, T*_F = 7000000, witnesses <= 1000000000) DONE cls 3 T 1000000000 u in [193, 3501226] cand 125148 surv 34008
+- 2026-12-28 15:46 h191 tails: Tsv_F81: step-1 (u <= U1_F = 3501226, T*_F = 7000000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 3501226] cand 125006 surv 33309
+- 2026-12-28 15:46 h191 tails: Tsv_F83: step-1 (u <= U1_F = 3751407, T*_F = 7500000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 3751407] cand 133294 surv 36944
+- 2026-12-28 15:47 h191 tails: Tsv_F84: step-1 (u <= U1_F = 3751407, T*_F = 7500000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 3751407] cand 133294 surv 34587
+- 2026-12-28 15:47 h191 tails: Tsv_F86: step-1 (u <= U1_F = 4001601, T*_F = 8000000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 4001601] cand 141532 surv 38384
+- 2026-12-28 15:48 h191 tails: Tsv_F88: step-1 (u <= U1_F = 4001601, T*_F = 8000000, witnesses <= 1000000000) DONE cls 0 T 1000000000 u in [193, 4001601] cand 283199 surv 76398
+- 2026-12-28 15:48 h191 tails: Tsv_F89: step-1 (u <= U1_F = 4251808, T*_F = 8500000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 4251808] cand 149751 surv 41505
+- 2026-12-28 15:49 h191 tails: Tsv_F90: step-1 (u <= U1_F = 4251808, T*_F = 8500000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 4251808] cand 149751 surv 40772
+- 2026-12-28 15:49 h191 tails: Tsv_F91: step-1 (u <= U1_F = 4251808, T*_F = 8500000, witnesses <= 1000000000) DONE cls 0 T 1000000000 u in [193, 4251808] cand 299647 surv 80505
+- 2026-12-28 15:49 h191 tails: Tsv_F93: step-1 (u <= U1_F = 4502026, T*_F = 9000000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 4502026] cand 157967 surv 42621
+- 2026-12-28 15:50 h191 tails: Tsv_F97: step-1 (u <= U1_F = 5002502, T*_F = 10000000, witnesses <= 1000000000) DONE cls 3 T 1000000000 u in [193, 5002502] cand 174369 surv 47851
+- 2026-12-28 15:50 h191 tails: Tsv_F101: step-1 (u <= U1_F = 6003603, T*_F = 12000000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 6003603] cand 206424 surv 56625
+- 2026-12-28 15:50 h191 tails: Tsv_F102: step-1 (u <= U1_F = 6003603, T*_F = 12000000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 6003603] cand 206424 surv 58062
+- 2026-12-28 15:51 h191 tails: Tsv_F103: step-1 (u <= U1_F = 6003603, T*_F = 12000000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 6003603] cand 206424 surv 56434
+- 2026-12-28 15:51 h191 tails: Tsv_F104: step-1 (u <= U1_F = 6003603, T*_F = 12000000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 6003603] cand 206424 surv 58909
+- 2026-12-28 16:58 h191 tails: Tsv_nc: 17844 near-critical cores (u > 6400)
+- 2026-12-29 13:50 h191 stage A done: open (after wit_deep, rs, G1b X=100000000) 957976 of 9454471
+- 2026-12-29 13:51 h191 Cgate passed: mitm_tail = mitm_fast at KL=41 on 300 generic cores (blocks 3, 12, LIM 2e12), plants 20 of 20
+- 2026-12-29 15:59 h191 Cprep: open 957976 cores in 4 file(s) of at most 300000, KL 41, LIM 8000000000000, blocks 106 102 97 96 
+- 2026-12-29 20:00 h191 stage B (synj2) done: 64 ranges of [1, 8000000000000], 279010070771 primes tested against 957976 open cores, survivors 0
+- 2026-12-30 00:06 h191 generic part DONE: stage C all blocks FULL 0; stage B synj2 ranges survivors 0
+- 2026-12-30 00:11 h191 tails: T1Cprep: 1700226 open step-1 cores (all groups) in 18 files, 5 G2 pass(es) of at most 5 files, KL 41, H1 1, LIM 8000000000000, blocks 106 106 106 104 91 
+- 2026-12-30 04:02 h191 tails: Tgate passed: mitm_g2h1 H1=0 == mitm_tail (blocks 3, 12), H1=1 == old join + mod-8 predicate (n8/hash8), plants 20 of 20, on 300 tails open cores, KL 41, LIM 8000000000000
+- 2026-12-30 19:18 h191 tails: tails DONE: step 1 (u <= U1, rs, synj2 <= LCUT, mitm), band, edge, near-critical, subcritical all passed
+- 2026-12-28 07:04 launched (./launch.sh 5); prep failed at once (158 chunks > 100): CHK default 60000 -> 100000.  Relaunched 2026-12-28 15:25 after a blackout.
+- 2026-12-29 13:51 Bs_00 failed: synj2 u32 offset overflow for sieving primes p > 65536 at base 0 -> clamp; relaunched 15:56.
+- 2026-12-30 00:12 Tgate failed (empty DONEF at a block with no hit): gate fixed; relaunched 04:01.  14:03 paused (disk 4.3 GB, other jobs), resumed 18:23.
+- 2026-12-30 19:18 DONE: 2033 of 2033 units, Tfin passed.  verify_recount 167 PASS 0 FAIL; rs_verify 95 of 95 (2026-12-31); mod-4 0 mismatches; sliver 277 closed, 0 open.  See VERIFICATION.md.  Branch 191: no solution with |U| = 61 omits 191 (CHECKED, computer-assisted).

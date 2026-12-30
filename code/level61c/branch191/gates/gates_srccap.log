@@ -1,0 +1,11 @@
+== tails: 14068 open cores, LIM 1e9 (about 155 sources/core: a pass is limited by SOURCES, not by GRP=5 files) ==
+PASS T1Cprep with TAILS_MF=3000 GRP=5 ok (exit 0): 5 pass(es)
+PASS every pass plan-sources <= cap 838860 (80% of 2^20): 492030 498000 498000 498000 343288 
+PASS single-file source sums == plan sources of the pass (additive)
+PASS 5 passes (more than 1: the cap, not GRP, split them), every file in exactly one pass
+PASS idempotent: second T1Cprep gives identical files_*, plan_*, passes.log
+PASS TAILS_MF=6000: one file above the cap -> loud failure: file tails/mitm.part/mf_00 has 990030 sources > cap 838860
+== generic Cprep ==
+PASS generic Cprep ok at the default cap: 
+PASS generic Cprep with SRC_CAP=50000: file above the cap -> loud failure: file mcA_00 has '124931' sources > cap 50000 (80% of 2^20): lower GEN_MF
+SUMMARY PASS 8 FAIL 0

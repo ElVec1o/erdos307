@@ -1,0 +1,174 @@
+H=191 CORE_N=60 CANDB=6400 LCUT=8000000000000 BPU=4 NB_SYNJ=64
+PASS stage0 H: 191
+PASS stage0 CORE_N: 60
+PASS generic cores lines = NSUP: 9454471
+PASS generic_cores md5 = SUPMD5: 6ee0ecfae111387f88f5155951a32df0
+PASS every core line has 60 primes: 0
+rs+G1b: s1 1679815, rs-certified 303790, open after rs 1376025, closed by G1b 418049, open after G1b 957976
+PASS wit_deep survivors == sum s1: 1679815
+PASS STATE Afin open: 957976
+PASS open_all lines: 957976
+PASS open_all == cat rs/*.open: d67911974c03be79ed3a83585e27ba36
+PASS open_all duplicates: 0
+PASS open_all lines not in generic_cores: 0
+PASS synj ranges end at LCUT: 8000000000000
+synj primes tested (generic): 279010070771
+PASS plan mcA_00 (STATE field 1): 106
+PASS mcA_00 call files: 27
+PASS mcA_00 'cores in file' = file lines: 239494
+PASS plan mcA_01 (STATE field 2): 102
+PASS mcA_01 call files: 26
+PASS mcA_01 'cores in file' = file lines: 239494
+PASS plan mcA_02 (STATE field 3): 97
+PASS mcA_02 call files: 25
+PASS mcA_02 'cores in file' = file lines: 239494
+PASS plan mcA_03 (STATE field 4): 96
+PASS mcA_03 call files: 24
+PASS mcA_03 'cores in file' = file lines: 239494
+PASS mitm files cores total: 957976
+live families 61
+PASS frozen table == tstar_table.src
+PASS table rows = live families: 61
+per-family stamps checked for 61 live families (T*_F, U1_F)
+PASS tails s1/F1: 18009 cores
+PASS tails s1/F4: 20828 cores
+PASS tails s1/F5: 20457 cores
+PASS tails s1/F7: 20899 cores
+PASS tails s1/F9: 23110 cores
+PASS tails s1/F10: 46669 cores
+PASS tails s1/F12: 22424 cores
+PASS tails s1/F13: 22619 cores
+PASS tails s1/F17: 22589 cores
+PASS tails s1/F19: 22605 cores
+PASS tails s1/F20: 22511 cores
+PASS tails s1/F22: 46989 cores
+PASS tails s1/F24: 22987 cores
+PASS tails s1/F25: 25040 cores
+PASS tails s1/F26: 25320 cores
+PASS tails s1/F27: 25105 cores
+PASS tails s1/F28: 24365 cores
+PASS tails s1/F30: 25063 cores
+PASS tails s1/F31: 25432 cores
+PASS tails s1/F34: 25293 cores
+PASS tails s1/F35: 25956 cores
+PASS tails s1/F36: 24206 cores
+PASS tails s1/F37: 25136 cores
+PASS tails s1/F39: 24903 cores
+PASS tails s1/F40: 55506 cores
+PASS tails s1/F46: 27674 cores
+PASS tails s1/F47: 27447 cores
+PASS tails s1/F48: 27200 cores
+PASS tails s1/F49: 54408 cores
+PASS tails s1/F50: 28002 cores
+PASS tails s1/F53: 28003 cores
+PASS tails s1/F54: 54965 cores
+PASS tails s1/F58: 30576 cores
+PASS tails s1/F59: 29679 cores
+PASS tails s1/F60: 29602 cores
+PASS tails s1/F62: 59073 cores
+PASS tails s1/F63: 29520 cores
+PASS tails s1/F64: 30179 cores
+PASS tails s1/F65: 30167 cores
+PASS tails s1/F66: 29272 cores
+PASS tails s1/F67: 32220 cores
+PASS tails s1/F70: 31669 cores
+PASS tails s1/F71: 31512 cores
+PASS tails s1/F73: 31452 cores
+PASS tails s1/F75: 67732 cores
+PASS tails s1/F77: 34366 cores
+PASS tails s1/F78: 34008 cores
+PASS tails s1/F81: 33309 cores
+PASS tails s1/F83: 36944 cores
+PASS tails s1/F84: 34587 cores
+PASS tails s1/F86: 38384 cores
+PASS tails s1/F88: 76398 cores
+PASS tails s1/F89: 41505 cores
+PASS tails s1/F90: 40772 cores
+PASS tails s1/F91: 80505 cores
+PASS tails s1/F93: 42621 cores
+PASS tails s1/F97: 47851 cores
+PASS tails s1/F101: 56625 cores
+PASS tails s1/F102: 58062 cores
+PASS tails s1/F103: 56434 cores
+PASS tails s1/F104: 58909 cores
+PASS tails s1/nc: 17844 cores
+PASS STATE T1Cprep open total: 1700226
+PASS tails open_all lines: 1700226
+PASS tails synj ends at LCUT: 8000000000000
+PASS tails plan p00 (STATE field, uncapped): 106
+PASS tails p00 call files: 27
+PASS tails plan p01 (STATE field, uncapped): 106
+PASS tails p01 call files: 27
+PASS tails plan p02 (STATE field, uncapped): 106
+PASS tails p02 call files: 27
+PASS tails plan p03 (STATE field, uncapped): 104
+PASS tails p03 call files: 26
+PASS tails plan p04 (STATE field, uncapped): 91
+PASS tails p04 call files: 23
+PASS tails pass files cores total: 1700226
+PASS Tgate outputs present
+PASS STATE Tgate passed
+PASS band F1 offsets exact hits 0 surv 0: 64
+PASS band F4 offsets exact hits 0 surv 0: 64
+PASS band F5 offsets exact hits 0 surv 0: 64
+PASS band F7 offsets exact hits 0 surv 0: 64
+PASS band F9 offsets exact hits 0 surv 0: 64
+PASS band F10 offsets exact hits 0 surv 0: 64
+PASS band F12 offsets exact hits 0 surv 0: 64
+PASS band F13 offsets exact hits 0 surv 0: 64
+PASS band F17 offsets exact hits 0 surv 0: 64
+PASS band F19 offsets exact hits 0 surv 0: 64
+PASS band F20 offsets exact hits 0 surv 0: 64
+PASS band F22 offsets exact hits 0 surv 0: 64
+PASS band F24 offsets exact hits 0 surv 0: 64
+PASS band F25 offsets exact hits 0 surv 0: 64
+PASS band F26 offsets exact hits 0 surv 0: 64
+PASS band F27 offsets exact hits 0 surv 0: 64
+PASS band F28 offsets exact hits 0 surv 0: 64
+PASS band F30 offsets exact hits 0 surv 0: 64
+PASS band F31 offsets exact hits 0 surv 0: 64
+PASS band F34 offsets exact hits 0 surv 0: 64
+PASS band F35 offsets exact hits 0 surv 0: 64
+PASS band F36 offsets exact hits 0 surv 0: 64
+PASS band F37 offsets exact hits 0 surv 0: 64
+PASS band F39 offsets exact hits 0 surv 0: 64
+PASS band F40 offsets exact hits 0 surv 0: 64
+PASS band F46 offsets exact hits 0 surv 0: 64
+PASS band F47 offsets exact hits 0 surv 0: 64
+PASS band F48 offsets exact hits 0 surv 0: 64
+PASS band F49 offsets exact hits 0 surv 0: 64
+PASS band F50 offsets exact hits 0 surv 0: 64
+PASS band F53 offsets exact hits 0 surv 0: 64
+PASS band F54 offsets exact hits 0 surv 0: 64
+PASS band F58 offsets exact hits 0 surv 0: 64
+PASS band F59 offsets exact hits 0 surv 0: 64
+PASS band F60 offsets exact hits 0 surv 0: 64
+PASS band F62 offsets exact hits 0 surv 0: 64
+PASS band F63 offsets exact hits 0 surv 0: 64
+PASS band F64 offsets exact hits 0 surv 0: 64
+PASS band F65 offsets exact hits 0 surv 0: 64
+PASS band F66 offsets exact hits 0 surv 0: 64
+PASS band F67 offsets exact hits 0 surv 0: 64
+PASS band F70 offsets exact hits 0 surv 0: 64
+PASS band F71 offsets exact hits 0 surv 0: 64
+PASS band F73 offsets exact hits 0 surv 0: 64
+PASS band F75 offsets exact hits 0 surv 0: 64
+PASS band F77 offsets exact hits 0 surv 0: 64
+PASS band F78 offsets exact hits 0 surv 0: 64
+PASS band F81 offsets exact hits 0 surv 0: 64
+PASS band F83 offsets exact hits 0 surv 0: 64
+PASS band F84 offsets exact hits 0 surv 0: 64
+PASS band F86 offsets exact hits 0 surv 0: 64
+PASS band F88 offsets exact hits 0 surv 0: 64
+PASS band F89 offsets exact hits 0 surv 0: 64
+PASS band F90 offsets exact hits 0 surv 0: 64
+PASS band F91 offsets exact hits 0 surv 0: 64
+PASS band F93 offsets exact hits 0 surv 0: 64
+PASS band F97 offsets exact hits 0 surv 0: 64
+PASS band F101 offsets exact hits 0 surv 0: 64
+PASS band F102 offsets exact hits 0 surv 0: 64
+PASS band F103 offsets exact hits 0 surv 0: 64
+PASS band F104 offsets exact hits 0 surv 0: 64
+PASS subcritical: 244 cores, survivors 0
+TOTAL: FAIL 0
+EXIT 0

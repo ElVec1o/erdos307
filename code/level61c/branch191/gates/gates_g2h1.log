@@ -1,0 +1,16 @@
+PASS integrated mitm_g2h1.rs == build191/g2h1/mitm_g2h1.rs (the gated source)
+PASS H1=1 hits == old-join hits passing mod8_ok (n8 56468 of 226961, hash equal); var300 (T1 in {2,6})
+PASS G2: file 0 of one 3-file pass == single run of va.txt (exact 18794, hash 99dfd736488155f1)
+PASS G2: file 1 of one 3-file pass == single run of vb.txt (exact 18678, hash 2f0090a37ec47a83)
+PASS G2: file 2 of one 3-file pass == single run of vc.txt (exact 18996, hash 0500e143fdceb7f3)
+PASS G2 pass output: ENDBLK 45 and 3 BF lines
+PASS plants 20/20 with H1=1 (var300)
+PASS plants 20/20 with H1=0 (c300, old join)
+PASS mutant 1 (2 differing source lines) caught:  1 assert
+PASS mutant 2 (2 differing source lines) caught:  1 assert
+PASS mutant 3 (2 differing source lines) caught:  1 assert
+PASS mutant 4 (2 differing source lines) caught:  1 assert
+PASS mutant 5 (2 differing source lines) caught:  1 assert
+PASS mutant 6 (2 differing source lines) caught:  1 assert
+PASS mutant 7 (2 differing source lines) caught:  1 assert
+SUMMARY PASS 15 FAIL 0

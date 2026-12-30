@@ -1,0 +1,8 @@
+PASS injected failure: unit retried (try 1,2) then ALARM after 3 failures: Sun Dec 27 19:52:02 +07 2026 unit Bs_00 failed 3 times (see q/retry/Bs_00.log.*) retry-count 3
+PASS after ALARM every worker exited (live workers 0 after 6 s; supervisor alive: yes)
+claims at ALARM time: 
+hconf: WARNING H_OVERRIDE=191 replaces H.conf (H=191); tests only
+hconf: WARNING H_OVERRIDE=191 replaces H.conf (H=191); tests only
+PASS pause: running units drained, none new start (done       15 ->       15 over 45 s, claims 0, queue not finished)
+hconf: WARNING H_OVERRIDE=191 replaces H.conf (H=191); tests only
+SUMMARY PASS 3 FAIL 0

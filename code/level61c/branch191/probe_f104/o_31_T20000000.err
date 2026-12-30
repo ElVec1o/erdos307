@@ -1,0 +1,29 @@
+BUILD secs 0.163
+FAST true lnok true dl 4.400e-13 qsh 25
+PDIR true dhe0 1125899906842624
+SETUP secs 0.492
+FLOATFIRST true DIAG false
+STAGEB mode 0 tstar 3e7 nt 1 xcut-xlo 0.0000 of window
+TILE group 32 block 1024
+FLAT true
+XBITMAP primes 2 on true WS 108 XCHK false
+WALKB true SKIP true SKIPCHK false
+FLAGGED 70192637637
+      255.73 real       227.97 user         2.07 sys
+          1128136704  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               69423  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  28  voluntary context switches
+              389615  involuntary context switches
+       3073257820522  instructions retired
+        783804705206  cycles elapsed
+          1127908648  peak memory footprint

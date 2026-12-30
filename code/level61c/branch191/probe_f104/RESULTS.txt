@@ -1,0 +1,8 @@
+F104 (line 104 of families.txt, 1/(S-2) = 2,432,946, class (1,1)), band offset 31 of 64 (STRIDE 64), bandscan30, nice 10, 1 core, RSS guard 10 GB, 2026-12-27 23:0x, load 12-14. CPU = user seconds (MEASURED).
+  T*      input                     CPU user   core-h    x64 (ESTIMATE, one offset)   RSS
+  6.0e6   ../branch191probe/o_31    923.6 s    0.2566    16.4                         1.13 GB   (old probe; input regenerated here is byte-identical: cmp OK)
+  1.2e7   o_31_T12000000.in         330.6 s    0.0918     5.9                         1.13 GB
+  2.0e7   o_31_T20000000.in         228.0 s    0.0633     4.05                        1.13 GB
+Result lines (T 2e7): RESULT blocks 512, sameA(surv) 0, sameB(surv) 0 (no survivor).  Model (bandplan.txt) for F104 at the cap 1.2e7: 8.248 core-h per family.
+Tsv_F104 (usieve_prod, witnesses <= 1e9, w = tails/w/F104.txt, cls 1): U1 6003603: 58,909 survivors, 47 s CPU; U1 10010011: 94,987 survivors (x1.61), 46 s CPU, RSS 31 MB.
+Step 1 downstream (T1A, T1S, T1C, ...) scales with the survivors: ESTIMATE +36,000 cores for F104 at U1 1e7 vs 6e6, roughly +3 core-h (T1C 33 core-h / ~4e5 cores, plus T1A/T1S shares); band saving 5.9 -> 4.05 = 1.8 core-h.

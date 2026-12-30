@@ -1,0 +1,15 @@
+
+== branch191 planned units (ESTIMATE; NSUP 9454471, chunks 158, open generic ~762219 in 3 file(s), LCUT 8000000000000) ==
+class     units     core-h longest unit
+gp         1558       24.3      0.07 h
+synj        128       12.3      0.10 h
+mitm        204       55.3      0.29 h
+band        389       72.9      0.28 h
+sieve        62        1.5      0.02 h
+light         8        0.2      0.05 h
+TOTAL                166.5 core-h   (band part 71.1 from the family fit, 328 band units, largest family 6.2)
+critical path (chain, longest units, no queueing): generic 0.59 h, tails 0.46 h, band longest unit 0.28 h
+wall = total / lanes:  6 effective lanes 27.8 h (1.2 d); 9 lanes at 0.88 speed 21.0 h (0.9 d)
+x2 slip case (past estimates ran about 2x low):  6 lanes 55.5 h (2.3 d); 9 lanes 42.1 h (1.8 d)
+S3 step-1 factor f1 = 1.0314 (1 = global T* = 6e6); G2+H1 on tails: 17 files in 5 pass(es), T1C 34.0 core-h (old join, no G2: 56.3; H1 -10 x f1 and G2 -1.0 per saved list are ESTIMATES from build191/g2h1)
+units listed: 2296 (A 158, Bs 64, C 72, T1A 1400, T1S 64, T1C 130 in 5 pass(es), band 328)

@@ -1,0 +1,37 @@
+PASS 300 wide cores built (u near 1e7 / 4e6 / 2^31 / 2^32): max prime  4294674647
+== independent GP check of core_c / core_y8 (dumpc) on wide cores ==
+GPCHECK ok 300 bad 0
+PASS core_c / core_y8 on 300 wide cores == independent GP (kronecker on the exact product)
+== plants with wide primes ==
+PASS wide group 1: plants plants 28/same at L 3e6 (max u  9969959)
+PASS wide group 1: brute-force identity (28 survivors)
+PASS wide group 2: plants plants 28/same at L 3e6 (max u  3987167)
+PASS wide group 2: brute-force identity (28 survivors)
+PASS wide group 3: plants plants 28/same at L 3e6 (max u  2147293061)
+PASS wide group 3: brute-force identity (28 survivors)
+PASS wide group 4: plants plants 28/same at L 3e6 (max u  4294674647)
+PASS wide group 4: brute-force identity (28 survivors)
+PASS all 300 wide cores, plants 60/60
+== wide path == narrow path (old u16 binary) on cores that fit u16: byte-identical ==
+PASS narrow cores s300.txt L 3e6 plant=60: stdout byte-identical old u16 vs new u32 (113 lines)
+PASS narrow cores s3k.txt L 3e8 plant=10: stdout byte-identical old u16 vs new u32 (11 lines)
+PASS out= file (1e8, blocks) byte-identical old vs new
+PASS old u16 binary rejects wide cores (the T1S blocker reproduced)
+== limits ==
+PASS largest prime below 2^32 (4294967291) accepted
+PASS prime >= 2^32 refused loudly
+== resume identity with wide cores ==
+PASS killed run actually resumed
+PASS resumed output byte-identical to the straight run (wide cores, 1e9, plants 20)
+PASS wide cores: pi(1e9) - 40 = 50847494 primes tested and plants 20/20
+PASS wide cores: tiling [1,5e7]+[5e7+1,1e8] = 3001094 + 2760321 = 5761415
+== mutants must be caught ==
+PASS mutant 7 (truncate wide primes to u16): loud stop (panicked)
+PASS mutant 8 (wrong cast of p to u16 in core_c): dumpc differs from clean (300 cores)
+PASS mutant 9 (u32 overflow in the product of core_c): dumpc differs from clean (192 cores)
+PASS mutant 8 dump fails the GP check (or the run panics) (GPCHECK ok 0 bad 0)
+PASS mutant 9 dump fails the GP check (or the run panics) (GPCHECK ok 108 bad 192)
+PASS (control) mutants 8/9 are invisible on narrow cores whose primes fit u16 for mutant 8 / 2^16 products (why wide gates are needed)
+SUMMARY PASS 27 FAIL 0
+PASS plants at base 8e12 on wide.txt: DONE H 191 LO 8000000000000 L 8000300000000 cores 300 primes 10094538 survivors 30 plants 30 found 30 PLANTS-OK
+PASS plants at base 8e12 on s300.txt: DONE H 191 LO 8000000000000 L 8000300000000 cores 300 primes 10094538 survivors 30 plants 30 found 30 PLANTS-OK

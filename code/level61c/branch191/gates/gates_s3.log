@@ -1,0 +1,27 @@
+PASS table validates (OK 61)
+PASS validate stops: wrong U1 (+1)
+PASS validate stops: T above cap
+PASS validate stops: T below range
+PASS validate stops: duplicate K
+PASS validate stops: live family without entry
+PASS validate stops: K=2 is DEAD, not live
+PASS default identity K=1 OFF=0 (no table)
+PASS default identity K=1 OFF=31 (no table)
+PASS default identity K=104 OFF=0 (no table)
+PASS default identity K=104 OFF=31 (no table)
+PASS mkband.s3 K=1 at table T=3500000 writes input
+PASS mkband.s3 K=104 at table T=20000000 writes input
+PASS MUTANT wrong T (6e6 for K=104) caught: S3 FATAL: TS 6000000 != table T 20000000 for K 104
+PASS MUTANT family without table entry caught
+PASS independent window check (120 digits, covering sup + opposite bound + xhi) for all 61 live families at T*_F
+PASS (info) 6e6 window checked against T=2e7: K 104 TS 20000000 WINDOW_FAIL slack eps(xlo)/esup - 1 = 2.333829710225
+PASS MUTANT: window of T=2e7 does NOT cover the T=6e6 requirement (caught)
+PASS stamp written and checked (K=104)
+PASS MUTANT stamp with wrong T caught
+PASS missing stamp caught
+PASS no table => default T* 6000000 / U1 3000901
+PASS bandplan cols 1-4 identical to branch191 without table
+  band plan total core-h: global 102.3, with table 77.8
+PASS usieve_prod: UHI=10010011 run restricted to <= 3000901 equals the UHI=3000901 run (38030 / 116739 survivors)
+PASS usieve_prod upper range reached (max u 10009981)
+SUMMARY FAIL=0

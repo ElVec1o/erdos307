@@ -1,0 +1,19 @@
+DONE cls 1 T 1000000000 u in [193, 10010011] cand 332434 surv 94987
+       45.93 real        45.59 user         0.10 sys
+            31080448  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                3111  page reclaims
+                   8  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   3  voluntary context switches
+               19572  involuntary context switches
+        221676077824  instructions retired
+        166203506270  cycles elapsed
+            30245248  peak memory footprint

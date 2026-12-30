@@ -1,0 +1,6 @@
+cores in file (h=191) 239494  selected (contain first 41 of SEQ, excl 0) 239494  sources 479152 slots 41077888 max slots/source 512  blocks 96  band_lo 3999196469105000448  build 8.8s
+BLOCK 88 slabs 8029 nL 4472046263 nQ 36224 win 20337 pre 151 exact 32 full 0 hash 93855a6e1ba5799c tq 1.2 tl 8.4 tk 0.0 wall 9.6
+BLOCK 89 slabs 6653 nL 3699989851 nQ 14512 win 8022 pre 59 exact 13 full 0 hash ce00df42b9e810bb tq 1.2 tl 9.8 tk 0.0 wall 11.0
+BLOCK 91 slabs 1683 nL 933028179 nQ 1883 win 970 pre 5 exact 2 full 0 hash 9f4d27e7ce952f36 tq 1.1 tl 5.6 tk 0.0 wall 17.8
+BLOCK 90 slabs 3821 nL 2121613774 nQ 5209 win 2844 pre 18 exact 4 full 0 hash aa92f4f4b91f6013 tq 1.1 tl 8.7 tk 0.0 wall 19.5
+DONE blocks [88, 92) of 96  KL 41 LCUT 8000000000000 cores 239494  slabs 20186 nL 11226678067 nQ 57828 win 32173 pre 233 exact 51 FULL 0  cpu: tq 4.6 tl 32.5 tk 0.0  wall 28.3s

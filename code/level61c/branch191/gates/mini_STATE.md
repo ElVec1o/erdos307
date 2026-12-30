@@ -1,0 +1,10 @@
+- 2026-12-27 14:36 h191 prep: generic cores 20000, 4 chunks of 5000, md5 f10256a8265d05f3011705ea47c595e1
+- 2026-12-27 14:36 h191 tails: Tprep: families recounted (GP exact and famcount): 104 with S > 2 (61 live), 113 near (68 live); stage0 truncated loops 217 agree; U1 default 3000901 (S4), per-family T*/U1 table frozen, 61 rows; binaries built
+- 2026-12-27 14:36 h191 tails: Tsv_nc: 0 near-critical cores (u > 6400)
+- 2026-12-27 14:37 h191 tails: Tsv_F1: step-1 (u <= U1_F = 1750307, T*_F = 3500000, witnesses <= 1000000000) DONE cls 1 T 1000000000 u in [193, 1750307] cand 65752 surv 18009
+- 2026-12-27 14:38 h191 stage A done: open (after wit_deep, rs, G1b X=3000000) 1445 of 20000
+- 2026-12-27 14:38 h191 stage B (synj2) done: 4 ranges of [1, 1000000000], 50847494 primes tested against 1445 open cores, survivors 0
+- 2026-12-27 14:39 h191 Cgate passed: mitm_tail = mitm_fast at KL=41 on 300 generic cores (blocks 3, 12, LIM 2e12), plants 20 of 20
+- 2026-12-27 14:40 h191 Cprep: open 1445 cores in 2 file(s) of at most 1000, KL 41, LIM 1000000000, blocks 106 102 
+- 2026-12-27 14:56 h191 tails: T1Cprep: 14068 open step-1 cores (all groups) in 15 files, 8 G2 pass(es) of at most 2 files, KL 41, H1 1, LIM 1000000000, blocks 106 67 67 67 67 67 67 67 
+- 2026-12-27 14:58 h191 tails: Tgate passed: mitm_g2h1 H1=0 == mitm_tail (blocks 3, 12), H1=1 == old join + mod-8 predicate (n8/hash8), plants 20 of 20, on 300 tails open cores, KL 41, LIM 1000000000
